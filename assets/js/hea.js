@@ -149,6 +149,9 @@
       var groups = DELTA.length, gw = (g.w - L - R) / groups;
       var Y = function (v) { return T + (0.3 - v) / 0.95 * (g.h - T - B); };
       c.strokeStyle = 'rgba(242,243,240,0.35)'; c.beginPath(); c.moveTo(L, Y(0)); c.lineTo(g.w - R, Y(0)); c.stroke();
+      // value labels are drawn after all bars, on a patch of the figure background: at phone
+      // width a label is wider than the bar spacing and would otherwise be hidden by the next bar
+      var labs = [], bg = getComputedStyle(cv2.parentElement).backgroundColor || '#151714';
       DELTA.forEach(function (d, i) {
         var x0 = L + i * gw, bars = [
           { v: d.cfgI, col: BLUE, lab: 'mixing, ideal' },
@@ -159,13 +162,18 @@
         bars.forEach(function (b, j) {
           var x = x0 + bw * (0.5 + j * 1.15);
           c.fillStyle = b.col; c.fillRect(x, Math.min(Y(0), Y(b.v)), bw, Math.abs(Y(b.v) - Y(0)));
-          c.fillStyle = INK; c.textAlign = 'center';
-          c.fillText((b.v > 0 ? '+' : '') + b.v.toFixed(2), x + bw / 2, b.v >= 0 ? Y(b.v) - 4 : Y(b.v) + 11);
+          labs.push([(b.v > 0 ? '+' : '') + b.v.toFixed(2), x + bw / 2, b.v >= 0 ? Y(b.v) - 4 : Y(b.v) + 11]);
         });
         c.fillStyle = WHITE; c.textAlign = 'center';
         var parts = d.a.split(' → ');
         c.fillText('+ Al', x0 + gw / 2, g.h - B + 16);
         c.fillStyle = INK; c.fillText(sub(parts[0]), x0 + gw / 2, g.h - B + 30);
+      });
+      c.textAlign = 'center';
+      labs.forEach(function (l) {
+        var tw = c.measureText(l[0]).width;
+        c.fillStyle = bg; c.fillRect(l[1] - tw / 2 - 1, l[2] - 9, tw + 2, 12);
+        c.fillStyle = INK; c.fillText(l[0], l[1], l[2]);
       });
       c.fillStyle = INK; c.textAlign = 'left'; c.fillText('change on adding Al  (kB / atom)', L, 12);
     }
@@ -216,6 +224,8 @@
               xlabel: 'temperature (K)', ylabel: 'Cp/T  (10⁻³ kB/atom/K)' });
           var c = cv.getContext('2d'), top = [], bot = [];
           a.T.forEach(function (t, k) { if (t <= 385) { top.push([ax.X(t), ax.Y(ya[k])]); bot.push([ax.X(t), ax.Y(interp(b.T, yb, t))]); } });
+          // close the shading at 385 K itself (the data jump from ~300 K to ~390 K)
+          top.push([ax.X(385), ax.Y(interp(a.T, ya, 385))]); bot.push([ax.X(385), ax.Y(interp(b.T, yb, 385))]);
           c.fillStyle = 'rgba(169,155,201,0.32)'; c.beginPath();
           top.forEach(function (p, i) { if (i) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); });
           for (var i = bot.length - 1; i >= 0; i--) c.lineTo(bot[i][0], bot[i][1]);
@@ -475,7 +485,7 @@
       var Es = [], Ss = []; for (var k = 0; k <= 50; k++) { Es.push(k / 50); Ss.push(scfg(k / 50)); }
       var I = Math.pow(fdiff(e) / F1, 2);
       linePlot(cvP, [{ x: Es, y: Ss, color: GOLD, width: 1.8 }, { x: [e], y: [scfg(e)], color: WHITE, dots: true, r: 4 }],
-        { xmin: 0, xmax: 1, ymin: 0.9, ymax: 1.7, xticks: [0, 0.5, 1], yticks: [1.05, 1.31, 1.61],
+        { xmin: 0, xmax: 1, ymin: 0.9, ymax: 1.7, xticks: [0, 0.5, 1], yticks: [1, 1.2, 1.4, 1.6],   // linePlot shows one decimal above 1, so 1.05 would read "1.1"
           xlabel: 'degree of B2 order', ylabel: 'S_cfg  (kB / atom)',
           marks: [{ y: Math.log(5), label: 'random: kB ln 5', color: 'rgba(127,167,201,0.8)' }, { y: 1.31, label: 'AlCoCrFeNi, from XRD', color: 'rgba(201,138,127,0.9)' }] });
       out.textContent = 'Order parameter ' + e.toFixed(2) + '  ·  S_cfg ' + scfg(e).toFixed(2) + ' kB/atom  ·  B2 {100} superlattice peak at ' + Math.round(100 * I) + '% of the fully ordered peak height';
@@ -591,8 +601,10 @@
         // scale bar: 0.1 angstrom
         var bx = 10, by = g.h - 10; c.strokeStyle = INK; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + 0.1 * sc, by); c.stroke();
         c.fillStyle = INK; c.textAlign = 'left'; c.fillText('0.1 Å', bx, by - 5);
-        c.textAlign = 'right'; c.fillText('Same scale in all three panels', g.w - 8, 14);
-        c.textAlign = 'left'; c.fillText('rms ' + t.rms_A.toFixed(2) + ' Å', ox + t.rms_A * sc * 0.72 + 4, oy - t.rms_A * sc * 0.72 - 2);
+        if (g.w >= 220) {                 // phone width: the three panels are ~100 px, too narrow for labels
+          c.textAlign = 'right'; c.fillText('Same scale in all three panels', g.w - 8, 14);
+          c.textAlign = 'left'; c.fillText('rms ' + t.rms_A.toFixed(2) + ' Å', ox + t.rms_A * sc * 0.72 + 4, oy - t.rms_A * sc * 0.72 - 2);
+        } else { c.textAlign = 'right'; c.fillText('rms ' + t.rms_A.toFixed(2) + ' Å', g.w - 4, 12); }
       }
       function draw() {
         var f = frameIndex();

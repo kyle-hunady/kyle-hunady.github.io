@@ -169,14 +169,14 @@
       Object.assign(root.state, { Rb, Rgb, Rct, n, el, sw, fG, fT, z01Hz: zLow });
       const a = axes(cv, 6000, 1500); if (!a) return;
       const { g, X, Y } = a, acc = css('--accent', '#D9B26F'), steel = css('--steel', '#7FA7C9'),
-        rust = css('--rust', '#C98A7F'), wht = css('--white', '#eee');
+        rust = css('--rust', '#C98A7F'), wht = css('--white', '#eee'), gray = css('--muted', '#999');
       clip(a);
       // color each segment by the part of the cell that supplies most of -Z'' at that frequency
       g.lineWidth = 2;
       for (let i = 1; i < sweep.length; i++) {
         const f = sweep[i], z0 = Zf(sweep[i - 1]), z1 = Zf(f), [pg, pt, p0, ps] = parts(f);
         const im = [-pg[1], -pt[1], -ps[1]], k = im.indexOf(Math.max(...im));
-        g.strokeStyle = k === 0 ? steel : k === 2 ? wht : (-pt[1] + p0[1] > -p0[1] ? rust : acc);
+        g.strokeStyle = k === 0 ? steel : k === 2 ? gray : (-pt[1] + p0[1] > -p0[1] ? rust : acc);
         g.beginPath(); g.moveTo(X(z0[0]), Y(-z0[1])); g.lineTo(X(z1[0]), Y(-z1[1])); g.stroke();
       }
       const lbl = [[X(Rb), Y(0) - 12], [X(Rb + Rgb / 2), Y(Rgb / 2) - 10], [X(Rb + Rgb + Rct / 2), Y(Rct / 2) - 10]];

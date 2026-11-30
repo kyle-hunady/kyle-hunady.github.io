@@ -203,7 +203,6 @@
       var g = ctx2d(cv), c = g.c, split = parts.checked;
       var a = axes(g, { x0: 0, x1: TABLE.length, y0: -0.3, y1: 4, yt: [0, 1, 2, 3, 4], yl: 'ΔS_fus (kB / atom)', L: 40 });
       c.setLineDash([4, 4]); c.strokeStyle = 'rgba(242,243,240,0.3)'; c.beginPath(); c.moveTo(a.L, a.Y(1.1)); c.lineTo(g.w - a.R, a.Y(1.1)); c.stroke(); c.setLineDash([]);
-      c.fillStyle = INK; c.textAlign = 'left'; c.fillText("Richards' rule ≈ 1.1", a.L + 6, a.Y(1.1) - 5);
       TABLE.forEach(function (r, i) {
         var x0 = a.X(i + 0.2), bw = a.X(i + 0.8) - x0;
         if (split && r.conf != null) {
@@ -213,11 +212,14 @@
             if (v < 0) { c.fillRect(x0, a.Y(0), bw, a.Y(v) - a.Y(0)); return; }
             c.fillRect(x0, a.Y(y + v), bw, a.Y(y) - a.Y(y + v)); y += v;
           });
+          // her parts add up to her computed total, not the measured one: tick the measured total so the label has a mark
+          c.strokeStyle = WHITE; c.lineWidth = 2; c.beginPath(); c.moveTo(x0 - 3, a.Y(r.fx)); c.lineTo(x0 + bw + 3, a.Y(r.fx)); c.stroke(); c.lineWidth = 1;
         } else {
           c.fillStyle = split ? 'rgba(143,160,149,0.35)' : SAGE; c.fillRect(x0, a.Y(r.fx), bw, a.Y(0) - a.Y(r.fx));
         }
         c.fillStyle = WHITE; c.textAlign = 'center'; c.fillText(r.el, x0 + bw / 2, g.h - a.B + 13);
-        c.fillStyle = INK; c.fillText(r.fx.toFixed(2), x0 + bw / 2, a.Y(Math.max(r.fx, (r.vib || 0) + (r.el_h || 0) + (r.conf || 0))) - 5);
+        var top = split && r.conf != null ? [r.vib, r.el_h, r.conf].reduce(function (t, v) { return t + Math.max(0, v || 0); }, 0) : r.fx;   // drawn top of the bar
+        c.fillStyle = INK; c.fillText(r.fx.toFixed(2), x0 + bw / 2, a.Y(Math.max(r.fx, top)) - 5);
       });
       out.textContent = split ? 'Split shown for Pb, Ge and Si, the elements the thesis decomposed completely: vibrational (rose), electronic (green), configurational (lilac).'
         : 'Measured entropy of fusion. Metals sit near 1 kB/atom; Bi, Ge and Si sit far above.';
@@ -550,7 +552,7 @@
           [D.solid, D.liquid].forEach(function (ph) { ph.frames.forEach(function (f) { all = all.concat(f); }); });
           var ym = Math.ceil(Math.max.apply(null, all) * 1.05 * 10) / 10, x0 = D.E[0], x1 = D.E[D.E.length - 1], xt = [];
           for (var x = Math.ceil(x0 / 2) * 2; x <= x1; x += 2) xt.push(x);
-          var a = axes(g, { x0: x0, x1: x1, y0: 0, y1: ym, xt: xt, yt: [0, +(ym / 2).toFixed(2), ym], xl: 'E − E_F (eV)', yl: 'DOS (states / eV / atom)', L: 44, T: 20 });
+          var a = axes(g, { x0: x0, x1: x1, y0: 0, y1: ym, xt: xt, yt: [0, +(ym / 2).toFixed(2), ym], xl: 'E − E_F (eV)', yl: 'DOS (eV⁻¹ atom⁻¹)', L: 44, T: 20 });
           c.fillStyle = 'rgba(242,243,240,0.05)'; c.fillRect(a.X(-0.25), a.T, a.X(0.25) - a.X(-0.25), g.h - a.B - a.T);
           c.setLineDash([3, 3]); c.strokeStyle = 'rgba(242,243,240,0.45)'; c.beginPath(); c.moveTo(a.X(0), a.T); c.lineTo(a.X(0), g.h - a.B); c.stroke(); c.setLineDash([]);
           function line(y, col, w, al) {
@@ -616,18 +618,21 @@
           c.fillStyle = WHITE; c.textAlign = 'right'; c.fillText(r.el, A.L - 6, y + 3);
           if (d.exp != null && q.pct) { c.strokeStyle = C_EXP; c.lineWidth = 1.3; c.beginPath(); c.arc(A.X(0), y, 4, 0, 6.2832); c.stroke(); c.lineWidth = 1; }
           if (d.her != null) {
-            var xh = clip(A.X(X(d.her, d.exp))), rh = xh > g.w - 60;
+            var xh = clip(A.X(X(d.her, d.exp))), th = q.pct ? sgn(X(d.her, d.exp)) : '',
+                rh = xh > g.w - 60 || (X(d.her, d.exp) < 0 && xh - 8 - c.measureText(th).width > A.L);   // below experiment: label on the left, clear of the dashed line
             c.fillStyle = C_HER; c.fillRect(xh - 4, y - 10, 8, 8);
-            if (q.pct) { c.textAlign = rh ? 'right' : 'left'; c.fillText(sgn(X(d.her, d.exp)), xh + (rh ? -8 : 8), y - 3); }
+            if (q.pct) { c.textAlign = rh ? 'right' : 'left'; c.fillText(th, xh + (rh ? -8 : 8), y - 3); }
           }
           if (d.us != null) {
-            var xu = clip(A.X(X(d.us, d.exp))), ru = xu > g.w - 70;
+            var xu = clip(A.X(X(d.us, d.exp))), tu = q.pct ? sgn(X(d.us, d.exp)) : (d.prelim ? 'preliminary' : ''),
+                xlo = d.lo != null ? clip(A.X(X(d.lo, d.exp))) : xu,
+                ru = xu > g.w - 70 || (q.pct && X(d.us, d.exp) < 0 && Math.min(xu, xlo) - 9 - c.measureText(tu).width > A.L);
             if (d.lo != null) { c.strokeStyle = C_US; c.beginPath(); c.moveTo(clip(A.X(X(d.lo, d.exp))), y + 6); c.lineTo(clip(A.X(X(d.hi, d.exp))), y + 6); c.stroke(); }
             c.beginPath(); c.arc(xu, y + 6, 4.2, 0, 6.2832);
             if (d.prelim) { c.strokeStyle = C_US; c.lineWidth = 1.4; c.stroke(); c.lineWidth = 1; } else { c.fillStyle = C_US; c.fill(); }
             var ex = d.lo != null ? clip(A.X(X(ru ? d.lo : d.hi, d.exp))) : xu;     // label clears the error bar
             c.fillStyle = C_US; c.textAlign = ru ? 'right' : 'left';
-            c.fillText(q.pct ? sgn(X(d.us, d.exp)) : (d.prelim ? 'preliminary' : ''), ru ? Math.min(xu, ex) - 9 : Math.max(xu, ex) + 9, y + 9);
+            c.fillText(tu, ru ? Math.min(xu, ex) - 9 : Math.max(xu, ex) + 9, y + 9);
           } else {
             c.fillStyle = '#C98A7F'; c.textAlign = q.pct ? 'right' : 'left';
             c.fillText(r.el === 'Sn' ? 'no crystal' : 'not yet', q.pct ? A.X(0) - 10 : A.L + 8, y + 7);
