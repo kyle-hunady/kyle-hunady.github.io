@@ -90,8 +90,7 @@
       <li><a href="#iron"><b>I. What the iron says</b><span>Minerals an element map can’t separate</span></a></li>
       <li><a href="#how"><b>II. How the head works</b><span>Two sources, one detector, a moving source</span></a></li>
       <li><a href="#limits"><b>III. What limits a spectrum</b><span>Counting time against line sharpness</span></a></li>
-      <li><a href="#work"><b>IV. What I did</b><span>Drive, counting electronics, photon model</span></a></li>
-      <li><a href="#status"><b>V. Status</b><span>Where the prototype stands</span></a></li>
+      <li><a href="#status"><b>IV. Status</b><span>Where the prototype stands</span></a></li>
     </ol></div>
 
     <h2 class="part" id="iron"><span>I</span>What the iron says</h2>
@@ -181,16 +180,7 @@
       <p class="cap"><span class="tag-model">simulated</span><b>Speed versus sharpness.</b> With the source 8 mm behind the aperture (purple) the head collects 8× the counts of 30 mm (blue), but the outer iron line widens to 0.73 mm/s instead of 0.31 (0.28 with no spread). The slider shows the shift for a single angle. The <a href="montecarlo.html">Monte Carlo page</a> has the model behind it and the real head designs.</p>
     </div>
 
-    <h2 class="part" id="work"><span>IV</span>What I did</h2>
-    <p class="lead-line">I worked out which part of the head costs counts and which blurs lines.</p>
-    <ul class="bullets">
-      <li><b>Drive.</b> Measured its real velocity with a laser vibrometer. It missed the target by 0.11 mm/s RMS, the same way every cycle, so the error can be mapped and corrected. Compared candidate feedback sensors.</li>
-      <li><b>Counting electronics.</b> Traced and debugged the firmware that sorts detector pulses by drive phase.</li>
-      <li><b>Photon model.</b> Wrote a Monte Carlo model of photon paths and measured the assembled head from photographs to feed it (<a href="montecarlo.html#pipeline">how the model works</a>). In our spectra, the part of the line width that grows with velocity matches the model. Line centers shift only 0.7 to 0.85 as far as predicted, and part of the extra width in backscatter does not depend on velocity, so it comes from something other than photon angles (<a href="montecarlo.html#limits">what the model leaves out</a>).</li>
-      <li><b>A better head.</b> The model predicts that moving the source about 12 mm back in the next design keeps today’s line sharpness and doubles the count rate (<a href="montecarlo.html#heads">design comparison</a>).</li>
-    </ul>
-
-    <h2 class="part" id="status"><span>V</span>Status</h2>
+    <h2 class="part" id="status"><span>IV</span>Status</h2>
     <p class="lead-line">The prototype records both kinds of spectra, and the write-up is under way.</p>
     <p>The three-year project under NASA’s PICASSO program (Planetary Instrument Concepts for the Advancement of Solar System Observations) closed with a review in November 2026. With one detector, the prototype recorded backscatter Mössbauer spectra of iron minerals, including a five-mineral Mars soil simulant, and XRF spectra of trace elements in a glass standard. We also ran the drive at 60 °C. We’re writing up the combined results with our JPL collaborators.</p>
 
@@ -203,6 +193,16 @@
       <figure><button type="button" data-full="assets/img/gallery/sinrg/mars-simulant-sealed.jpg" data-caption="A Mars soil simulant sealed in Kapton film." aria-label="Enlarge: A Mars soil simulant sealed in Kapton film."><img src="assets/img/gallery/sinrg/mars-simulant-sealed-t.jpg" alt="A Mars soil simulant sealed in Kapton film, held in a gloved hand" width="405" height="720" loading="lazy" decoding="async"></button><figcaption>Mars soil simulant sealed in Kapton.</figcaption></figure>
       <figure><button type="button" data-full="assets/img/gallery/sinrg/thermal-test.jpg" data-caption="The setup for running the drive at 60 °C." aria-label="Enlarge: The setup for running the drive at 60 °C."><img src="assets/img/gallery/sinrg/thermal-test-t.jpg" alt="The heated drive test setup" width="720" height="671" loading="lazy" decoding="async"></button><figcaption>Running the drive at 60 °C.</figcaption></figure>
     </div>
+
+    <h2>What I did</h2>
+    <p class="lead-line">I worked out which part of the head costs counts and which blurs lines.</p>
+    <ul class="bullets">
+      <li><b>Drive.</b> Measured its real velocity with a laser vibrometer. It missed the target by 0.11 mm/s RMS, the same way every cycle, so the error can be mapped and corrected. Compared candidate feedback sensors.</li>
+      <li><b>Counting electronics.</b> Traced and debugged the firmware that sorts detector pulses by drive phase.</li>
+      <li><b>Photon model.</b> Wrote a Monte Carlo model of photon paths and measured the assembled head from photographs to feed it (<a href="montecarlo.html#pipeline">how the model works</a>). In our spectra, the part of the line width that grows with velocity matches the model. Line centers shift only 0.7 to 0.85 as far as predicted, and part of the extra width in backscatter does not depend on velocity, so it comes from something other than photon angles (<a href="montecarlo.html#limits">what the model leaves out</a>).</li>
+      <li><b>A better head.</b> The model predicts that moving the source about 12 mm back in the next design keeps today’s line sharpness and doubles the count rate (<a href="montecarlo.html#heads">design comparison</a>).</li>
+    </ul>
+
 
     <div class="next-links"><a class="btn" href="montecarlo.html">Monte Carlo model</a><a class="btn" href="entropy.html">Alloy entropy</a><a class="btn" href="index.html#research">All research</a></div>
   </div>
