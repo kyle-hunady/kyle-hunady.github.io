@@ -137,9 +137,14 @@ class Plot {
     c.beginPath(); c.moveTo(this.X(x), this.y); c.lineTo(this.X(x), this.y + this.h); c.stroke(); c.setLineDash([]);
   }
 }
-function legend(ctx, x, y, items) {   // items: [label, colour, 'line'|'dot'|'dash']
-  let X = x;
+function legend(ctx, x, y, items, maxW = Infinity, up = false) {   // items: [label, colour, 'line'|'dot'|'dash']; wraps past maxW, up: y is the last row
+  ctx.font = `400 11.5px ${FONT}`;
+  let rows = 1, W0 = 0;
+  for (const [lab] of items) { const wd = 34 + ctx.measureText(lab).width; if (W0 && W0 + wd > maxW) { rows++; W0 = 0; } W0 += wd; }
+  let X = x; if (up) y -= (rows - 1) * 16;
   for (const [lab, col, kind] of items) {
+    ctx.font = `400 11.5px ${FONT}`; const wd0 = 34 + ctx.measureText(lab).width;
+    if (X > x && X - x + wd0 > maxW) { X = x; y += 16; }
     ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2;
     if (kind === "dot") { ctx.beginPath(); ctx.arc(X + 6, y - 4, 2.6, 0, 7); ctx.fill(); }
     else { ctx.setLineDash(kind === "dash" ? [5, 4] : []); ctx.beginPath(); ctx.moveTo(X, y - 4); ctx.lineTo(X + 16, y - 4); ctx.stroke(); ctx.setLineDash([]); }
@@ -477,10 +482,10 @@ function seg(id, opts, onPick, init) {   // segmented button group
     }
     txt(ctx, narrow ? "Orange: source · Purple: resonant · Grey: scattered" : "Orange: source photons · Purple: resonant · Grey: scattered", Sx + 4, Sy + Sh + 22, { size: 10.5, col: C.mute });
     // --- displacement and velocity vs time (top right)
-    const P = new Plot(ctx, 0.55 * w, 40, 0.38 * w, 0.40 * h - 30, [0, 2], [-VMAX * 1.1, VMAX * 1.1]);
+    const P = new Plot(ctx, (narrow ? 0.58 : 0.55) * w, 40, (narrow ? 0.30 : 0.38) * w, 0.40 * h - 30, [0, 2], [-VMAX * 1.1, VMAX * 1.1]);
     txt(ctx, narrow ? "Drive motion" : "Drive motion over one cycle", P.x, 18, { w: 600, size: 13 });
     const ts = grid(0, 2, 300);
-    P.frame({ xlabel: "time (half-periods of the drive)", nx: 4, zero: false, yticks: true, ylabel: "velocity (mm/s)" });
+    P.frame({ xlabel: narrow ? "time (half-periods)" : "time (half-periods of the drive)", nx: 4, zero: false, yticks: true, ylabel: narrow ? undefined : "velocity (mm/s)" });   // phone: the sample bar sits where the label would; the legend names the curve
     P.line([0, 2], [0, 0], C.grid, 1);
     P.line(ts, ts.map(vOf), C.red, 2);
     P.line(ts, ts.map(t => xOf(t) / 50 * VMAX), C.ink, 1.6, [5, 4]);
@@ -488,8 +493,8 @@ function seg(id, opts, onPick, init) {   // segmented button group
     P.vline(tp, "rgba(229,62,62,.35)", 1);
     P.dots([tp], [v], C.red, 5); P.dots([tp], [xOf(tau) / 50 * VMAX], C.ink, 4);
     for (const t of [-50, 0, 50]) txt(ctx, String(t), P.x + P.w + 5, P.Y(t / 50 * VMAX) + 4, { size: 10.5, col: C.mute });
-    ctx.save(); ctx.translate(P.x + P.w + 34, P.y + P.h / 2); ctx.rotate(Math.PI / 2); txt(ctx, "displacement (µm)", 0, 0, { align: "center", size: 11.5, col: C.mute }); ctx.restore();
-    legend(ctx, P.x + 6, P.y + 14, [["velocity", C.red, "line"], ["displacement", C.ink, "dash"]]);
+    ctx.save(); ctx.translate(P.x + P.w + 34, P.y + P.h / 2); ctx.rotate(Math.PI / 2); txt(ctx, narrow ? "x (µm)" : "displacement (µm)", 0, 0, { align: "center", size: 11.5, col: C.mute }); ctx.restore();
+    legend(ctx, P.x + 6, P.y + 14, [["velocity", C.red, "line"], ["displacement", C.ink, "dash"]], P.w - 6);
     // --- spectrum being built (bottom): dots = simulated counts, line = their expectation
     let yMax = 1, yMin = Infinity, tot = 0, nb = 0, eMax = 0;
     for (let i = 0; i < NB; i++) eMax = Math.max(eMax, expo[i]);
@@ -537,7 +542,7 @@ function seg(id, opts, onPick, init) {   // segmented button group
       const pw = w / nc, ph = h / nr;
       const ymax = Math.max(...M.y), ymin = Math.min(...M.y);
       const P = new Plot(ctx, cx * pw + 48, cy * ph + 50, pw - 64, ph - 98, [-11, 11], [ymin - 0.1 * (ymax - ymin), ymax + 0.12 * (ymax - ymin)]);
-      P.frame({ energy: cy === 0, xlabel: cy === nr - 1 ? undefined : null, yticks: true, ny: 3, yfmt: t => (t * 100).toFixed(0) + "%", ylabel: cx === 0 ? "resonant counts above baseline" : undefined });
+      P.frame({ energy: cy === 0 && !narrow, xlabel: cy === nr - 1 ? undefined : null, yticks: true, ny: 3, yfmt: t => (t * 100).toFixed(0) + "%", ylabel: cx === 0 ? "resonant counts above baseline" : undefined });
       const ci = M.phases.findIndex(p => p.name.toLowerCase().includes(hl[M.highlight]));
       M.phases.forEach((p, j) => { if (j !== ci) P.line(F.vg, F.comps[j], "#b8b4a8", 1); });
       if (ci >= 0) {
@@ -548,7 +553,7 @@ function seg(id, opts, onPick, init) {   // segmented button group
       }
       P.dots(M.v, M.y, C.data, 1.7);
       P.line(F.vg, F.total, C.ink, 1.4);
-      txt(ctx, M.label, P.x, P.y - (cy === 0 ? 26 : 8), { w: 600, size: 12.5 });
+      txt(ctx, narrow ? M.label.replace(/ \(.*\)/, "") : M.label, P.x, P.y - (cy === 0 && !narrow ? 26 : 8), { w: 600, size: 12.5 });
       txt(ctx, M.highlight, P.x + 8, P.y + 16, { w: 700, size: 13, col: colOf(M.highlight) });
       txt(ctx, `${M.hours} h · ${M.T} K`, P.x + P.w - 6, P.y + 16, { align: "right", size: 10.5, col: C.mute });
     });
@@ -575,40 +580,46 @@ function seg(id, opts, onPick, init) {   // segmented button group
     // --- geometry (left): the source slides along the drive axis behind a fixed aperture
     const Lw = 0.44 * w;
     txt(ctx, "Velocity along the photon path is v cos θ", 10, 18, { w: 600, size: 13 });
-    tag(ctx, "SCHEMATIC", Lw - 80, 18);
-    const sy = 0.46 * h, smX = Lw - 24, apX = 10 + 0.62 * (smX - 10), apR = 0.07 * h, mmPx = (apX - 40) / 32;
-    const sx = apX - pos * mmPx;
+    tag(ctx, "SCHEMATIC", w < 900 ? 10 : Lw - 80, w < 900 ? 38 : 18);
+    // to scale vertically too: 8 mm source, 8 mm opening (SB.setback.geometry), so the widest ray drawn,
+    // source edge to opposite opening edge, is the widest angle the MC detects (14.9 deg at 30 mm, 45 deg at 8 mm)
+    const G = SBK.geometry || { source_d_mm: 8, aperture_d_mm: 8 };
+    const sy = 0.46 * h, smX = Lw - 24, apX = 10 + 0.62 * (smX - 10), mmPx = (apX - 40) / 32;
+    const apR = G.aperture_d_mm / 2 * mmPx, sR = G.source_d_mm / 2 * mmPx, sx = apX - pos * mmPx, L = 0.40 * h;
     ctx.setLineDash([6, 4]); ctx.strokeStyle = C.mute; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(apX - 32 * mmPx - 20, sy); ctx.lineTo(smX, sy); ctx.stroke(); ctx.setLineDash([]);
-    txt(ctx, "drive axis", smX - 4, sy - 6, { align: "right", size: 10.5, col: C.mute });
     for (const k of ["30", "8"]) {   // where each setback puts the source
-      const gx = apX - +k * mmPx; ctx.strokeStyle = COL[k]; ctx.globalAlpha = 0.45; ctx.lineWidth = 1; ctx.strokeRect(gx - 8, sy - 14, 10, 28); ctx.globalAlpha = 1;
-      txt(ctx, `${k} mm back`, gx - 3, sy + 32, { align: "center", size: 10.5, col: COL[k] });
+      const gx = apX - +k * mmPx; ctx.strokeStyle = COL[k]; ctx.globalAlpha = 0.45; ctx.lineWidth = 1; ctx.strokeRect(gx - 8, sy - sR, 10, 2 * sR); ctx.globalAlpha = 1;
+      txt(ctx, `${k} mm back`, gx - 3, sy + sR + 16, { align: "center", size: 10.5, col: COL[k] });
     }
-    const tmax = Math.atan((apR + 4 * mmPx) / (apX - sx)) * 180 / Math.PI;
-    for (let a = -tmax; a <= tmax + 0.01; a += tmax / 7) {
-      const r = a * Math.PI / 180; ctx.strokeStyle = thetaCol(Math.abs(a)); ctx.globalAlpha = 0.55; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(sx + 2, sy); ctx.lineTo(smX, sy + Math.tan(r) * (smX - sx)); ctx.stroke(); ctx.globalAlpha = 1;
+    for (const s0 of [-1, 0, 1]) for (const s1 of [-1, -0.5, 0, 0.5, 1]) {   // rays that clear the opening
+      const y0 = sy + s0 * sR, y1 = sy + s1 * apR, m = (y1 - y0) / (apX - sx);
+      ctx.strokeStyle = thetaCol(Math.abs(Math.atan(m)) * 180 / Math.PI); ctx.globalAlpha = 0.55; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(sx + 2, y0); ctx.lineTo(smX, y0 + m * (smX - sx)); ctx.stroke(); ctx.globalAlpha = 1;
     }
-    ctx.fillStyle = "#4a5568"; ctx.fillRect(apX - 3, sy - 0.40 * h, 6, 0.40 * h - apR); ctx.fillRect(apX - 3, sy + apR, 6, 0.40 * h - apR);
-    txt(ctx, "aperture", apX, sy - 0.40 * h - 6, { align: "center", size: 10.5, col: C.mute });
-    ctx.fillStyle = "#e2e8f0"; ctx.fillRect(sx - 30, sy - 20, 22, 40);
-    ctx.fillStyle = C.src; ctx.fillRect(sx - 8, sy - 14, 10, 28);
-    ctx.fillStyle = C.sample; ctx.fillRect(smX, sy - 0.40 * h, 12, 0.80 * h);
-    txt(ctx, "sample", smX + 6, sy + 0.40 * h + 14, { align: "center", size: 10.5, col: C.sample });
-    const r = th * Math.PI / 180, ey = sy - Math.tan(r) * (smX - sx);
-    ctx.strokeStyle = C.red; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(sx + 2, sy); ctx.lineTo(smX, ey); ctx.stroke();
-    ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(sx + 2, sy, 46, -r, 0); ctx.stroke();
-    txt(ctx, `θ = ${th}°`, sx + 52, sy - 8, { size: 12, w: 600, col: C.red, halo: true });
-    const by = sy + 0.30 * h, V = 0.30 * Lw;
-    arrow(ctx, 20, by, 20 + V, by, C.ink, 2.2); txt(ctx, "v (drive)", 26 + V, by + 4, { size: 11.5 });
-    arrow(ctx, 20, by + 24, 20 + V * Math.cos(r) * Math.cos(r), by + 24 - V * Math.cos(r) * Math.sin(r), C.red, 2.2);
-    txt(ctx, `v·cos θ = ${(Math.cos(r) * 100).toFixed(1)}% of v`, 26 + V, by + 24, { size: 11.5, col: C.red });
+    ctx.fillStyle = "#4a5568"; ctx.fillRect(apX - 3, sy - L, 6, L - apR); ctx.fillRect(apX - 3, sy + apR, 6, L - apR);
+    txt(ctx, "aperture", apX, sy + L + 14, { align: "center", size: 10.5, col: C.mute });
+    txt(ctx, "drive axis", smX - 4, sy + 14, { align: "right", size: 10.5, col: C.mute, halo: true });
+    ctx.fillStyle = "#e2e8f0"; ctx.fillRect(sx - 30, sy - sR - 6, 22, 2 * sR + 12);
+    ctx.fillStyle = C.src; ctx.fillRect(sx - 8, sy - sR, 10, 2 * sR);
+    ctx.fillStyle = C.sample; ctx.fillRect(smX, sy - L, 12, 2 * L);
+    txt(ctx, "sample", smX + 6, sy + L + 14, { align: "center", size: 10.5, col: C.sample });
+    // the selected photon leaves the source edge that gives it the best chance through the opening
+    const r = th * Math.PI / 180, y0 = sy + sR, yAp = y0 - Math.tan(r) * (apX - sx), open = yAp >= sy - apR;
+    const xEnd = open ? smX : apX - 3, ey = y0 - Math.tan(r) * (xEnd - sx);
+    ctx.strokeStyle = C.red; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(sx + 2, y0); ctx.lineTo(xEnd, ey); ctx.stroke();
+    if (!open) { ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xEnd - 5, ey - 5); ctx.lineTo(xEnd + 5, ey + 5); ctx.moveTo(xEnd + 5, ey - 5); ctx.lineTo(xEnd - 5, ey + 5); ctx.stroke(); }
+    ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(sx + 2, y0, 46, -r, 0); ctx.stroke();
+    txt(ctx, open ? `θ = ${th}°` : `θ = ${th}°, stopped`, sx + 52, y0 + 16, { size: 12, w: 600, col: C.red, halo: true });
+    const by = sy + 0.30 * h, V = 0.22 * Lw;
+    arrow(ctx, 20, by, 20 + V, by, C.ink, 2.2); txt(ctx, "v (drive)", 26 + V, by + 4, { size: 11.5, halo: true });
+    arrow(ctx, 20, by, 20 + V * Math.cos(r) * Math.cos(r), by - V * Math.cos(r) * Math.sin(r), C.red, 2.2);   // projection of v onto the path
+    txt(ctx, `v cos θ = ${Math.cos(r).toFixed(3)} v`, 26 + V, by - Math.max(16, V * Math.cos(r) * Math.sin(r)), { size: 11.5, col: C.red, halo: true });
     txt(ctx, `a line at v₀ is reached at v₀ / cos θ, ${(100 / Math.cos(r) - 100).toFixed(1)}% further out`, 10, h - 10, { size: 11.5 });
     // --- MC angle distributions (top right)
     const qmax = Math.max(...SBK["30"].q, ...SBK["8"].q);
-    const H = new Plot(ctx, 0.53 * w, 46, 0.44 * w, 0.24 * h, [0, 40], [0, qmax * 1.12]);
+    const H = new Plot(ctx, 0.53 * w, 46, 0.44 * w, 0.24 * h, [0, 45], [0, qmax * 1.12]);
     txt(ctx, "Angles of detected photons", H.x, 18, { w: 600, size: 13 });
-    H.frame({ xlabel: "θ, angle from the drive axis (deg)", nx: 8, zero: false });
+    H.frame({ xlabel: "θ, angle from the drive axis (deg)", ylabel: "share", nx: 9, zero: false });
     for (const k of ["30", "8"]) {
       const K = SBK[k]; H.clip(c => {
         c.fillStyle = COL[k] + (k === sb ? "55" : "22"); c.strokeStyle = COL[k]; c.lineWidth = k === sb ? 1.8 : 1;
@@ -624,13 +635,14 @@ function seg(id, opts, onPick, init) {   // segmented button group
     const xr = zoom === "full" ? [-7, 7] : [4.4, 6.9];
     const yv = REF.y.filter((_, i) => REF.v[i] > xr[0] && REF.v[i] < xr[1]);
     const Q = new Plot(ctx, 0.53 * w, 0.47 * h, 0.44 * w, 0.40 * h, xr, [Math.min(...yv) - 0.02, 1.02]);
-    Q.frame({ energy: true, nx: zoom === "full" ? 7 : 5, xlabel: "source velocity (mm/s)" });
+    Q.frame({ energy: w >= 760, nx: zoom === "full" ? 7 : 5, xlabel: "source velocity (mm/s)", ylabel: "transmission" });
     if (T) Q.dots(T.v, T.y, C.data, zoom === "full" ? 1.5 : 2.4); else Q.line(REF.v, REF.y, "#8a8f87", 2.2);
     const one = smear(f, { c: [Math.cos(r)], q: [1] }), xz = grid(xr[0], xr[1], 400);
     Q.line(xz, xz.map(one), C.red, 1.1, [4, 3]);
     Q.line(xs, SM["30"], C.blue, sb === "30" ? 2.6 : 1.6);
     Q.line(xs, SM["8"], C.purple, sb === "8" ? 2.6 : 1.6);
-    legend(ctx, Q.x, Q.y + Q.h + 44, [T ? ["α-Fe in transmission (measured)", C.data, "dot"] : ["α-Fe before broadening", "#8a8f87", "line"], ["30 mm back", C.blue, "line"], ["8 mm back", C.purple, "line"], [`only θ = ${th}°`, C.red, "dash"]]);
+    const nw = w < 760;   // the canvas never gets narrower than 640 px (site.css min-width), so shorten the key instead of wrapping it
+    legend(ctx, nw ? 0.46 * w : 0.48 * w, Q.y + Q.h + 44, [T ? ["α-Fe in transmission (measured)", C.data, "dot"] : [nw ? "unbroadened" : "α-Fe unbroadened", "#8a8f87", "line"], [nw ? "30 mm" : "30 mm back", C.blue, "line"], [nw ? "8 mm" : "8 mm back", C.purple, "line"], [`only θ = ${th}°`, C.red, "dash"]]);
   }, 1.4);
 })();
 
@@ -824,7 +836,7 @@ function thetaBar(ctx, x, y, w) {   // the ray colour key: blue at 0 deg to purp
       const [x, y] = X(mean(j)); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill();
       txt(ctx, lab, x + 8, y - 6, { size: 12, w: 700, col, halo: true });
     }
-    legend(ctx, 8, h - 26, [["leaving the source", C.src, "dot"], ["sample to detector", C.purple, "line"], ["missed the detector", "#9a9a9a", "line"]]);
+    legend(ctx, 8, h - 26, [["leaving the source", C.src, "dot"], ["sample to detector", C.purple, "line"], ["missed the detector", "#9a9a9a", "line"]], w - 16, true);
     txt(ctx, `${Ph.mc.n_det} detected of ${(Ph.mc.n_launched / 1e6).toFixed(0)} M launched`, 8, h - 8, { size: 11, w: 600, halo: true });
   }, 0.95);
   // 3-D model of the same head
@@ -832,13 +844,13 @@ function thetaBar(ctx, x, y, w) {   // the ray colour key: blue at 0 deg to purp
   canvas("f6b", 0.6, (d, dt) => {
     const { ctx, w, h } = d;
     if (!cam.drag && !cam.touched) cam.yaw += dt * 0.12;
-    const top = 22, keyH = w < 520 ? 70 : 52;
+    const top = 22, keyH = w < 520 ? 96 : 52;
     render3d(ctx, { x: 0, y: top, w, h: h - top - keyH }, cam, sc);
     txt(ctx, "drag to rotate · right-drag to pan · Ctrl+scroll to zoom · double-click to reset", 40, 14, { size: 11, col: C.mute });
     const y = legend3d(ctx, 8, h - keyH + 16, w - 16);
     thetaBar(ctx, 8, y + 22, 90);
     const K = SB.kernels[head];
-    txt(ctx, `mean θ ${K.theta_mean}° · stretch ${K.stretch_pct}%`, w - 8, y + 21, { size: 11, w: 600, align: "right" });
+    txt(ctx, `mean θ ${K.theta_mean}° · stretch ${K.stretch_pct}%`, w - 8, y + (w < 520 ? 40 : 21), { size: 11, w: 600, align: "right" });
   }, 1.15);
 })();
 
@@ -905,16 +917,21 @@ function thetaBar(ctx, x, y, w) {   // the ray colour key: blue at 0 deg to purp
   }
   table();
   canvas("f8", 0.46, (d) => {
-    const { ctx, w, h } = d, s = SYS[sys], f = fnOf(s), g = smear(f, kernelOf(head));
+    const { ctx, w, h } = d, s = SYS[sys], f = fnOf(s), g = smear(f, kernelOf(head)), narrow = w < 640;
     const xs = grid(-11, 11, 800), ys = xs.map(f), ysm = xs.map(g);
-    const P = new Plot(ctx, 60, 44, w - 80, h - 110, [-11, 11], [Math.min(...ys) - 0.01, 1.01]);
+    const P = new Plot(ctx, 60, 44, w - 80, h - (narrow ? 150 : 110), [-11, 11], [Math.min(...ys) - 0.01, 1.01]);
     P.frame({ energy: true, yticks: true, ny: 3, ylabel: "transmission", yfmt: t => t.toFixed(2), xlabel: "source velocity (mm/s)" });
-    txt(ctx, `${s.name} · ${HNAME[head]}`, P.x, 14, { w: 600, size: 13 });
+    txt(ctx, `${narrow ? s.name.replace(/ \(.*\)/, "") : s.name} · ${HNAME[head]}`, narrow ? 8 : P.x, 14, { w: 600, size: 13 });
     if (s.meas) P.dots(s.meas.v, s.meas.y, C.blue, 1.8); else P.line(xs, ys, C.blue, 1.8);
     P.line(xs, ysm, C.purple, 2.2);
     const st = stats(s, head);
-    legend(ctx, P.x + 6, P.y + P.h - 10, [[s.meas ? "transmission (measured)" : "transmission (model)", C.blue, s.meas ? "dot" : "line"], ["after simulated broadening", C.purple, "line"]]);
-    txt(ctx, `Outermost line shifts ${st.shift.toFixed(3)} mm/s (${(st.shift / LW).toFixed(2)} line widths)`, P.x + P.w - 6, P.y + P.h - 10, { align: "right", size: 12, w: 600, col: C.purple });
+    const lg = [[s.meas ? "transmission (measured)" : "transmission (model)", C.blue, s.meas ? "dot" : "line"], ["after simulated broadening", C.purple, "line"]];
+    const msg = `Outermost line shifts ${st.shift.toFixed(3)} mm/s (${(st.shift / LW).toFixed(2)} line widths)`;
+    if (narrow) { legend(ctx, 8, h - 24, lg, w - 16, true); txt(ctx, msg, 8, h - 6, { size: 11, w: 600, col: C.purple }); }
+    else {
+      legend(ctx, P.x + 6, P.y + P.h - 10, lg);
+      txt(ctx, msg, P.x + P.w - 6, P.y + P.h - 10, { align: "right", size: 12, w: 600, col: C.purple });
+    }
   }, 0.9);
 })();
 
@@ -926,7 +943,7 @@ const MCJ = (() => {
 })();
 const VER = {   // one colour per design, used on the 3-D panels, the spectra and the number cards
   ver1: { name: "ver1 · original drawing", col: C.red }, ver2: { name: "ver2 · as built (in use)", col: C.purple },
-  ver3pb: { name: "ver3 · source 12.1 mm back", col: C.ink },
+  ver3pb: { name: "ver3 · source moved back 12.1 mm", col: C.ink },
 };
 
 /* FRAME K: detected-photon angles -> the smearing kernel */
@@ -956,18 +973,19 @@ MCJ && MCJ.then(D => {
     txt(ctx, `Angles of ${P.n.toLocaleString("en-US")} detected photons`, H.x, 18, { w: 600, size: 13 });
     H.clip(c => share.forEach((s, i) => { c.fillStyle = thetaCol(mid[i]); const x0 = H.X(P.edges[i]), x1 = H.X(P.edges[i + 1]); c.fillRect(x0, H.Y(s), Math.max(1, x1 - x0 - 0.5), H.Y(0) - H.Y(s)); }));
     H.vline(P.mean_deg, C.ink, 1.3, [5, 4]);
-    txt(ctx, `mean ${P.mean_deg.toFixed(1)}°`, H.X(P.mean_deg) + 5, H.y + 14, { size: 11.5, w: 600 });
-    txt(ctx, `stretch ⟨1/cos θ⟩ − 1 = ${P.stretch.toFixed(2)}%`, H.x + H.w - 6, H.y + 32, { size: 11.5, align: "right", col: C.purple, w: 600 });
+    txt(ctx, `mean ${P.mean_deg.toFixed(1)}°`, H.X(P.mean_deg) + 5, H.y + 14, { size: 11.5, w: 600, halo: true });
+    txt(ctx, `stretch ⟨1/cos θ⟩ − 1 = ${P.stretch.toFixed(2)}%`, H.x + H.w - 6, H.y + 32, { size: 11.5, align: "right", col: C.purple, w: 600, halo: true });
     // kernel matrix, zoomed on the outer lines
     const kx = narrow ? 60 : 60 + pw + 90, ky = narrow ? 36 + ph + 80 : 36, side = Math.min(pw, ph);
     const M = new Plot(ctx, kx, ky, side, side, [7, 10], [7, 10]);
     const i0 = v.findIndex(x => x >= 7) , i1 = v.findIndex(x => x > 10);
     M.clip(c => { for (let i = i0; i < i1; i++) for (let j = i0; j < i1; j++) { const z = K[i][j]; if (z <= 0) continue;
-      c.fillStyle = ramp(Math.min(1, Math.sqrt(z) / 0.55)); c.fillRect(M.X(v[i] - dv / 2), M.Y(v[j] + dv / 2), M.X(v[i] + dv / 2) - M.X(v[i] - dv / 2) + 0.6, M.Y(v[j] - dv / 2) - M.Y(v[j] + dv / 2) + 0.6); } });
-    M.line([7, 10], [7, 10], C.blue, 1.4, [3, 3]);
+      // K[i][j]: recorded velocity v[i] draws on true position v[j], so x = v[j] (true), y = v[i] (recorded)
+      c.fillStyle = ramp(Math.min(1, Math.sqrt(z) / 0.55)); c.fillRect(M.X(v[j] - dv / 2), M.Y(v[i] + dv / 2), M.X(v[j] + dv / 2) - M.X(v[j] - dv / 2) + 0.6, M.Y(v[i] - dv / 2) - M.Y(v[i] + dv / 2) + 0.6); } });
+    M.line([7, 10], [7, 10], C.src, 1.6, [4, 3]);
     M.frame({ xlabel: "true line position (mm/s)", nx: 3, zero: false, yticks: true, ny: 3, ylabel: "recorded velocity (mm/s)" });
     txt(ctx, "The kernel: where each line is recorded", M.x, ky - 18, { w: 600, size: 13 });
-    legend(ctx, M.x + 6, M.y + 16, [["no broadening (θ = 0)", C.blue, "dash"]]);
+    legend(ctx, M.x + 6, M.y + 16, [["no broadening (θ = 0)", C.src, "dash"]]);
     const kx2 = M.x + M.w + 10; if (kx2 + 40 < w) { for (let i = 0; i < 100; i++) { ctx.fillStyle = ramp(i / 99); ctx.fillRect(kx2, M.y + M.h - i * M.h / 100 - M.h / 100, 9, M.h / 100 + 1); }
       txt(ctx, "√weight", kx2 + 13, M.y + 10, { size: 10.5, col: C.mute }); }
   }, 1.45);
@@ -1053,7 +1071,7 @@ MCJ && MCJ.then(D => {
   const S = D.spec, KEYS = ["ver1", "ver2", "ver3pb"];
   canvas("f10", 0.4, (d) => {
     const { ctx, w, h } = d, narrow = w < 640;
-    const fw = narrow ? w - 80 : (w - 120) * 0.62, zw = narrow ? w - 80 : (w - 120) * 0.38 - 20, ph = narrow ? (h - 170) / 2 : h - 100;
+    const fw = narrow ? w - 80 : (w - 120) * 0.62, zw = narrow ? w - 80 : (w - 120) * 0.38 - 20, ph = narrow ? (h - 190) / 2 : h - 100;
     const Fp = new Plot(ctx, 56, 44, fw, ph, [-11, 11], [0, 1.05]);
     const Zp = new Plot(ctx, narrow ? 56 : 56 + fw + 60, narrow ? 44 + ph + 80 : 44, zw, ph, [7.8, 10.2], [0, 1.05]);
     Fp.clip(c => { c.fillStyle = "rgba(107,114,128,.10)"; c.fillRect(Fp.X(7.8), Fp.y, Fp.X(10.2) - Fp.X(7.8), Fp.h); });
@@ -1065,7 +1083,7 @@ MCJ && MCJ.then(D => {
     }
     txt(ctx, "Hematite through each design", Fp.x, 18, { w: 600, size: 13 });
     txt(ctx, "line 6, enlarged", Zp.x, Zp.y - 22, { w: 600, size: 13 });
-    legend(ctx, Fp.x, h - 8, [["input sextet", C.blue, "line"], ["ver1", C.red, "line"], ["ver2 (in use)", C.purple, "line"], ["ver3, source moved back", C.ink, "dash"]]);
+    legend(ctx, narrow ? 8 : Fp.x, h - 8, [["input sextet", C.blue, "line"], ["ver1", C.red, "line"], ["ver2 (in use)", C.purple, "line"], ["ver3, source moved back", C.ink, "dash"]], w - 16, true);
   }, 1.3);
 });
 
