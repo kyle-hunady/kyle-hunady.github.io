@@ -221,6 +221,8 @@
         var top = split && r.conf != null ? [r.vib, r.el_h, r.conf].reduce(function (t, v) { return t + Math.max(0, v || 0); }, 0) : r.fx;   // drawn top of the bar
         c.fillStyle = INK; c.fillText(r.fx.toFixed(2), x0 + bw / 2, a.Y(Math.max(r.fx, top)) - 5);
       });
+      Array.prototype.forEach.call(root.querySelectorAll('.legend .m-split'), function (e) { e.hidden = !split; });
+      Array.prototype.forEach.call(root.querySelectorAll('.legend .m-whole'), function (e) { e.hidden = split; });
       out.textContent = split ? 'Split shown for Pb, Ge and Si, the elements the thesis decomposed completely: vibrational (rose), electronic (green), configurational (lilac).'
         : 'Measured entropy of fusion. Metals sit near 1 kB/atom; Bi, Ge and Si sit far above.';
     }
@@ -241,7 +243,7 @@
    * Real MACE frames: Pb (fcc) and Ge (diamond) crystal and liquid near the model T_m, 240 CONSECUTIVE
    * saved steps each (Pb every 30 fs, Ge every 20 fs), played forward then back so the loop never jumps. */
   function cells(root) {
-    var cvS = $(root, 'canvas.m-cs'), cvL = $(root, 'canvas.m-cl'), cvG = $(root, 'canvas.m-gr'), pick = $(root, '.m-el'),
+    var cvS = $(root, 'canvas.m-cs'), cvL = $(root, 'canvas.m-cl'), pick = $(root, '.m-el'),
         out = $(root, '.fig-out'), play = $(root, '.m-play'), capS = $(root, '.m-capS'), capL = $(root, '.m-capL');
     getJ(root.dataset.src).then(function (J) {
       var B = J.bulk, P = {}, F = 0, running = !reduced, visible = true, last = 0, grp = [];
@@ -266,17 +268,6 @@
       }
       var vS = viewer(cvS, { group: grp, over: tag('s'), scene: function () { return scene(pick.value + '_s')(); } }),
           vL = viewer(cvL, { group: grp, over: tag('l'), scene: function () { return scene(pick.value + '_l')(); } });
-      function drawGr() {
-        var el = pick.value, s = B[el + '_s'], l = B[el + '_l'], g = ctx2d(cvG), c = g.c;
-        var ym = Math.ceil(Math.max.apply(null, s.gr.concat(l.gr)));
-        var a = axes(g, { x0: 0, x1: 8, y0: 0, y1: ym, xt: [0, 2, 4, 6, 8], yt: [0, Math.round(ym / 2), ym], xl: 'distance from an atom, r (Å)', yl: 'g(r)', L: 34 });
-        [[s, GOLD], [l, BLUE]].forEach(function (p) {
-          c.strokeStyle = p[1]; c.lineWidth = 1.8; c.beginPath();
-          p[0].gr_r.forEach(function (r, i) { var X = a.X(r), Y = a.Y(p[0].gr[i]); if (i) c.lineTo(X, Y); else c.moveTo(X, Y); }); c.stroke();
-        });
-        c.lineWidth = 1; c.setLineDash([3, 3]); c.strokeStyle = RULE; c.beginPath(); c.moveTo(a.X(s.rc), a.T); c.lineTo(a.X(s.rc), g.h - a.B); c.stroke(); c.setLineDash([]);
-        c.fillStyle = INK; c.textAlign = 'left'; c.fillText('first-neighbor shell', a.X(s.rc) + 4, a.T + 10);
-      }
       function caps() {
         var el = pick.value, s = B[el + '_s'], l = B[el + '_l'];
         var ps = function (b) { return (b.movie_frames * b.movie_dt_fs / 1000).toFixed(1); };
@@ -288,7 +279,7 @@
           (dv < 0 ? '  ·  the liquid is denser than the crystal' : '') + '  ·  ' + VIEWHINT;
       }
       function draw() { vS.draw(); vL.draw(); }
-      function full() { caps(); drawGr(); draw(); }
+      function full() { caps(); draw(); }
       function frame(ts) { if (running && visible && ts - last > 40) { last = ts; F++; draw(); } requestAnimationFrame(frame); }
       pick.addEventListener('change', full);
       play.addEventListener('click', function () { running = !running; play.textContent = running ? 'Pause' : 'Play'; });
@@ -419,8 +410,9 @@
         R.forEach(function (r, k) {
           c.strokeStyle = k ? BLUE : GOLD; c.lineWidth = 1.8; c.beginPath();
           r.J.t_ps.forEach(function (tt, i) { var X = a.X(tt), Y = a.Y(r.J.frac_crystal[i]); if (i) c.lineTo(X, Y); else c.moveTo(X, Y); }); c.stroke();
-          c.fillStyle = k ? BLUE : GOLD; c.textAlign = 'right'; var n = r.J.t_ps.length - 1;
-          c.fillText(r.J.T + ' K', a.X(r.J.t_ps[n]) - 4, a.Y(r.J.frac_crystal[n]) - 6);
+          c.fillStyle = k ? BLUE : GOLD; var n = r.J.t_ps.length - 1, fe = r.J.frac_crystal[n];
+          if (fe < 0.3) { c.textAlign = 'left'; c.fillText(r.J.T + ' K', a.X(r.J.t_ps[n]) + 6, a.Y(fe) + 4); }
+          else { c.textAlign = 'right'; c.fillText(r.J.T + ' K', a.X(r.J.t_ps[n]) - 4, a.Y(fe) - 6); }
         });
         c.lineWidth = 1; c.strokeStyle = WHITE; c.beginPath(); c.moveTo(a.X(t), a.T); c.lineTo(a.X(t), g.h - a.B); c.stroke();
       }
@@ -445,7 +437,8 @@
     var box = $(root, '.m-gal');
     getJ(root.dataset.src).then(function (J) {
       var grp = [];
-      J.gallery.forEach(function (T) {
+      var sp = box.dataset.sp;
+      J.gallery.filter(function (T) { return !sp || T.sp === sp; }).forEach(function (T) {
         var fig = document.createElement('figure'), cv = document.createElement('canvas'), cap = document.createElement('figcaption');
         cv.setAttribute('aria-label', T.title); fig.appendChild(cv); fig.appendChild(cap); box.appendChild(fig);
         var badge = { SOLID: GOLD, LIQUID: BLUE, MIXED: LILAC }[T.badge] || INK;
@@ -509,7 +502,7 @@
     });
     c.fillStyle = WHITE; c.textAlign = 'left'; c.font = '500 12px "IBM Plex Mono", monospace'; c.fillText(el, a.L + 4, 14);
     c.font = '10px "IBM Plex Mono", monospace'; c.textAlign = 'right';
-    c.fillStyle = INK; c.fillText((ok ? 'v = 0 at ' + Math.round(z.T) + ' K · ' : '') + 'model ' + (r.Tm ? r.Tm + ' K' : '—') + ' · measured ' + r.Tx + ' K', g.w - 6, 14);
+    c.fillStyle = INK; c.fillText('model ' + (r.Tm ? r.Tm + ' K' : '—') + ' · measured ' + Math.round(r.Tx) + ' K', g.w - 6, 14);
     c.textAlign = 'left'; c.fillStyle = INK; c.fillText('grows ↑', a.L + 4, a.T + 12); c.fillText('melts ↓', a.L + 4, g.h - a.B - 5);
     if (big) {
       c.textAlign = 'left'; c.fillStyle = 'rgba(242,243,240,0.75)'; c.fillText('measured', a.X(r.Tx) + 4, g.h - a.B - 18);

@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261130a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261130b">
 <!-- seo-ld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","@id":"https://doi.org/10.1016/j.actamat.2026.122808","headline":"The entropy of “high-entropy” alloys of transition metals with aluminum","name":"The entropy of “high-entropy” alloys of transition metals with aluminum","author":[{"@type":"Person","@id":"https://kyle-hunady.github.io/#person","name":"Kyle Hunady","url":"https://kyle-hunady.github.io/"},{"@type":"Person","name":"Ihab Elmasri"},{"@type":"Person","name":"Brent Fultz"}],"datePublished":"2026","isPartOf":{"@type":"PublicationVolume","volumeNumber":"321","isPartOf":{"@type":"Periodical","name":"Acta Materialia"}},"pagination":"122808","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.1016/j.actamat.2026.122808"},"url":"https://doi.org/10.1016/j.actamat.2026.122808","about":["high-entropy alloys","heat capacity","vibrational entropy"],"subjectOf":{"@type":"WebPage","url":"https://kyle-hunady.github.io/entropy.html"}}</script><!-- /seo-ld -->
 <!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kyle-hunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://kyle-hunady.github.io/index.html#research"}, {"@type": "ListItem", "position": 3, "name": "Alloy entropy", "item": "https://kyle-hunady.github.io/entropy.html"}]}</script><!-- /crumbs-ld --></head>
 <body>
@@ -98,15 +98,9 @@
     <p class="cap-under"><b>In each case the high-temperature state has more entropy.</b> High-entropy alloys were named for the same argument.</p>
 
     <h3>Four kinds in a metal</h3>
-    <p>The gold-and-blue model counts configurational entropy. A metal has three more kinds, and calorimetry measures those three together.</p>
+    <p>The gold-and-blue model counts configurational entropy. A metal has three more kinds: atoms vibrating about their sites, electrons near the Fermi level moving into empty states just above it, and magnetic moments on Fe, Co, Ni and Mn changing direction. Calorimetry measures those three together.</p>
     <div class="fig" data-hea="kinds">
-      <div class="kinds">
-        <figure><canvas class="hea-kind" aria-label="Five kinds of atom placed at random on a lattice"></canvas><figcaption><b>Configurational</b>The ways to arrange different elements on the lattice sites.</figcaption></figure>
-        <figure><canvas class="hea-kind" aria-label="Atoms vibrating about their lattice sites"></canvas><figcaption><b>Vibrational</b>Atoms vibrating about their sites. The largest term in these alloys.</figcaption></figure>
-        <figure><canvas class="hea-kind" aria-label="Electron energy levels, filled below the Fermi level"></canvas><figcaption><b>Electronic</b>Electrons near the Fermi level moving into empty states just above it.</figcaption></figure>
-        <figure><canvas class="hea-kind" aria-label="Magnetic moments pointing in fluctuating directions"></canvas><figcaption><b>Magnetic</b>The directions the magnetic moments on Fe, Co, Ni and Mn can take.</figcaption></figure>
-      </div>
-      <canvas class="hea-kindbar plot--bar" aria-label="Sizes of the four entropy terms for CoCrFeMnNi at 385 K"></canvas>
+      <canvas class="hea-kindbar plot--bar" style="margin-top:0" aria-label="Sizes of the four entropy terms for CoCrFeMnNi at 385 K"></canvas>
       <p class="cap"><span class="tag-data">data</span><span class="tag-model">model</span><b>In CoCrFeMnNi at 385 K, ideal mixing is about a quarter of the total.</b> Five elements mixed at random give k<sub>B</sub> ln 5 = 1.61 k<sub>B</sub> per atom. Calorimetry gives 4.71 for the other three kinds together, of which density functional theory (DFT) puts 0.16 in the electrons.</p>
     </div>
 
@@ -188,12 +182,6 @@
       <canvas class="hea-delta plot" aria-label="Entropy change on adding aluminum, by contribution, for three alloy families"></canvas>
       <div class="legend"><span><i style="background:var(--steel)"></i>Gain from ideal mixing</span><span><i style="background:#8FA095"></i>Measured change</span><span><i style="background:#A99BC9"></i>Ordering or segregation</span><span><i style="background:var(--accent)"></i>Net change</span></div>
       <p class="cap"><span class="tag-data">data</span><b>Adding aluminum lowered the total entropy in all three families.</b> For the alloy with the most aluminum in each family, ideal mixing gains 0.16–0.22 k<sub>B</sub> per atom and the measured entropy falls by 0.34–0.44. B2 order takes away more in the two Cantor-type alloys. The net changes are −0.46, −0.62 and −0.17 k<sub>B</sub> per atom. The 0.62 lost by Al<sub>1.25</sub>CoCrFeMnNi is close to what going from six equal elements to three would cost in mixing entropy (k<sub>B</sub> ln 2 = 0.69).</p>
-      <details class="details">
-        <summary>All eight alloys at 385 K</summary>
-        <canvas class="hea-budget plot plot--tall" aria-label="Measured and configurational entropy of eight alloys at 385 K"></canvas>
-        <div class="legend"><span><i style="background:#8FA095"></i>Measured (vibrational, electronic, magnetic)</span><span><i style="background:var(--steel)"></i>Configurational (dashed part lost to ordering or segregation)</span></div>
-        <p class="cap">The measured entropy is 2.4 to 4.2 times the ideal mixing entropy in every alloy. Adding manganese to CoCrFeNi raised the measured entropy by 0.10 k<sub>B</sub> per atom, so the drop is specific to aluminum.</p>
-      </details>
     </div>
 
     <h2 class="part" id="sim"><span>IV</span>Simulated vibrations</h2>
@@ -203,10 +191,8 @@
     <h3>Molecular dynamics: what temperature means</h3>
     <p>I placed 160 atoms of Al<sub>0.3</sub>NbTa<sub>0.5</sub>TiZr at random on a BCC lattice in a periodic cell, gave each atom a starting velocity, and stepped Newton’s equations forward 2 femtoseconds at a time, 20,000 steps or 40 picoseconds per run. In a simulation, temperature measures how fast the atoms move: the average kinetic energy per atom is (3/2) k<sub>B</sub>T. A thermostat adjusts the velocities to hold the target temperature.</p>
     <div class="fig" data-hea="md" data-src="assets/data/hea-md.json">
-      <div class="kinds kinds--3">
-        <figure><canvas class="hea-md" aria-label="The 160-atom cell at 50 K, atoms moving"></canvas><figcaption class="hea-mdcap"><b>50 K</b></figcaption></figure>
-        <figure><canvas class="hea-md" aria-label="The 160-atom cell at 150 K, atoms moving"></canvas><figcaption class="hea-mdcap"><b>150 K</b></figcaption></figure>
-        <figure><canvas class="hea-md" aria-label="The 160-atom cell at 300 K, atoms moving"></canvas><figcaption class="hea-mdcap"><b>300 K</b></figcaption></figure>
+      <div class="kinds" style="grid-template-columns:1fr">
+        <figure><canvas class="hea-md" data-k="2" aria-label="The 160-atom cell at 300 K, atoms moving"></canvas><figcaption class="hea-mdcap" data-k="2"><b>300 K</b></figcaption></figure>
       </div>
       <div class="kinds kinds--3 kinds--paths">
         <canvas class="hea-path" aria-label="Path of one niobium atom at 50 K, true scale"></canvas>
@@ -219,18 +205,12 @@
         <label>Motion scale <select class="hea-ex"><option value="1">Actual displacement</option><option value="4" selected>4× displacement</option><option value="10">10× displacement</option></select></label>
         <button class="btn hea-play" type="button">Pause</button>
       </div>
-      <p class="cap"><span class="tag-model">simulation</span><b>Hotter atoms swing farther but stay close to their sites.</b> Top: the full cell from the MACE run. Bottom: the path of one niobium atom over 3 picoseconds, at true scale. Its typical displacement grows from 0.07 Å at 50 K to 0.16 Å at 300 K, against 2.9 Å between neighbors. Swings this small are why a spring model of the bonds works.</p>
+      <p class="cap"><span class="tag-model">simulation</span><b>Hotter atoms swing farther but stay close to their sites.</b> Top: the full cell at 300 K from the MACE run; drag to turn it. Bottom: the path of the ringed niobium atom over 3 picoseconds at 50, 150 and 300 K, at true scale. Its typical displacement grows from 0.07 Å at 50 K to 0.16 Å at 300 K, against 2.9 Å between neighbors. Swings this small are why a spring model of the bonds works.</p>
     </div>
 
     <h3>Phonopy: vibrations from springs</h3>
     <p>Phonopy is an open-source code that finds a crystal’s vibrations from the forces caused by small displacements (<a href="https://doi.org/10.1016/j.scriptamat.2015.07.021" target="_blank" rel="noreferrer">Togo 2015</a>). I moved each atom by 0.01 Å and used MACE for the forces on the other atoms. Near equilibrium those forces act like springs, and phonopy turns the springs into the crystal’s vibration patterns (modes) and their frequencies. Softer springs and heavier atoms give lower frequencies, and lower frequencies give more entropy.</p>
     <div class="fig" data-hea="phon" data-src="assets/data/hea-md.json">
-      <div class="kinds">
-        <figure><canvas class="hea-ph" aria-label="A patch of crystal with every atom on its site"></canvas><figcaption><b>1. Start at equilibrium</b>The elements sit at random on the lattice sites.</figcaption></figure>
-        <figure><canvas class="hea-ph" aria-label="One atom pushed to the right; arrows show forces on its neighbors"></canvas><figcaption><b>2. Displace one atom</b>Gold arrows show the forces on its neighbors. The displacement is drawn 30× larger.</figcaption></figure>
-        <figure><canvas class="hea-ph" aria-label="The same patch drawn with springs between neighbors"></canvas><figcaption><b>3. Find the springs</b>Repeat for every atom to get all the force constants.</figcaption></figure>
-        <figure><canvas class="hea-ph" aria-label="Two vibration patterns of a row of atoms, slow and fast"></canvas><figcaption><b>4. Solve for the modes</b>A slow mode and a fast one.</figcaption></figure>
-      </div>
       <canvas class="hea-phdos plot plot--short" aria-label="Histogram of the vibration energies of the 160-atom cell, bars lit by entropy per mode"></canvas>
       <div class="fig-out" aria-live="polite"></div>
       <div class="fig-controls">
@@ -287,6 +267,6 @@
 
 <script src="assets/js/site.js?v=20261122m1"></script>
 <script src="assets/js/md.js?v=20261116081401"></script>
-<script src="assets/js/hea.js?v=20261130a"></script>
+<script src="assets/js/hea.js?v=20261130b"></script>
 </body>
 </html>

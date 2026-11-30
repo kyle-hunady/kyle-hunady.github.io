@@ -39,7 +39,7 @@ nav, .project__links, .cta, .contact__row { list-style: none; }
                                            that uses it (eyebrow, tags, dates, chips) */
   --rule: rgba(242, 243, 240, 0.10);
   --rust: #C98A7F;        /* "missed / failed" marks: route badges, terminal misses, swap failures */
-  --steel: #7FA7C9;       /* second data color (figs.js BLUE) */
+  --steel: #7FA7C9;       /* second data color */
   /* light figure panels (montecarlo.html reuses slide figures drawn on white) */
   --paper: #F7F7F4;
   --paper-ink: #1E211D;
@@ -1290,6 +1290,6 @@ details.melt-bg summary { font-family: var(--mono); }
 .cell .gbt { fill: var(--steel); } .cell .ctt { fill: var(--accent); } .cell .wt { fill: var(--rust); } .cell .sst { fill: var(--white); }
 .ckt rect.w { stroke: var(--rust); fill: none; } .ckt text.w { fill: var(--rust); font-size: 12px; }
 .ckt .sst { stroke: var(--white); } .ckt text.sst { fill: var(--white); stroke: none; }
-@media (max-width: 640px) { .eis-pair { grid-template-columns: 1fr; } .ckt { max-width: 18rem; margin: 0 auto; } }
+@media (max-width: 640px) { .eis-pair { grid-template-columns: 1fr; } .ckt { max-width: 18rem; margin: 0 auto; } .pg-battery #eis-cell svg.cell { display: none; } }
 .fig--narrow { max-width: 44rem; }
 .out img.narrow { max-width: 520px; margin: 0 auto; }

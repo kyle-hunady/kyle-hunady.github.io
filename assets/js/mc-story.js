@@ -635,14 +635,12 @@ function seg(id, opts, onPick, init) {   // segmented button group
     const xr = zoom === "full" ? [-7, 7] : [4.4, 6.9];
     const yv = REF.y.filter((_, i) => REF.v[i] > xr[0] && REF.v[i] < xr[1]);
     const Q = new Plot(ctx, 0.53 * w, 0.47 * h, 0.44 * w, 0.40 * h, xr, [Math.min(...yv) - 0.02, 1.02]);
-    Q.frame({ energy: w >= 760, nx: zoom === "full" ? 7 : 5, xlabel: "source velocity (mm/s)", ylabel: "transmission" });
+    Q.frame({ nx: zoom === "full" ? 7 : 5, xlabel: "source velocity (mm/s)", ylabel: "transmission" });
     if (T) Q.dots(T.v, T.y, C.data, zoom === "full" ? 1.5 : 2.4); else Q.line(REF.v, REF.y, "#8a8f87", 2.2);
-    const one = smear(f, { c: [Math.cos(r)], q: [1] }), xz = grid(xr[0], xr[1], 400);
-    Q.line(xz, xz.map(one), C.red, 1.1, [4, 3]);
     Q.line(xs, SM["30"], C.blue, sb === "30" ? 2.6 : 1.6);
     Q.line(xs, SM["8"], C.purple, sb === "8" ? 2.6 : 1.6);
     const nw = w < 760;   // the canvas never gets narrower than 640 px (site.css min-width), so shorten the key instead of wrapping it
-    legend(ctx, nw ? 0.46 * w : 0.48 * w, Q.y + Q.h + 44, [T ? ["α-Fe in transmission (measured)", C.data, "dot"] : [nw ? "unbroadened" : "α-Fe unbroadened", "#8a8f87", "line"], [nw ? "30 mm" : "30 mm back", C.blue, "line"], [nw ? "8 mm" : "8 mm back", C.purple, "line"], [`only θ = ${th}°`, C.red, "dash"]]);
+    legend(ctx, nw ? 0.46 * w : 0.48 * w, Q.y + Q.h + 44, [T ? ["α-Fe in transmission (measured)", C.data, "dot"] : [nw ? "unbroadened" : "α-Fe unbroadened", "#8a8f87", "line"], [nw ? "30 mm" : "30 mm back", C.blue, "line"], [nw ? "8 mm" : "8 mm back", C.purple, "line"]]);
   }, 1.4);
 })();
 
@@ -771,12 +769,10 @@ function thetaBar(ctx, x, y, w) {   // the ray colour key: blue at 0 deg to purp
   txt(ctx, "ray angle to the drive axis", x + w + 8, y - 1, { size: 11 });
 }
 
-/* =============== FRAME 6: our heads: the photo and the 3-D model =============== */
+/* =============== FRAME 6: our head as a 3-D model =============== */
 (function () {
-  if (!document.getElementById("f6a")) return;
+  if (!document.getElementById("f6b")) return;
   let head = "fe_8mm";
-  const imgs = {};
-  for (const k in SB.photos) { const im = new Image(); im.src = SB.photos[k].img; imgs[k] = im; }
   seg("f6-head", [["fe_8mm", "α-Fe run, Sep 2026"], ["hem", "hematite run, Nov 2026"]], v => { head = v; build(); }, "fe_8mm");
   let sc = null, G = null;
   function build() {   // the real MC geometry + the ver2 hardware around it (Pb tube, capsule, H50 cap)
@@ -816,29 +812,6 @@ function thetaBar(ctx, x, y, w) {   // the ray colour key: blue at 0 deg to purp
   }
   const sc0x = (S, D) => (S[0] + D[0]) / 2;
   build();
-  // photo + the annotator's own MC ray paths
-  canvas("f6a", 0.82, (d) => {
-    const { ctx, w, h, t } = d, Ph = SB.photos[head], im = imgs[head];
-    const s = Math.min(w / Ph.size[0], h / Ph.size[1]), ox = (w - Ph.size[0] * s) / 2, oy = (h - Ph.size[1] * s) / 2;
-    if (im.complete && im.naturalWidth) ctx.drawImage(im, ox, oy, Ph.size[0] * s, Ph.size[1] * s);
-    ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.fillRect(ox, oy, Ph.size[0] * s, Ph.size[1] * s);
-    const X = p => [ox + p[0] * s, oy + p[1] * s];
-    ctx.lineWidth = 0.8;
-    for (const p of Ph.lost.slice(0, 120)) { ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.beginPath(); ctx.moveTo(...X(p[0])); ctx.lineTo(...X(p[1])); ctx.stroke(); }
-    for (const p of Ph.detected) { ctx.strokeStyle = "rgba(128,90,213,.28)"; ctx.beginPath(); ctx.moveTo(...X(p[0])); ctx.lineTo(...X(p[1])); ctx.lineTo(...X(p[2])); ctx.stroke(); }
-    for (let i = 0; i < 26; i++) {   // photons in flight along detected paths
-      const p = Ph.detected[(i * 37 + Math.floor(t / 1.4 + i / 26) * 11) % Ph.detected.length], k = ((t / 1.4 + i / 26) % 1);
-      const a = k < 0.5 ? X(p[0]) : X(p[1]), b = k < 0.5 ? X(p[1]) : X(p[2]), f = (k % 0.5) / 0.5;
-      ctx.fillStyle = k < 0.5 ? C.src : C.purple; ctx.beginPath(); ctx.arc(a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1]), 3, 0, 7); ctx.fill();
-    }
-    const mean = j => [0, 1].map(c => Ph.detected.reduce((q, p) => q + p[j][c], 0) / Ph.detected.length);
-    for (const [j, lab, col] of [[0, "source", C.src], [1, "sample", C.sample], [2, "detector", C.det]]) {
-      const [x, y] = X(mean(j)); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill();
-      txt(ctx, lab, x + 8, y - 6, { size: 12, w: 700, col, halo: true });
-    }
-    legend(ctx, 8, h - 26, [["leaving the source", C.src, "dot"], ["sample to detector", C.purple, "line"], ["missed the detector", "#9a9a9a", "line"]], w - 16, true);
-    txt(ctx, `${Ph.mc.n_det} detected of ${(Ph.mc.n_launched / 1e6).toFixed(0)} M launched`, 8, h - 8, { size: 11, w: 600, halo: true });
-  }, 0.95);
   // 3-D model of the same head
   const cv3 = document.getElementById("f6b"), cam = orbit(cv3, { yaw: -0.75, pitch: 0.35 });
   canvas("f6b", 0.6, (d, dt) => {
@@ -895,8 +868,8 @@ function thetaBar(ctx, x, y, w) {   // the ray colour key: blue at 0 deg to purp
     : [["fe_8mm", "our head (ver2)"], ["sb8", "source 8 mm back"]];
   const HNAME = Object.fromEntries(HEADS);
   let sys = 0, head = HEADS[0][0];
-  seg("f8-sys", SYS.map((s, i) => [i, s.name.replace(/ \(.*\)/, "")]), v => { sys = +v; table(); }, 0);
-  seg("f8-head", HEADS, v => { head = v; table(); }, head);
+  seg("f8-sys", SYS.map((s, i) => [i, s.name.replace(/ \(.*\)/, "")]), v => { sys = +v; }, 0);
+  seg("f8-head", HEADS, v => { head = v; }, head);
   const fnOf = s => {
     if (s.meas) return v => interp(s.meas.v, s.meas.y, v, 1);
     const xs = grid(-12, 12, 1200), a = xs.map(v => absorb(v, s.ph)), mx = Math.max(...a);
@@ -911,11 +884,6 @@ function thetaBar(ctx, x, y, w) {   // the ray colour key: blue at 0 deg to purp
     let m = 0, m2 = 0; ker.c.forEach((c, i) => { m += ker.q[i] / c; m2 += ker.q[i] / c / c; });
     return { v0, shift: v0 * (m - 1), spread: v0 * Math.sqrt(Math.max(0, m2 - m * m)) };
   };
-  function table() {
-    const rows = SYS.map((s, i) => { const st = stats(s, head); return `<tr class="${i === sys ? "on" : ""}"><td>${SB.transmission ? s.name : s.name.replace(" (published parameters)", "")}</td><td>${st.v0.toFixed(2)}</td><td>${st.shift.toFixed(3)}</td><td>${(st.shift / LW).toFixed(2)}</td><td>${st.spread.toFixed(3)}</td></tr>`; });
-    document.getElementById("f8-table").innerHTML = `<div class="tablewrap"><table class="mini"><thead><tr><th>Sample</th><th>Outermost line (mm/s)</th><th>Shift (mm/s)</th><th>Shift in line widths</th><th>Added spread (mm/s)</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
-  }
-  table();
   canvas("f8", 0.46, (d) => {
     const { ctx, w, h } = d, s = SYS[sys], f = fnOf(s), g = smear(f, kernelOf(head)), narrow = w < 640;
     const xs = grid(-11, 11, 800), ys = xs.map(f), ysm = xs.map(g);
@@ -1071,20 +1039,14 @@ MCJ && MCJ.then(D => {
   const S = D.spec, KEYS = ["ver1", "ver2", "ver3pb"];
   canvas("f10", 0.4, (d) => {
     const { ctx, w, h } = d, narrow = w < 640;
-    const fw = narrow ? w - 80 : (w - 120) * 0.62, zw = narrow ? w - 80 : (w - 120) * 0.38 - 20, ph = narrow ? (h - 190) / 2 : h - 100;
-    const Fp = new Plot(ctx, 56, 44, fw, ph, [-11, 11], [0, 1.05]);
-    const Zp = new Plot(ctx, narrow ? 56 : 56 + fw + 60, narrow ? 44 + ph + 80 : 44, zw, ph, [7.8, 10.2], [0, 1.05]);
-    Fp.clip(c => { c.fillStyle = "rgba(107,114,128,.10)"; c.fillRect(Fp.X(7.8), Fp.y, Fp.X(10.2) - Fp.X(7.8), Fp.h); });
-    for (const P of [Fp, Zp]) {
-      P.frame({ xlabel: "source velocity (mm/s)", nx: P === Fp ? 8 : 4, yticks: P === Fp, ny: 4, ylabel: P === Fp ? "emission (line 6 = 1)" : undefined, yfmt: t => t.toFixed(1) });
-      P.clip(c => { c.fillStyle = "rgba(43,108,176,.10)"; c.beginPath(); c.moveTo(P.X(S.v[0]), P.Y(0)); S.v.forEach((x, k) => c.lineTo(P.X(x), P.Y(S.expected[k]))); c.lineTo(P.X(S.v[S.v.length - 1]), P.Y(0)); c.closePath(); c.fill(); });
-      P.line(S.v, S.expected, C.blue, 1.4);
-      KEYS.forEach(k => P.line(S.v, S[k], VER[k].col, k === "ver2" ? 3 : 1.8, k === "ver3pb" ? [5, 4] : null));
-    }
-    txt(ctx, "Hematite through each design", Fp.x, 18, { w: 600, size: 13 });
-    txt(ctx, "line 6, enlarged", Zp.x, Zp.y - 22, { w: 600, size: 13 });
-    legend(ctx, narrow ? 8 : Fp.x, h - 8, [["input sextet", C.blue, "line"], ["ver1", C.red, "line"], ["ver2 (in use)", C.purple, "line"], ["ver3, source moved back", C.ink, "dash"]], w - 16, true);
-  }, 1.3);
+    const Zp = new Plot(ctx, 56, 44, w - 80, h - (narrow ? 130 : 100), [7.8, 10.2], [0, 1.05]);
+    Zp.frame({ xlabel: "source velocity (mm/s)", nx: 6, yticks: true, ny: 4, ylabel: "emission (line 6 = 1)", yfmt: t => t.toFixed(1) });
+    Zp.clip(c => { c.fillStyle = "rgba(43,108,176,.10)"; c.beginPath(); c.moveTo(Zp.X(S.v[0]), Zp.Y(0)); S.v.forEach((x, k) => c.lineTo(Zp.X(x), Zp.Y(S.expected[k]))); c.lineTo(Zp.X(S.v[S.v.length - 1]), Zp.Y(0)); c.closePath(); c.fill(); });
+    Zp.line(S.v, S.expected, C.blue, 1.4);
+    KEYS.forEach(k => Zp.line(S.v, S[k], VER[k].col, k === "ver2" ? 3 : 1.8, k === "ver3pb" ? [5, 4] : null));
+    txt(ctx, "Hematite line 6 through each design", Zp.x, 18, { w: 600, size: 13 });
+    legend(ctx, narrow ? 8 : Zp.x, h - 8, [["input sextet", C.blue, "line"], ["ver1", C.red, "line"], ["ver2 (in use)", C.purple, "line"], ["ver3, source moved back", C.ink, "dash"]], w - 16, true);
+  }, 0.85);
 });
 
 requestAnimationFrame(loop);

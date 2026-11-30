@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261130a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261130b">
 <!-- seo-ld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Faster entropy estimates with a downloaded force field","description":"Does MACE-OMAT-0, a downloadable force field, reproduce a Caltech thesis’s entropy of melting for Pb, Bi, Sn, Ge and Si? Checked element by element.","url":"https://kyle-hunady.github.io/melting.html","image":"https://kyle-hunady.github.io/assets/img/proj-melting.jpg","inLanguage":"en","author":{"@type":"Person","@id":"https://kyle-hunady.github.io/#person","name":"Kyle Hunady","url":"https://kyle-hunady.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://kyle-hunady.github.io/#website"}}</script><!-- /seo-ld -->
 <!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kyle-hunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kyle-hunady.github.io/index.html#projects"}, {"@type": "ListItem", "position": 3, "name": "Faster entropy estimates", "item": "https://kyle-hunady.github.io/melting.html"}]}</script><!-- /crumbs-ld --></head>
 <body>
@@ -103,11 +103,11 @@
     <div class="fig" data-melt="fus">
       <canvas class="m-fus plot" aria-label="Measured entropy of fusion of six elements as bars, split into parts for Pb, Ge and Si"></canvas>
       <div class="fig-out" aria-live="polite"></div>
-      <div class="legend"><span><i style="background:var(--rust);border-radius:1px"></i>Vibrational</span><span><i style="background:#8FA095;border-radius:1px"></i>Electronic</span><span><i style="background:#A99BC9;border-radius:1px"></i>Configurational</span><span><i style="background:rgba(143,160,149,0.35);border-radius:1px"></i>Total only</span><span><i style="background:#F2F3F0;height:2px"></i>Measured total</span><span><i style="background:transparent;border:1px dashed #F2F3F0"></i>Richards’ rule ≈ 1.1</span></div>
+      <div class="legend"><span class="m-split"><i style="background:var(--rust);border-radius:1px"></i>Vibrational</span><span class="m-split"><i style="background:#8FA095;border-radius:1px"></i>Electronic</span><span class="m-split"><i style="background:#A99BC9;border-radius:1px"></i>Configurational</span><span class="m-split"><i style="background:rgba(143,160,149,0.35);border-radius:1px"></i>Total only</span><span class="m-split"><i style="background:#F2F3F0;height:2px"></i>Measured total</span><span class="m-whole" hidden><i style="background:#8FA095;border-radius:1px"></i>Measured</span><span><i style="background:transparent;border:1px dashed #F2F3F0"></i>Richards’ rule ≈ 1.1</span></div>
       <div class="fig-controls">
         <label><input class="m-parts" type="checkbox" checked> Split into parts</label>
       </div>
-      <p class="cap"><span class="tag-data">literature</span><b>These are the targets: her measured totals and her split.</b> Bar height is the measured entropy of fusion. For lead, germanium and silicon the bar is split into her computed parts (thesis Table 4.1), which add up to her computed total; the white tick marks the measured one. The semiconductors gain over three times the entropy of a simple metal, and for lead almost all of it is configurational.</p>
+      <p class="cap"><span class="tag-data">literature</span><b>These are the targets: her measured totals and her split.</b> Bar height is the measured entropy of fusion. For lead, germanium and silicon the bar is split into her computed parts (thesis Table 4.1), which add up to her computed total (lead’s small negative vibrational part is drawn below zero); the white tick marks the measured one. The semiconductors gain over three times the entropy of a simple metal, and for lead almost all of it is configurational.</p>
     </div>
 
     <h2 class="part" id="tm"><span>II</span>Melting points come out low</h2>
@@ -119,14 +119,12 @@
         <figure><canvas class="m-cs" aria-label="Crystal cell from molecular dynamics, atoms vibrating"></canvas><figcaption class="m-capS"><b>Crystal</b></figcaption></figure>
         <figure><canvas class="m-cl" aria-label="Liquid cell from molecular dynamics, atoms moving freely"></canvas><figcaption class="m-capL"><b>Liquid</b></figcaption></figure>
       </div>
-      <canvas class="m-gr plot plot--short" aria-label="Pair distribution function g of r for the crystal and the liquid"></canvas>
-      <div class="legend"><span><i style="background:var(--accent)"></i>Crystal</span><span><i style="background:var(--steel)"></i>Liquid</span></div>
       <div class="fig-out" aria-live="polite"></div>
       <div class="fig-controls">
         <label>Element <select class="m-el"><option value="Pb">Lead (metal)</option><option value="Ge">Germanium (semiconductor)</option></select></label>
         <button class="btn m-play" type="button">Pause</button>
       </div>
-      <p class="cap"><span class="tag-model">simulation</span><b>MACE keeps a proper crystal and liquid for lead and germanium, so its melting points are worth reading.</b> Replayed from saved MACE trajectories, both phases at one temperature and zero pressure. Lead keeps about the same number of neighbors when it melts. Germanium goes from four bonded neighbors to almost six and gets denser, as ice does. The lower plot is the pair distribution g(r), the relative chance of finding another atom at distance r.</p>
+      <p class="cap"><span class="tag-model">simulation</span><b>MACE keeps a proper crystal and liquid for lead and germanium, so its melting points are worth reading.</b> Replayed from saved MACE trajectories, both phases at one temperature and zero pressure. Lead keeps about the same number of neighbors when it melts. Germanium goes from four bonded neighbors to almost six and gets denser, as ice does.</p>
     </div>
 
     <h3>Lead melts at 611 K in the model</h3>
@@ -152,23 +150,21 @@
     </div>
 
     <h3>Four more elements melt early</h3>
-    <p>Trying another element costs nothing extra, so I ran the same test on bismuth, zinc, germanium and silicon.</p>
+    <p>Trying another element costs nothing extra, so I ran the same test on bismuth, zinc, germanium and silicon. All four melt early in the model: bismuth by 100 K, zinc by 233 K, germanium by 386 K and silicon by 233 K. The plots show germanium and silicon, which have the most runs.</p>
     <div class="fig" data-melt="vt" data-src="assets/data/melt-extra.json">
       <div class="melt3d" style="--n:2;--nm:1;--h:12rem">
-        <canvas class="m-vt" data-el="Bi" aria-label="Interface velocity against temperature for bismuth slab runs"></canvas>
-        <canvas class="m-vt" data-el="Zn" aria-label="Interface velocity against temperature for zinc slab runs"></canvas>
         <canvas class="m-vt" data-el="Ge" aria-label="Interface velocity against temperature for germanium slab runs"></canvas>
         <canvas class="m-vt" data-el="Si" aria-label="Interface velocity against temperature for silicon slab runs"></canvas>
       </div>
       <div class="legend"><span><i style="background:var(--accent)"></i>Crystal grows</span><span><i style="background:var(--steel)"></i>Crystal melts</span><span><i style="background:rgba(242,243,240,0.55)"></i>No clear motion</span><span><i style="background:rgba(242,243,240,0.25);border-radius:1px"></i>MACE melting point</span><span><i style="background:transparent;border:1px dashed #F2F3F0"></i>Experiment</span></div>
       <div class="fig-out" aria-live="polite"></div>
-      <p class="cap"><span class="tag-model">simulation</span><b>Bismuth, zinc, germanium and silicon all melt 100–390 K below experiment in the model.</b> Same read-off as for lead; the shaded band is the model melting point. Open circles failed a start-up check.</p>
+      <p class="cap"><span class="tag-model">simulation</span><b>Germanium melts at 825 K in the model and silicon at 1450 K, 386 K and 233 K below experiment.</b> Same read-off as for lead; the shaded band is the model melting point with its uncertainty. Open circles failed a start-up check.</p>
     </div>
     <p>For tin there is nothing to bracket: the model’s β-tin crystal falls apart 180–255 K below the real melting point.</p>
     <div class="fig" data-melt="gallery" data-src="assets/data/melt-extra.json">
-      <div class="m-gal melt3d" style="--n:4;--nm:2;--h:10rem"></div>
+      <div class="m-gal melt3d" data-sp="Sn" style="--n:2;--nm:2;--h:12rem"></div>
       <div class="legend"><span><i style="background:var(--accent)"></i>Crystal-like atom</span><span><i style="background:var(--steel)"></i>Liquid-like atom</span></div>
-      <p class="cap"><span class="tag-model">simulation</span><b>MACE keeps the crystals of lead, bismuth, germanium and silicon, and loses β-tin, which is why tin has no model melting point.</b> Each measured crystal sits beside the last frame of a constant-pressure MACE run. Zinc is shown above its model melting point, so it melts.</p>
+      <p class="cap"><span class="tag-model">simulation</span><b>MACE does not hold β-tin together, which is why tin has no model melting point.</b> Left, β-tin at its measured lattice. Right, a MACE run started from it at 505 K, the measured melting point, after 24 ps at constant pressure: 1% of the atoms are still crystal-like.</p>
     </div>
 
     <h2 class="part" id="fusion"><span>III</span>Entropy of fusion: close except lead</h2>
@@ -219,16 +215,14 @@
       <h3>What MACE sees</h3>
       <p>MACE (<a href="https://arxiv.org/abs/2206.07697" target="_blank" rel="noreferrer">Batatia et al. 2022</a>) writes the energy as a sum over atoms, each depending only on the atoms within 6 Å. It is a graph neural network: each pair inside the cutoff is an edge, and in each of two layers every atom collects direction- and distance-aware messages from its neighbors, so information travels up to 12 Å. MACE-OMAT-0 was trained on Meta’s OMat24 set (<a href="https://arxiv.org/abs/2410.12771" target="_blank" rel="noreferrer">Barroso-Luque et al. 2024</a>), over 100 million DFT calculations that include distorted, rattled and high-temperature structures, which is what makes liquids worth trying.</p>
       <div class="fig" data-melt="cutoff">
-        <div class="melt3d" style="--n:3;--nm:1;--h:15rem">
+        <div class="melt3d" style="--n:1;--nm:1;--h:18rem">
           <figure><canvas class="m-cut" data-xtal="Pb" aria-label="Ideal fcc lead around one atom, with the 6 angstrom MACE cutoff sphere; 18 atoms inside"></canvas></figure>
-          <figure><canvas class="m-cut" data-xtal="Ge" aria-label="Ideal diamond germanium around one atom, with the 6 angstrom cutoff sphere; 34 atoms inside"></canvas></figure>
-          <figure><canvas class="m-cut" data-xtal="Bi" aria-label="Ideal A7 bismuth around one atom, with the 6 angstrom cutoff sphere; 25 atoms inside"></canvas></figure>
         </div>
         <div class="fig-out" aria-live="polite"></div>
         <div class="fig-controls">
           <label><input class="m-lay2" type="checkbox"> Show the second layer (12 Å)</label>
         </div>
-        <p class="cap"><span class="tag-model">model</span><b>MACE reads 18 to 34 neighbors directly, depending on how the crystal packs.</b> Perfect crystals at their measured room-temperature lattices: close-packed lead, open diamond germanium and layered bismuth. The gold sphere is the 6 Å cutoff around the white atom; the bright atoms inside it are the ones the model reads.</p>
+        <p class="cap"><span class="tag-model">model</span><b>In lead, MACE reads 18 neighbors directly.</b> A perfect fcc lead crystal at its measured room-temperature lattice. The gold sphere is the 6 Å cutoff around the white atom; the bright atoms inside it are the ones the model reads.</p>
       </div>
     </details>
 
@@ -271,6 +265,6 @@
 </footer>
 
 <script src="assets/js/site.js?v=20261122m1"></script>
-<script src="assets/js/melt.js?v=20261130a"></script>
+<script src="assets/js/melt.js?v=20261130b"></script>
 </body>
 </html>
