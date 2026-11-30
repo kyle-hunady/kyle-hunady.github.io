@@ -238,7 +238,8 @@ h3.project__title { font-size: 0.9rem; font-weight: 500; margin: 0.3rem 0 0.45re
 .project__body p { font-size: 0.8rem; line-height: 1.55; flex: 1; }
 
 /* the quick links Kyle wanted: one row of small labelled chips per card */
-.project__links { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+.project__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.9rem; }
+.project__links .project__more { margin-top: 0; }
 .project__links a {
   font-size: 0.68rem;
   letter-spacing: 0.06em;
