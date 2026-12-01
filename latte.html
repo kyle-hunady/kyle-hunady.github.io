@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=cup2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261130b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261201b">
 <!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kyle-hunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Latte log", "item": "https://kyle-hunady.github.io/latte.html"}]}</script><!-- /crumbs-ld --></head>
 <body class="cafe">
 <a class="skip" href="#gallery">Skip to content</a>
@@ -63,6 +63,7 @@
   <div class="container"><div class="latte-top"><p class="latte-badge" id="latte-badge"></p></div>
     <p class="latte-badge" id="cafe-months-label">Photos by month</p>
     <div class="cafe-months" id="cafe-months" role="img" aria-label="Latte photos by month"></div>
+    <p class="cafe-caffeine" id="cafe-caffeine"></p>
 
     <div class="latte-grid" id="latte-grid"></div>
   </div>
@@ -115,6 +116,9 @@
   // The badge and the chart label share the same first and latest dates.
   badge.textContent = `${all.length} cups · ${day(all[0])} to ${day(all[all.length - 1])}`;
 
+  // Caffeine: every latte is a double shot, ~64 mg per 1 oz espresso shot (USDA FoodData Central).
+  const MG = 130, g = (n) => (n * MG / 1000).toFixed(1);
+
   // One bar per calendar month from the first cup to the latest, empty months included.
   const counts = {};
   all.forEach((n) => { const d = ym(dates[n]); if (d) { const k = d[0] * 12 + d[1]; counts[k] = (counts[k] || 0) + 1; } });
@@ -128,12 +132,15 @@
     for (let k = lo; k <= hi; k++) {
       const c = counts[k] || 0;
       const col = document.createElement('div'); col.className = 'cafe-month';
-      col.title = `${c} ${c === 1 ? 'cup' : 'cups'} in ${LONG[k % 12]} ${Math.floor(k / 12)}`;
+      col.title = `${c} ${c === 1 ? 'cup' : 'cups'} in ${LONG[k % 12]} ${Math.floor(k / 12)} · ${g(c)} g caffeine`;
       // An empty month gets zero height and no 3px minimum, so it reads as a gap.
       const bar = c ? `height:${Math.round(100 * c / peak)}%` : 'height:0;min-height:0';
       col.innerHTML = `<span style="${bar}"></span><b>${MON[k % 12]}</b>`;
       mbox.appendChild(col);
     }
+    const top = idx.reduce((a, b) => (counts[b] > counts[a] ? b : a));
+    document.getElementById('cafe-caffeine').innerHTML =
+      `Every latte is a double shot, about ${MG} mg of caffeine. That puts the log at <b>${g(all.length)} g of caffeine</b>; the busiest month, ${name(top)}, was ${g(counts[top])} g.`;
   }
 
   let order = [...all].reverse();   // newest first
