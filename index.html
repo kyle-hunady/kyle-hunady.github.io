@@ -13,12 +13,13 @@
 <meta property="og:image" content="https://kyle-hunady.github.io/assets/img/og-card.png?v=20261201d">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0C0B">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="favicon-32.png" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico?v=cup1" sizes="any">
+<link rel="icon" href="favicon.svg?v=cup1" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=cup1" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=cup1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261130b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261201a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Kyle Hunady","url":"https://kyle-hunady.github.io/",
  "jobTitle":"PhD candidate, Materials Science","affiliation":{"@type":"CollegeOrUniversity","name":"California Institute of Technology"},
@@ -51,7 +52,7 @@
 <!-- =========================================================== header ==== -->
 <header>
   <div class="container header__container">
-    <div class="me me--disc"><img src="assets/img/hero-disc.png" alt="Kyle Hunady" width="416" height="416"></div>
+    <a class="me me--disc me--flip" href="latte.html" aria-label="Kyle Hunady. Flip for a latte, then on to the latte log"><span class="me__card"><img class="me__front" src="assets/img/hero-disc.png" alt="Kyle Hunady" width="416" height="416"><img class="me__back" src="assets/img/hero-latte.jpg" alt="" width="416" height="416" loading="lazy"></span></a>
     <p class="header__eyebrow">Kyle Hunady</p>
     <h1>Materials science PhD candidate</h1>
     <p class="header__role">Caltech · Brent Fultz group</p>
@@ -225,5 +226,9 @@
 
 <script src="assets/js/site.js?v=20261122m1"></script>
 <script src="assets/js/cards.js?v=20261130a" defer></script>
+<script>/* profile flip: touch devices flip on the first tap, follow the link on the second */
+(function(){var a=document.querySelector('.me--flip');if(!a||!matchMedia('(hover: none)').matches)return;
+a.addEventListener('click',function(e){if(!a.classList.contains('is-flipped')){e.preventDefault();a.classList.add('is-flipped');}});
+document.addEventListener('click',function(e){if(!a.contains(e.target))a.classList.remove('is-flipped');});})();</script>
 </body>
 </html>
