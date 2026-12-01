@@ -390,25 +390,27 @@
         // view down fcc [110], the close-packed direction, so the crystal reads as columns; on the square
         // cross-section (x - y) mod L is the exact periodic projection coordinate (same as the static image)
         var hv = L[0] / Math.SQRT2, sc = Math.min((IW - 140) / L[2], 400 / hv), x0 = (IW - L[2] * sc) / 2, y0 = 245 + row * 510,
-            r = Math.max(4, Math.round(1.05 * sc)), nb = Math.ceil(N / 8), pts = [], FADE = 2.2;
+            r = Math.max(4, Math.round(1.05 * sc)), nb = Math.ceil(N / 8), pts = [], E = r / sc;
         for (var i = 0; i < N; i++) {
           var p = [];
           for (var k = 0; k < 3; k++) { var a = R.F[(f0 * N + i) * 3 + k] / 256, d = R.F[(f1 * N + i) * 3 + k] / 256 - a; d -= Math.round(d); p.push(((a + wgt * d) % 1 + 1) % 1 * L[k]); }
+          p[2] = ((p[2] - R.zs) % L[2] + L[2]) % L[2];   // crystal starts at the left face, like the static image
           var cr = (R.C[(wgt < 0.5 ? f0 : f1) * nb + (i >> 3)] >> (i & 7)) & 1;
           var sv = ((p[0] - p[1]) % L[0] + L[0]) % L[0], dep = ((p[0] + p[1]) % L[0] + L[0]) % L[0];
-          // periodic images within FADE Å of a face fade in/out, so nothing jumps across the box
-          var os = [[sv, 1]], oz = [[p[2], 1]];
-          if (sv > L[0] - FADE) os.push([sv - L[0], 1 - (L[0] - sv) / FADE]); if (sv < FADE) os.push([sv + L[0], 1 - sv / FADE]);
-          if (p[2] > L[2] - FADE) oz.push([p[2] - L[2], 1 - (L[2] - p[2]) / FADE]); if (p[2] < FADE) oz.push([p[2] + L[2], 1 - p[2] / FADE]);
-          os.forEach(function (a1) { oz.forEach(function (c1) {
-            var al = a1[1] * c1[1]; if (al > 0.05) pts.push([x0 + c1[0] * sc, y0 + a1[0] / Math.SQRT2 * sc, dep, cr, al < 1 ? 0.6 * al : 1]);
-          }); });
+          // an atom within one radius of a face is also drawn at its periodic image; the box clip cuts both at the
+          // face, so atoms cross it cleanly instead of fading (the fade read as a smudge round every edge)
+          var os = [sv], oz = [p[2]];
+          if (sv > L[0] - E) os.push(sv - L[0]); if (sv < E) os.push(sv + L[0]);
+          if (p[2] > L[2] - E) oz.push(p[2] - L[2]); if (p[2] < E) oz.push(p[2] + L[2]);
+          os.forEach(function (a1) { oz.forEach(function (c1) { pts.push([x0 + c1 * sc, y0 + a1 / Math.SQRT2 * sc, dep, cr]); }); });
         }
         pts.sort(function (a2, b2) { return b2[2] - a2[2]; });
-        pts.forEach(function (q) { ctx.globalAlpha = q[4] * (1 - 0.45 * dim); ctx.drawImage(sprite(q[3] ? GOLD : BLUE, r), q[0] - r, q[1] - r); });
+        ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, L[2] * sc, hv * sc); ctx.clip();
+        ctx.globalAlpha = 1 - 0.45 * dim;
+        pts.forEach(function (q) { ctx.drawImage(sprite(q[3] ? GOLD : BLUE, r), q[0] - r, q[1] - r); });
+        ctx.restore();
         ctx.globalAlpha = 1; ctx.font = "500 60px 'IBM Plex Mono', Consolas, monospace"; ctx.fillStyle = "#F2F3F0";
-        // caption sits above the faded periodic images (FADE/sqrt2 * sc + r above y0), not on them
-        var cy = y0 - Math.round(FADE / Math.SQRT2 * sc) - r - 44, xr = x0 + L[2] * sc;
+        var cy = y0 - 44, xr = x0 + L[2] * sc;
         ctx.fillText(key + " K · the crystal " + (key === "590" ? "grows" : "melts"), x0, cy);
         ctx.fillStyle = "rgba(242,243,240,0.55)"; ctx.textAlign = "right";
         var ps = (R.t_ps[0] + u * (R.t_ps[nf - 1] - R.t_ps[0])).toFixed(0) + " ps";
@@ -435,7 +437,14 @@
         if (J) return go();
         if (loading) return; loading = true;
         fetch("assets/data/melt-thumb.json").then(function (r) { return r.json(); }).then(function (d) {
-          Object.keys(d.runs).forEach(function (k) { d.runs[k].F = dec(d.runs[k].f); d.runs[k].C = dec(d.runs[k].c); });
+          Object.keys(d.runs).forEach(function (k) {
+            var R = d.runs[k]; R.F = dec(R.f); R.C = dec(R.c);
+            // shift z so the frame-0 crystal (circular mean of its atoms) sits in the left half of the box
+            var N = R.n, nb = Math.ceil(N / 8), cs = 0, sn = 0, nc = 0;
+            for (var i = 0; i < N; i++) if ((R.C[i >> 3] >> (i & 7)) & 1) { var th = R.F[i * 3 + 2] / 256 * 2 * Math.PI; cs += Math.cos(th); sn += Math.sin(th); nc++; }
+            var zc = nc ? ((Math.atan2(sn, cs) / (2 * Math.PI)) % 1 + 1) % 1 : 0;
+            R.zs = (zc - nc / N / 2) * R.box[2];
+          });
           J = d; if (el.__meltWant !== false) go();
         }).catch(function () { loading = false; });
       },
