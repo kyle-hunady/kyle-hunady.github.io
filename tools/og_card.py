@@ -17,7 +17,7 @@ SS = 3                                                     # supersample, then d
 STRIP = [  # (source, centre-x, centre-y, crop height as a fraction of the source height)
     ("assets/img/proj-calorimetry.jpg", .53, .50, .62),          # heat-capacity puck
     ("assets/img/gallery/art/resin-lamp.jpg", .50, .56, .66),    # resin lamp
-    ("assets/img/og-src-latte.jpg", .47, .50, .90),             # the latte (coffee-cropper/new-1118/PXL_20261006_165853168, Kyle 2026-11-30; warmed + vignetted when exported)
+    ("assets/img/og-src-latte.jpg", .437, .43, .84),             # the latte (coffee-cropper/new-1118/PXL_20261006_165853168, Kyle 2026-11-30; warmed + vignetted when exported)
     ("assets/img/gallery/art/star-on-bed.jpg", .50, .52, .78),   # modular origami star folded from printed pages
 ]
 
