@@ -132,56 +132,56 @@
         <div class="project__thumb" data-motion="lit" data-strip="assets/img/proj-literature-strip.jpg?v=20261122"><img src="assets/img/proj-literature.jpg" alt="A Claude Code prompt running /lit-fetch on questions I have asked, such as how GRCop-42 and GRCop-84 compare for additively manufactured rocket combustion chambers (23 papers read, report written). Behind it, first pages of papers from my literature library." width="1252" height="772" loading="lazy"><div class="lit-prompt" aria-hidden="true"><div class="lit-prompt__run is-shown"><span class="lit-prompt__p">&#x276F;</span> <b class="lit-prompt__cmd" data-type="45">/lit-fetch</b> <span data-type="20">how do GRCop-42 and GRCop-84 compare for additively manufactured rocket combustion chambers?</span><span class="lit-prompt__st" data-count="23"><span class="lit-prompt__ok">&#x2713;</span> 23 papers read &#xB7; report written</span></div><div class="lit-prompt__run"><span class="lit-prompt__p">&#x276F;</span> <b class="lit-prompt__cmd" data-type="45">/lit-fetch</b> <span data-type="20">curate 30 papers on miniaturized M&#xF6;ssbauer and XRF; report on possible improvements to our own system</span><span class="lit-prompt__st" data-count="52"><span class="lit-prompt__ok">&#x2713;</span> 52 papers read &#xB7; report written</span></div><div class="lit-prompt__run"><span class="lit-prompt__p">&#x276F;</span> <b class="lit-prompt__cmd" data-type="45">/lit-fetch</b> <span data-type="20">where does a measured entropy drop on adding Al to high-entropy alloys sit in the HEA literature?</span><span class="lit-prompt__st" data-count="50"><span class="lit-prompt__ok">&#x2713;</span> 50 papers read &#xB7; report written</span></div></div></div>
         <div class="project__body"><div class="project__tag">Research tools</div>
           <h3 class="project__title">Getting up to speed on a question with Claude Code</h3>
-          <p>I built tools around Claude Code that find papers through open-access and library APIs, pull the text, tables and plotted data out of them, and write a short report on what is known. The same tools serve every project and use as little of my Claude usage as they can.</p>
+          <p>Claude Code tools that find papers, extract their data, and write a report.</p>
           <span class="project__more">Project page →</span></div>
       </a>
       <a class="project" href="montecarlo.html">
         <div class="project__thumb" data-motion="mc"><img src="assets/img/proj-montecarlo.png?v=20261119" alt="3-D model of the spectrometer head with a see-through collimator and detector housing, photon paths colored by angle, next to a simulated iron spectrum before and after broadening" width="1252" height="782" loading="lazy"></div>
         <div class="project__body"><div class="project__tag">Simulation · Mössbauer spectrometer</div>
           <h3 class="project__title">Simulating photon paths in a Mössbauer spectrometer</h3>
-          <p>My Monte Carlo model follows photons from the source to the sample and on to the detector. Photons that travel at an angle to the drive’s motion pick up a smaller Doppler shift, which broadens the spectral lines. The layout sets both the count rate and that broadening, so I compare designs in the model before we change the hardware. It predicts that moving the source back in the next design doubles the count rate at the same line sharpness.</p>
+          <p>A photon-path model I use to compare detector layouts before we build them.</p>
           <span class="project__more">Project page →</span></div>
       </a>
       <a class="project" href="melting.html">
         <div class="project__thumb" data-motion="melt"><img src="assets/img/proj-melting.jpg?v=20261122b" alt="Two simulated lead slabs, half crystal (gold) and half liquid (blue): at 590 K the crystal grows, at 663 K it melts" width="900" height="562" loading="lazy"></div>
         <div class="project__body"><div class="project__tag">Thermodynamics · machine-learned potentials</div>
           <h3 class="project__title">Faster entropy estimates with a downloaded force field</h3>
-          <p>Fitting a machine-learned potential for each material takes weeks of quantum-mechanical calculations. Pretrained models built from existing databases skip that step and get most of the way there. I test how far one, MACE-OMAT-0, goes on the entropy of melting by repeating a study from our group that used custom-fitted models.</p>
+          <p>Testing a pretrained machine-learned potential on the entropy of melting.</p>
           <span class="project__more">Project page →</span></div>
       </a>
       <a class="project" href="https://github.com/kyle-hunady/pulse-height-distribution" target="_blank" rel="noreferrer">
         <div class="project__thumb" data-motion="drift" style="--ox:45%;--oy:45%"><img src="assets/img/proj-sca.jpg" alt="Detector pulses on an oscilloscope screen" width="900" height="562" loading="lazy"></div>
         <div class="project__body"><div class="project__tag">Lab tools · open source</div>
           <h3 class="project__title">Setting energy windows for gas-filled detectors</h3>
-          <p>Setting an energy window means knowing what the detector’s pulses look like. This Python script reads pulses from an oscilloscope and plots their heights, so you can see where to set the window on a single-channel analyzer.</p>
+          <p>Plots detector pulse heights from an oscilloscope to set an energy window.</p>
           <span class="project__more"><svg><use href="#i-github"/></svg> pulse-height-distribution →</span></div>
       </a>
       <a class="project" href="battery.html">
         <div class="project__thumb project__thumb--split" data-motion="drift"><img src="assets/img/proj-lirap-half.jpg" alt="Lithium-rich anti-perovskite electrolyte samples prepared by different milling methods" width="449" height="562" loading="lazy"><img src="assets/img/proj-nmc.jpg" alt="A cast NMC cathode drying on aluminum foil, with its mass written along the edge" width="560" height="700" loading="lazy"></div>
         <div class="project__body"><div class="project__tag">Battery materials · Georgia Tech, 2019–2022</div>
           <h3 class="project__title">Solid electrolytes and Li-ion cathodes</h3>
-          <p>In Gleb Yushin’s lab, I changed how we milled a lithium-rich anti-perovskite electrolyte and raised its ionic conductivity roughly tenfold. In a second project, I used a common shampoo ingredient to make pores in nickel-manganese-cobalt oxide (NMC) cathodes. At 3C, a 20-minute discharge rate, the porous coating delivered about 17% more capacity.</p>
+          <p>A solid electrolyte with tenfold higher conductivity, and porous NMC cathodes.</p>
           <span class="project__more">Project page →</span></div>
       </a>
       <a class="project" href="https://github.com/kyle-hunady/walk-or-run-mta" target="_blank" rel="noreferrer">
         <div class="project__thumb" data-motion="anim" data-anim="assets/img/proj-subway-anim.webp?v=20261123b"><img src="assets/img/proj-subway-poster.jpg?v=20261123a" alt="The subway arrival display in its 3D-printed case, with the ESP32 board lit inside. The OLED lists the next 2 trains each way; the southbound times read 0 and 17 minutes, and in the loop they change to 17 and 26 as that train leaves" width="896" height="560" loading="lazy"></div>
         <div class="project__body"><div class="project__tag">Personal · open source</div>
           <h3 class="project__title">Subway arrival display</h3>
-          <p>I built a small OLED display that shows when the next New York City subway trains are coming. An ESP32 reads the MTA’s live GTFS Realtime feed and updates the screen, so you can tell whether to walk or run for your train.</p>
+          <p>An ESP32 display of live NYC subway times, so you know whether to run.</p>
           <span class="project__more"><svg><use href="#i-github"/></svg> walk-or-run-mta →</span></div>
       </a>
       <a class="project" href="art.html">
         <div class="project__thumb" data-motion="drift" style="--ox:45%;--oy:68%"><img src="assets/img/proj-art.jpg" alt="A blue-green lamp made of wood, clear resin, and fairy lights" width="900" height="562" loading="lazy"></div>
         <div class="project__body"><div class="project__tag">Art</div>
           <h3 class="project__title">I love lamps</h3>
-          <p>And vector graphics. And modular origami. And plants, cyanotypes, electroplating and other stuff.</p>
+          <p>And vector graphics. And modular origami. And plants, cyanotypes, and more.</p>
           <span class="project__more">See the gallery →</span></div>
       </a>
       <a class="project" href="bc.html">
         <div class="project__thumb"><img src="assets/img/proj-bc.png" alt="A hand-drawn diagram of an Arduino loop" width="1038" height="649" loading="lazy"></div>
         <div class="project__body"><div class="project__tag">Personal software</div>
           <h3 class="project__title">B.C. (before Claude)</h3>
-          <p>I wrote two Inkscape extensions and a Minecraft server plugin, and built an ESP32 camera that uploads photos to Google Drive.</p>
+          <p>Inkscape extensions, a Minecraft plugin, and an ESP32 camera.</p>
           <span class="project__more">Browse the projects →</span></div>
       </a>
   </div>
