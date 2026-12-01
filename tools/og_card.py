@@ -14,10 +14,10 @@ FD = os.path.join(sys.argv[1], "")
 W, H, M = 1200, 627, 72
 BG, WHITE, MUTED, ACCENT = (11, 12, 11), (242, 243, 240), (186, 188, 184), (217, 178, 111)
 SS = 3                                                     # supersample, then downscale for clean edges
-STRIP = [  # (source, centre-x, centre-y, crop height as a fraction of the source height)
+STRIP = [  # order follows the subtitle: alloy thermo (Cp puck), Mossbauer instrument (MC head), then making, then people
     ("assets/img/proj-calorimetry.jpg", .53, .50, .62),          # heat-capacity puck
-    ("assets/img/gallery/art/resin-lamp.jpg", .50, .56, .66),    # resin lamp
     ("assets/img/og-src-mc.png", .50, .44, .80),                 # photon Monte Carlo head: source, beam through the opening, detector (frame of the live card animation, assets/js/cards.js mcHead, labels off)
+    ("assets/img/gallery/art/resin-lamp.jpg", .50, .56, .66),    # resin lamp
     ("assets/img/outreach/alpine.jpg", .50, .64, .74),           # Caltech Alpine Club group hike, banner centred
 ]
 
