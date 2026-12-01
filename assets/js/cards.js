@@ -362,7 +362,7 @@
   /* ------------------------------------------------------- melting slabs (melting.html card) */
   // Both 1,024-atom MACE lead slabs from melt-sele (assets/data/melt-thumb.json, written by website_export.py):
   // 590 K, where the crystal (gold) grows, and 663 K, where it melts into the liquid (blue). 40 saved frames per run,
-  // interpolated; played forward, then rewound 4x faster (a rewind mark beside the clock) so the loop has no jump.
+  // interpolated; played forward, then rewound 4x faster (a rewind mark over each slab) so the loop has no jump.
   // Atoms crossing a periodic face fade across.
   function meltSlabs(el) {
     var cv = document.createElement("canvas"), ctx = cv.getContext("2d"); if (!ctx) return null;
@@ -413,11 +413,12 @@
         ctx.fillStyle = "rgba(242,243,240,0.55)"; ctx.textAlign = "right";
         var ps = (R.t_ps[0] + u * (R.t_ps[nf - 1] - R.t_ps[0])).toFixed(0) + " ps";
         ctx.fillText(ps, xr, cy); ctx.textAlign = "left";
-        if (rev) {   // rewind mark: two small left-pointing triangles left of the clock
-          ctx.globalAlpha = dim;
-          var gx = xr - ctx.measureText(ps).width - 22, gh = 17;
-          [0, 1].forEach(function (j) { var bx = gx - j * 26; ctx.beginPath(); ctx.moveTo(bx, cy - 21 - gh); ctx.lineTo(bx, cy - 21 + gh); ctx.lineTo(bx - 26, cy - 21); ctx.closePath(); ctx.fill(); });
-          ctx.globalAlpha = 1;
+        if (rev) {   // rewind mark: two left-pointing triangles centred over this slab, on the dimmed atoms
+          var mx = x0 + L[2] * sc / 2, my = y0 + hv * sc / 2, gh = Math.round(Math.min(hv * sc * 0.3, 110)), gw = Math.round(gh * 1.1);
+          ctx.globalAlpha = 0.85 * dim; ctx.fillStyle = "#F2F3F0";
+          ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 24;
+          [0, 1].forEach(function (j) { var bx = mx + gw - j * gw; ctx.beginPath(); ctx.moveTo(bx, my - gh); ctx.lineTo(bx, my + gh); ctx.lineTo(bx - gw, my); ctx.closePath(); ctx.fill(); });
+          ctx.shadowBlur = 0; ctx.shadowColor = "transparent"; ctx.globalAlpha = 1;
         }
       });
     }
