@@ -27,6 +27,7 @@ PAGES = {
     "instrument.html": (RESEARCH, "Reading rocks with gamma rays"),
     "sinrg.html": (RESEARCH, "Reading rocks with gamma rays"),
     "melting.html": (PROJECTS, "Faster entropy estimates"),
+    "order.html": (PROJECTS, "Order and disorder"),
     "montecarlo.html": (PROJECTS, "Spectrometer modeling"),
     "battery.html": (PROJECTS, "Battery materials"),
     "automation.html": (PROJECTS, "Literature workflow"),
@@ -84,7 +85,8 @@ def apply(page):
     text = path.read_text(encoding="utf-8")
     text = strip_block(strip_block(text, HTML_OPEN, HTML_CLOSE), LD_OPEN, LD_CLOSE)
     if HEADER not in text:
-        raise SystemExit(f"{page}: no page header to put the trail in")
+        print(f"{page}: no page header to put the trail in (skipped)")
+        return
     steps = trail(page, section, label)
     text = text.replace(HEADER, f"{HEADER}\n    {crumbs_html(steps)}", 1)
     text = text.replace("</head>", f"\n{crumbs_ld(steps)}</head>", 1)
