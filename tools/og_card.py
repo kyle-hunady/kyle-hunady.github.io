@@ -18,7 +18,7 @@ STRIP = [  # (source, centre-x, centre-y, crop height as a fraction of the sourc
     ("assets/img/proj-calorimetry.jpg", .53, .50, .62),          # heat-capacity puck
     ("assets/img/gallery/art/resin-lamp.jpg", .50, .56, .66),    # resin lamp
     ("assets/img/og-src-mc.png", .50, .44, .80),                 # photon Monte Carlo head: source, beam through the opening, detector (frame of the live card animation, assets/js/cards.js mcHead, labels off)
-    ("assets/img/gallery/art/star-on-bed.jpg", .50, .52, .78),   # modular origami star folded from printed pages
+    ("assets/img/outreach/alpine.jpg", .50, .64, .74),           # Caltech Alpine Club group hike, banner centred
 ]
 
 
