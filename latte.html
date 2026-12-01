@@ -63,7 +63,6 @@
   <div class="container"><div class="latte-top"><p class="latte-badge" id="latte-badge"></p></div>
     <p class="latte-badge" id="cafe-months-label">Photos by month</p>
     <div class="cafe-months" id="cafe-months" role="img" aria-label="Latte photos by month"></div>
-    <p class="cafe-caffeine" id="cafe-caffeine"></p>
 
     <div class="latte-grid" id="latte-grid"></div>
   </div>
@@ -114,10 +113,10 @@
   const ym = (s) => { const r = /^([A-Z][a-z]{2}) \d{1,2}, (\d{4})$/.exec(s || ''); return r && MON.includes(r[1]) ? [+r[2], MON.indexOf(r[1])] : null; };
 
   // The badge and the chart label share the same first and latest dates.
-  badge.textContent = `${all.length} cups · ${day(all[0])} to ${day(all[all.length - 1])}`;
-
   // Caffeine: every latte is a double shot, ~64 mg per 1 oz espresso shot (USDA FoodData Central).
   const MG = 130, g = (n) => (n * MG / 1000).toFixed(1);
+  badge.textContent = `${all.length} cups · ${day(all[0])} to ${day(all[all.length - 1])} · ${g(all.length)} g caffeine`;
+  badge.title = `Every latte is a double shot, about ${MG} mg of caffeine`;
 
   // One bar per calendar month from the first cup to the latest, empty months included.
   const counts = {};
@@ -138,9 +137,6 @@
       col.innerHTML = `<span style="${bar}"></span><b>${MON[k % 12]}</b>`;
       mbox.appendChild(col);
     }
-    const top = idx.reduce((a, b) => (counts[b] > counts[a] ? b : a));
-    document.getElementById('cafe-caffeine').innerHTML =
-      `Every latte is a double shot, about ${MG} mg of caffeine. That puts the log at <b>${g(all.length)} g of caffeine</b>; the busiest month, ${name(top)}, was ${g(counts[top])} g.`;
   }
 
   let order = [...all].reverse();   // newest first
