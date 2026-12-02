@@ -265,3 +265,21 @@
   }, { threshold: 0.25 });
   vids.forEach(function (v) { io.observe(v); });
 })();
+
+/* Optional-depth sections (<details>): figures drawn while a section was closed have zero width, so redraw them
+   when it opens (every figure script already redraws on window resize). A link to an anchor inside a closed
+   section opens it first, so the parts list and in-text links never land on a hidden heading. */
+(function () {
+  document.addEventListener('toggle', function (e) {
+    if (e.target.tagName === 'DETAILS' && e.target.open) window.dispatchEvent(new Event('resize'));
+  }, true);
+  function openFor(hash) {
+    if (!hash || hash.length < 2) return;
+    var el = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!el) return;
+    for (var p = el.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
+    if (el.closest('details')) setTimeout(function () { el.scrollIntoView(); }, 30);
+  }
+  window.addEventListener('hashchange', function () { openFor(location.hash); });
+  openFor(location.hash);
+})();

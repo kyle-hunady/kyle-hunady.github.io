@@ -1357,3 +1357,8 @@ dl.role dd { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); 
   .page dl.role dd { font-size: var(--fs-prose); }
   .page .bcitem .bcitem__fig { grid-column: 1 / -1; padding: 0.6rem; }
 }
+
+/* Homepage: a link inside a stretched-link research block sits above the stretched title link. */
+.thread__inline { position: relative; z-index: 4; color: var(--accent); }
+/* One plain line under the Projects heading that says what the section holds and points back to Research. */
+.proj-intro { color: var(--muted); margin: 0 0 1.6rem; max-width: 60ch; }

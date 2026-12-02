@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=cup3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261202c">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202r">
 <!-- seo-ld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Getting up to speed on a question with Claude Code","description":"How I use Claude Code to learn quickly what the literature says on a question. The example: GRCop-42 or GRCop-84 for a 3-D printed rocket chamber liner.","url":"https://kyle-hunady.github.io/automation.html","image":"https://kyle-hunady.github.io/assets/img/lit-grcop-conductivity.png","inLanguage":"en","author":{"@type":"Person","@id":"https://kyle-hunady.github.io/#person","name":"Kyle Hunady","url":"https://kyle-hunady.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://kyle-hunady.github.io/#website"}}</script><!-- /seo-ld -->
 <!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kyle-hunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kyle-hunady.github.io/index.html#projects"}, {"@type": "ListItem", "position": 3, "name": "Literature workflow", "item": "https://kyle-hunady.github.io/automation.html"}]}</script><!-- /crumbs-ld --></head>
 <body>
@@ -64,6 +64,19 @@
 <main id="main" class="page">
   <div class="container">
 
+    <p>I built research tools that find papers, get the full text where access is permitted, pull out the text, tables and figure data, record where every number came from, and build a report from a shared kit. Claude Code runs them. The paper summaries and the report text are Claude's output, checked by scripts, a second Claude review and me. The question below, GRCop-42 or GRCop-84, is a worked example.</p>
+    <p><a href="lit/grcop.html" target="_blank" rel="noreferrer">Read the report it produced (version 2) ↗</a></p>
+
+    <h2>What I built</h2>
+    <p>The commands are short because the work behind them lives in tools I built up across projects. Claude Code calls them; it doesn't rebuild them each time.</p>
+    <p><b>Finding and getting papers.</b> It asks the free indexes first (OpenAlex, Crossref, Unpaywall, arXiv, OSTI) and then the publishers' text-mining APIs that Caltech's subscriptions cover, such as Elsevier, Wiley and Springer. When it cannot get a paper legally, because of a paywall or a publisher's bot check, it hands me the DOI instead. In this example it got 20 of 26 papers on its own. That is where the second command comes from.</p>
+    <p><b>Reading them.</b> Text and tables are pulled out of the PDFs on my laptop. Data that only exists as a plot gets digitized from the figure, read straight from the drawing when the PDF has one and from the image when it doesn't. I tested that step on made-up figures with known answers before trusting it. That is how the report puts two papers' measurements on the same axes.</p>
+    <p><b>Writing the report.</b> Every report is built from one shared kit, so they all read the same way: the answer first, then one section per claim, with figures and a short note on how each number was found. A script checks the page and a second Claude reviews it before I see it. Each paper also gets a short summary saved with the project, so the next question on the same topic starts from those instead of the PDFs.</p>
+    <p><b>Keeping it cheap.</b> It looks in local databases before going to the web and ends long work with a short hand-off note, so a fresh session does not reread everything.</p>
+    <p>All of these tools sit in one shared folder that every project calls. A fix made while answering this question is already there for the next one.</p>
+
+    <h2>A worked example with two copper alloys</h2>
+
     <p>The example question is which of two NASA copper alloys, GRCop-42 or GRCop-84, to use for a 3-D printed rocket combustion-chamber liner. The liner is the inner wall that carries the flame's heat into the coolant, so it has to conduct heat well and stay strong while hot. Both alloys are copper strengthened by fine particles of Cr2Nb, a hard chromium-niobium compound, and GRCop-84 has about twice as much of it. More particles add strength and cost conductivity, and GRCop-42 has fewer of them (<a href="https://doi.org/10.1016/j.mtcomm.2023.106665" target="_blank" rel="noreferrer">Chen et al. 2023</a>).</p>
 
     <p class="turn"><b>1</b> · I type</p>
@@ -75,11 +88,10 @@
     <div class="out">
       <p>It searched for papers, read 20, and wrote the report as a short article: an answer, an introduction, one question per claim, figures re-plotted from the papers' own tables, the crystal structures of the two phases, and micrographs from the papers.</p>
       <p>Its answer, shortened, was that GRCop-42 has about half the Cr2Nb of GRCop-84. It gives up some room-temperature strength for 5-15% more thermal conductivity and about 20% faster printing (<a href="https://doi.org/10.2514/6.2019-4228" target="_blank" rel="noreferrer">Gradl et al. 2019</a>). Both alloys have been fired as printed liners, but never side by side.</p>
-      <p><a href="lit/grcop-v1.html" target="_blank" rel="noreferrer">Open the report it built (version 1)</a>. The updated version is shown below.</p>
-      <h3 class="ghead">The 20 papers it got and read</h3>
-      <p class="glegend"><span class="route r-oa">open-access PDF</span> <span class="route r-lib">Caltech library or XML full text</span> · one line per paper on what it adds, from Claude's summary</p>
+      <p><a href="lit/grcop-v1.html" target="_blank" rel="noreferrer">Open the first version of the report</a>. The final version is at the end of this page.</p>
+      <p class="glegend"><span class="route r-oa">open-access PDF</span> <span class="route r-lib">Caltech library or XML full text</span> · the summaries are Claude's</p>
       <p class="glegend">L-PBF or SLM: printing by a laser melting thin layers of powder. DED or LENS: powder blown into a moving laser spot. HIP: hot isostatic pressing, a hot, high-pressure hold that closes pores. IN718: a nickel alloy used for the outer jacket. LOX/H2: liquid oxygen and hydrogen.</p>
-      <details class="gfold" open><summary>Show or hide the 20 papers</summary>
+      <details class="gfold"><summary>The 20 papers it got and read, one line each on what it adds</summary>
       <div class="pgrid">
         <a class="pcard pcard--read" href="https://doi.org/10.1007/s11665-007-9175-3" target="_blank" rel="noreferrer"><span class="pcard__img"><span class="pcard__cover"><small>Journal of Materials Engineering and Performance</small><b>Comparison of GRCop-84 to Other Cu Alloys with High Thermal Conductivities</b><i>de Groh et al., 2008</i><em>library PDF</em></span></span><span class="pcard__body"><span class="pcard__meta"><span class="route r-lib">Caltech library PDF</span> Journal of Materials Engineering and Performance</span><span class="pcard__title">Comparison of GRCop-84 to Other Cu Alloys with High Thermal Conductivities</span><span class="pcard__who">de Groh et al., 2008</span><span class="pcard__sum">GRCop-84 keeps its strength through a braze cycle that softens the precipitation-hardened Cu alloys</span></span></a>
         <a class="pcard pcard--read" href="https://doi.org/10.1016/j.proeng.2013.03.217" target="_blank" rel="noreferrer"><span class="pcard__img"><span class="pcard__cover"><small>Procedia Engineering</small><b>Comparison of Creep Properties of Four Copper Alloys and Creep Based Stress Analysis of a Rocket Engine Combustion Chamber</b><i>Asraff, 2013</i><em>full text as XML</em></span></span><span class="pcard__body"><span class="pcard__meta"><span class="route r-lib">full text (XML)</span> Procedia Engineering</span><span class="pcard__title">Comparison of Creep Properties of Four Copper Alloys and Creep Based Stress Analysis of a Rocket Engine Combustion Chamber</span><span class="pcard__who">Asraff, 2013</span><span class="pcard__sum">Fitted creep strain of Cu-8Cr-4Nb is about 4 times lower than Cu-4Cr-2Nb at 927 K</span></span></a>
@@ -112,7 +124,7 @@
         <a class="pcard pcard--miss" href="https://doi.org/10.2351/7.0001139" target="_blank" rel="noreferrer"><span class="pcard__img"><span class="pcard__cover"><small>Journal of Laser Applications</small><b>Process development for laser powder bed fusion of GRCop-42 using a 515 nm laser source</b><i>Gruber et al., 2023</i><em>not fetched</em></span></span><span class="pcard__body"><span class="pcard__meta"><span class="route r-miss">handed back</span> Journal of Laser Applications</span><span class="pcard__title">Process development for laser powder bed fusion of GRCop-42 using a 515 nm laser source</span><span class="pcard__who">Gruber et al., 2023</span><span class="pcard__sum">Open access, but the publisher's site stopped the download. A process study of L-PBF GRCop-42 with a green 515 nm laser.</span></span></a>
         <a class="pcard pcard--miss" href="https://doi.org/10.3390/cryst15060547" target="_blank" rel="noreferrer"><span class="pcard__img"><span class="pcard__cover"><small>Crystals</small><b>Preparation of GRCop-42 Cu Alloy by Laser-Directed Energy Deposition: Role of Laser Power on Densification, Microstructure, and Properties</b><i>Liu et al., 2025</i><em>not fetched</em></span></span><span class="pcard__body"><span class="pcard__meta"><span class="route r-miss">handed back</span> Crystals</span><span class="pcard__title">Preparation of GRCop-42 Cu Alloy by Laser-Directed Energy Deposition: Role of Laser Power on Densification, Microstructure, and Properties</span><span class="pcard__who">Liu et al., 2025</span><span class="pcard__sum">Open access, but the publisher's site stopped the download. A process study of how DED laser power sets GRCop-42 density.</span></span></a>
       </div></details>
-      <p class="note">In this turn it made the search, the paper summaries it did not already have (three helper agents wrote them in parallel), a table of every plotted value and where in its paper it was found, and the report.</p>
+      <p class="note">In this turn it made the search, the paper summaries it did not already have, a table of every plotted value and where in its paper it was found, and the report.</p>
     </div>
 
     <p class="turn"><b>2</b> · I do</p>
@@ -140,13 +152,6 @@
       <div class="rframe"><div class="rframe__bar"><span>The updated report (version 2)</span><a href="lit/grcop.html" target="_blank" rel="noreferrer">Open full page &#8599;</a></div><iframe src="lit/grcop.html" title="The updated report (version 2)" loading="lazy"></iframe></div>
     </div>
 
-    <h2>What sits behind the two commands</h2>
-    <p>The commands are short because the work behind them lives in tools I built up across projects. Claude Code calls them; it doesn't rebuild them each time.</p>
-    <p><b>Finding and getting papers.</b> It asks the free indexes first (OpenAlex, Crossref, Unpaywall, arXiv, OSTI) and then the publishers' text-mining APIs that Caltech's subscriptions cover, such as Elsevier, Wiley and Springer. When it cannot get a paper legally, because of a paywall or a publisher's bot check, it hands me the DOI instead. In this example it got 20 of 26 papers on its own. That is where the second command comes from.</p>
-    <p><b>Reading them.</b> Text and tables are pulled out of the PDFs on my laptop. Data that only exists as a plot gets digitized from the figure, read straight from the drawing when the PDF has one and from the image when it doesn't. I tested that step on made-up figures with known answers before trusting it. That is how the report puts two papers' measurements on the same axes.</p>
-    <p><b>Writing the report.</b> Every report is built from one shared kit, so they all read the same way: the answer first, then one section per claim, with figures and a short note on how each number was found. A script checks the page and a second Claude reviews it before I see it. Each paper also gets a short summary saved with the project, so the next question on the same topic starts from those instead of the PDFs.</p>
-    <p><b>Keeping it cheap.</b> My Claude usage is the real cost, so the setup tries hard not to waste it. It looks in local databases before going to the web, sends parallel reading to smaller helper agents, and ends long work with a short hand-off note so a fresh session can pick up without rereading everything.</p>
-    <p>All of these tools sit in one shared folder that every project calls. A fix made while answering this question is already there for the next one.</p>
 
     <div class="next-links"><a class="btn" href="index.html#projects">All projects</a></div>
   </div>
@@ -157,6 +162,6 @@
   <small>Kyle Hunady · Pasadena, CA · updated November 2026</small>
 </footer>
 
-<script src="assets/js/site.js?v=20261202a"></script>
+<script src="assets/js/site.js?v=20261202r"></script>
 </body>
 </html>

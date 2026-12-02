@@ -867,7 +867,7 @@ function thetaBar(ctx, x, y, w) {   // the ray colour key: blue at 0 deg to purp
   ] : MIN.map(m => ({ k: m.k, name: m.name + " (published parameters)", ph: m.ph }));
   const HEADS = SB.transmission
     ? [["hem", "hematite head"], ["fe_8mm", "α-Fe head"], ["fe_highsmear", "high-smear head (provisional)"]]
-    : [["fe_8mm", "our head (ver2)"], ["sb8", "source 8 mm back"]];
+    : [["fe_8mm", "our head (ver2)"], ["sb8", "simplified head, source 8 mm back"]];
   const HNAME = Object.fromEntries(HEADS);
   let sys = 0, head = HEADS[0][0];
   seg("f8-sys", SYS.map((s, i) => [i, s.name.replace(/ \(.*\)/, "")]), v => { sys = +v; }, 0);
@@ -1047,7 +1047,7 @@ MCJ && MCJ.then(D => {
     Zp.line(S.v, S.expected, C.blue, 1.4);
     KEYS.forEach(k => Zp.line(S.v, S[k], VER[k].col, k === "ver2" ? 3 : 1.8, k === "ver3pb" ? [5, 4] : null));
     txt(ctx, "Hematite line 6 through each design", Zp.x, 18, { w: 600, size: 13 });
-    legend(ctx, narrow ? 8 : Zp.x, h - 8, [["input sextet", C.blue, "line"], ["ver1", C.red, "line"], ["ver2 (in use)", C.purple, "line"], ["ver3, source moved back", C.ink, "dash"]], w - 16, true);
+    legend(ctx, narrow ? 8 : Zp.x, h - 8, [["input sextet", C.blue, "line"], [VER.ver1.name, C.red, "line"], [VER.ver2.name, C.purple, "line"], [VER.ver3pb.name, C.ink, "dash"]], w - 16, true);
   }, 0.85);
 });
 

@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=cup3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261202c">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202r">
 
 <!-- seo-ld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Reading rocks with gamma rays","description":"SiNRG, a small Mössbauer and X-ray fluorescence head for reading rocks on Mars: what the iron tells you, what limits its spectra, and a better head design.","url":"https://kyle-hunady.github.io/instrument.html","image":"https://kyle-hunady.github.io/assets/img/proj-spectrometer.jpg","inLanguage":"en","author":{"@type":"Person","@id":"https://kyle-hunady.github.io/#person","name":"Kyle Hunady","url":"https://kyle-hunady.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://kyle-hunady.github.io/#website"}}</script><!-- /seo-ld -->
 <!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kyle-hunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://kyle-hunady.github.io/index.html#research"}, {"@type": "ListItem", "position": 3, "name": "Reading rocks with gamma rays", "item": "https://kyle-hunady.github.io/instrument.html"}]}</script><!-- /crumbs-ld --></head>
@@ -86,29 +86,40 @@
       </svg></div>
       <figcaption><b>The prototype head.</b> A rock goes in front of three openings: the ²⁴¹Am source for X-ray fluorescence, the silicon drift detector that counts photons from both, and the ⁵⁷Co source for Mössbauer spectroscopy, which a small piezo drive moves back and forth.</figcaption></figure>
 
-    <div class="callout tldr"><div>SiNRG is a lab prototype of a small instrument head for Mars. Pressed against a rock, it measures the elements (<b>X-ray fluorescence</b>, XRF) and which minerals hold the iron (<b>Mössbauer spectroscopy</b>) with one detector. Some iron minerals form in water, and the Mössbauer spectrometers on the Spirit and Opportunity rovers found them on Mars. Mössbauer spectra are slow to collect and their lines blur, and the head’s geometry trades one against the other. In the model, moving the source closer collects <b>8× the counts</b> but widens the outer iron line from 0.31 to 0.73 mm/s (line widths are given as source velocity). I measured the drive, debugged the counting electronics and modeled the photon paths. The model predicts that a redesigned head could keep today’s sharpness at about twice the count rate. No hardware has tested that yet.</div></div>
+    <div class="callout tldr"><div>SiNRG is a lab prototype of a small instrument head for Mars. Pressed against a rock, it measures the elements (<b>X-ray fluorescence</b>, XRF) and which minerals hold the iron (<b>Mössbauer spectroscopy</b>) with one detector. Mössbauer spectra are slow to collect and their lines blur, and the head’s geometry trades one against the other. In the model, moving the source closer collects <b>8× the counts</b> but widens the outer iron line from 0.31 to 0.73 mm/s (line widths are given as source velocity). The model predicts that a redesigned head could keep today’s photon-angle broadening at about twice the count rate. No hardware has tested that yet.</div></div>
 
     <h2 id="what-i-did">What I did</h2>
-    <p class="lead-line">I worked out which part of the head costs counts and which blurs lines.</p>
     <ul class="bullets">
-      <li><b>Drive.</b> Measured the real velocity of the moving source with a laser vibrometer. Its error repeats the same way every cycle, so it can be mapped and corrected. Compared candidate feedback sensors.</li>
-      <li><b>Counting electronics.</b> Traced and debugged the firmware that files each detected photon by the source velocity at that moment.</li>
+      <li><b>Drive.</b> Measured the real velocity of the moving source with a laser vibrometer. Compared candidate feedback sensors.</li>
+      <li><b>Counting electronics.</b> Debugged the counting chain that files each detected photon by the source velocity at that moment.</li>
       <li><b>Photon model.</b> Wrote a Monte Carlo model of photon paths and measured the assembled head from photographs to feed it (<a href="montecarlo.html#pipeline">how the model works</a>). It covers only the blur from photon angles (<a href="montecarlo.html#limits">what the model leaves out</a>).</li>
       <li><b>A better head.</b> The model predicts that moving the source about 12 mm back in the next design keeps today’s line sharpness at about twice the count rate (the prediction has not been tested on hardware; <a href="montecarlo.html#heads">design comparison</a>).</li>
     </ul>
 
     <div class="nbmap" role="navigation" aria-label="On this page"><ol class="parts">
       <li><a href="#what-i-did"><b>What I did</b><span>Drive, counting electronics, photon model, a better head</span></a></li>
-      <li><a href="#iron"><b>I. What the iron says</b><span>Minerals an element map can’t separate</span></a></li>
-      <li><a href="#how"><b>II. How the head works</b><span>Two sources, one detector, a moving source</span></a></li>
-      <li><a href="#limits"><b>III. What limits a spectrum</b><span>Counting time against line sharpness</span></a></li>
-      <li><a href="#status"><b>IV. Status</b><span>Where the prototype stands</span></a></li>
+      <li><a href="#how"><b>I. One head, two measurements</b><span>Elements and iron minerals from one detector</span></a></li>
+      <li><a href="#limits"><b>II. What limits a spectrum</b><span>Counting time against line sharpness</span></a></li>
+      <li><a href="#status"><b>III. Status</b><span>Where the prototype stands, and the bench</span></a></li>
     </ol></div>
 
-    <h2 class="part" id="iron"><span>I</span>What the iron says</h2>
+    <h2 class="part" id="how"><span>I</span>One head, two measurements</h2>
     <p class="lead-line">XRF lists a rock’s elements. Mössbauer tells you which minerals hold the iron, and some of those form in water.</p>
     <p>In olivine the iron crystallized from magma; in goethite or jarosite it sat in water. XRF sees the same iron in both. Mössbauer separates them, because an iron nucleus feels the atoms around it.</p>
 
+    <p>MIMOS II, the Mössbauer spectrometer on the Spirit and Opportunity rovers [<a href="https://doi.org/10.1029/2003JE002138" target="_blank" rel="noreferrer">Klingelhöfer et al. 2003</a>], found goethite [<a href="https://doi.org/10.1029/2005JE002584" target="_blank" rel="noreferrer">Morris et al. 2006</a>], jarosite [<a href="https://doi.org/10.1126/science.1104653" target="_blank" rel="noreferrer">Klingelhöfer et al. 2004</a>] and carbonate [<a href="https://doi.org/10.1126/science.1189667" target="_blank" rel="noreferrer">Morris et al. 2010</a>], all minerals that form in water. Perseverance carries none. At Cheyava Falls its X-ray instrument measured the iron but could not say whether it was Fe²⁺ or Fe³⁺ [<a href="https://doi.org/10.1038/s41586-025-09413-0" target="_blank" rel="noreferrer">Hurowitz et al. 2025</a>].</p>
+
+    <h3>One detector, two kinds of signal</h3>
+    <p>The ²⁴¹Am source makes each element in the rock give off X-rays at its own energies. The ⁵⁷Co source gives off 14.4 keV gamma rays that only ⁵⁷Fe nuclei absorb, and the rock sends some back as 14.4 keV gamma rays and 6.4 keV iron X-rays. About 2% of natural iron is ⁵⁷Fe. Reading what comes back from the rock, rather than what passes through a thin sample, is called backscatter, and the rock needs no preparation.</p>
+    <div class="fig fig--light">
+      <canvas role="img" id="fx" class="story" aria-label="Two schematic detector spectra on one energy axis: with the americium source, element peaks for potassium, calcium, titanium, manganese, iron, nickel, strontium and zirconium; with the cobalt source, the 14.4 keV Mössbauer line and the 6.4 keV iron X-ray"></canvas>
+      <p class="cap"><span class="tag-model">schematic</span><b>One detector reads both: element lines from ²⁴¹Am, iron lines from ⁵⁷Co.</b> The two ⁵⁷Co lines carry the Mössbauer signal, and the electronics count only the shaded windows. Peak heights are illustrative for a basalt.</p>
+    </div>
+
+    <h3>Moving the source scans the energy</h3>
+    <p>A ⁵⁷Fe nucleus absorbs the gamma ray only if the energy matches to about one part in three trillion, and the atoms around it shift that match by billionths of an electronvolt. Moving the source at 1 mm/s shifts the gamma ray by 48 neV through the Doppler effect, so the drive sweeps the source back and forth and the electronics file each detected photon by the source velocity at that moment.</p>
+
+    <details class="details" id="measurement-more"><summary>More on the measurement: mineral spectra, Mars data, depth and the velocity sweep (4 figures, 1 table)</summary>
     <h3>Same elements, different minerals</h3>
     <div class="fig fig--light">
       <canvas role="img" id="fm" class="story" aria-label="Model spectra of mineral pairs with the same elements: bulk magnetite versus nanophase oxide, ilmenite versus pyroxene, jarosite versus hematite"></canvas>
@@ -122,8 +133,7 @@
       <p>All lines 0.28 mm/s wide (FWHM). Magnetite grains a few nanometers across flip their magnetization faster than the nucleus can measure it, so their six lines collapse into a doublet.</p></details>
     </div>
 
-    <h3>On Mars</h3>
-    <p>MIMOS II, the Mössbauer spectrometer on the Spirit and Opportunity rovers [<a href="https://doi.org/10.1029/2003JE002138" target="_blank" rel="noreferrer">Klingelhöfer et al. 2003</a>], found goethite in the Columbia Hills [<a href="https://doi.org/10.1029/2005JE002584" target="_blank" rel="noreferrer">Morris et al. 2006</a>] and jarosite at Meridiani Planum [<a href="https://doi.org/10.1126/science.1104653" target="_blank" rel="noreferrer">Klingelhöfer et al. 2004</a>] and carbonate at Comanche [<a href="https://doi.org/10.1126/science.1189667" target="_blank" rel="noreferrer">Morris et al. 2010</a>], all minerals that form in water. Perseverance carries none. At Cheyava Falls its X-ray instrument measured the iron but could not say whether it was Fe²⁺ or Fe³⁺ [<a href="https://doi.org/10.1038/s41586-025-09413-0" target="_blank" rel="noreferrer">Hurowitz et al. 2025</a>].</p>
+    <h3>Mars spectra</h3>
     <div class="fig fig--light">
       <canvas role="img" id="f4" class="story" aria-label="Four Mössbauer spectra from Mars with their published fits. Olivine dominates at Adirondack, pyroxene at Bounce Rock, hematite at Berry Bowl and goethite at Clovis."></canvas>
       <p class="cap"><span class="tag-data">archived data</span><b>Four rocks on Mars, four iron minerals.</b> The main mineral in each rock reads straight off its spectrum. Dots are counts from NASA’s Planetary Data System; curves rebuild the published fits [<a href="https://doi.org/10.1029/2005JE002584" target="_blank" rel="noreferrer">Morris et al. 2006</a>, <a href="https://doi.org/10.1029/2006JE002791" target="_blank" rel="noreferrer">2006b</a>].</p>
@@ -141,18 +151,7 @@
       </tbody>
     </table></div></div>
 
-    <h2 class="part" id="how"><span>II</span>How the head works</h2>
-    <p class="lead-line">Two sources, one detector on the same side of the rock, and a source that moves a few millimeters per second.</p>
-
-    <h3>One detector, two kinds of signal</h3>
-    <p>The ²⁴¹Am source makes each element in the rock give off X-rays at its own energies. The ⁵⁷Co source gives off 14.4 keV gamma rays that only ⁵⁷Fe nuclei absorb, and the rock sends some back as 14.4 keV gamma rays and 6.4 keV iron X-rays. About 2% of natural iron is ⁵⁷Fe. Reading what comes back from the rock, rather than what passes through a thin sample, is called backscatter, and the rock needs no preparation.</p>
-    <div class="fig fig--light">
-      <canvas role="img" id="fx" class="story" aria-label="Two schematic detector spectra on one energy axis: with the americium source, element peaks for potassium, calcium, titanium, manganese, iron, nickel, strontium and zirconium; with the cobalt source, the 14.4 keV Mössbauer line and the 6.4 keV iron X-ray"></canvas>
-      <p class="cap"><span class="tag-model">schematic</span><b>One detector reads both: element lines from ²⁴¹Am, iron lines from ⁵⁷Co.</b> The two ⁵⁷Co lines carry the Mössbauer signal, and the electronics count only the shaded windows. Peak heights are illustrative for a basalt.</p>
-    </div>
-
-    <h3>Moving the source scans the energy</h3>
-    <p>A ⁵⁷Fe nucleus absorbs the gamma ray only if the energy matches to about one part in three trillion, and the atoms around it shift that match by billionths of an electronvolt. Moving the source at 1 mm/s shifts the gamma ray by 48 neV through the Doppler effect. So the drive sweeps the source back and forth, and the electronics file each detected photon by the source velocity at that moment.</p>
+    <h3>The velocity sweep</h3>
     <div class="fig fig--light">
       <canvas role="img" id="f3" class="story" aria-label="A source on a drive moving toward a sample, its displacement and velocity over one cycle, and a spectrum of counts per velocity channel that grows only under a moving red marker"></canvas>
       <div class="fig-controls"><button type="button" class="btn btn--light" id="f3-play">Pause</button><button type="button" class="btn btn--light" id="f3-reset">Restart</button><span class="seg" id="f3-samp"></span><span class="seg" id="f3-speed"></span></div>
@@ -165,8 +164,9 @@
       <canvas role="img" id="fd" class="story" aria-label="Three rocks side by side on one depth axis from 0 to 800 micrometers. 95 percent of the 14.4 keV signal comes from the top 303 micrometers of basalt, 768 of lunar highland soil and 54 of hematite; for the 6.4 keV signal, 91, 170 and 48."></canvas>
       <p class="cap"><span class="tag-model">model</span><b>The 6.4 keV signal comes from nearer the surface.</b> In basalt and soil it comes from 3 to 5 times shallower than the 14.4 keV signal; in hematite both stay in the top 55 µm. Shading follows how much signal each depth gives, and the line marks 95%. From X-ray attenuation data [<a href="https://doi.org/10.1016/S0969-806X(01)00227-4" target="_blank" rel="noreferrer">Elam et al. 2002</a>] at our head’s angles.</p>
     </div>
+    </details>
 
-    <h2 class="part" id="limits"><span>III</span>What limits a spectrum</h2>
+    <h2 class="part" id="limits"><span>II</span>What limits a spectrum</h2>
     <p class="lead-line">Spectra take hours, and anything that spreads the source velocity blurs the lines.</p>
     <div class="models">
       <div><b>Source</b><p>⁵⁷Co halves every 272 days. Early on, Spirit could identify the main iron minerals in one to two hours; 17 months after landing, 48-hour runs were the norm [<a href="https://doi.org/10.1029/2005JE002584" target="_blank" rel="noreferrer">Morris et al. 2006</a>].</p></div>
@@ -184,17 +184,18 @@
       <p class="cap"><span class="tag-data">video</span><b>The piezo’s stroke is about one pixel in this footage.</b> The motion is real but tiny, so the left video looks still. Gold marks each frame’s difference from the average frame. The top beam’s edges move and the base stays dark. Nothing is magnified or warped.</p>
     </div>
 
+
     <h3>Photon angles</h3>
-    <p>A photon at angle θ to the drive axis sees only v cos θ, so a line that belongs at v<sub>0</sub> shows up at v<sub>0</sub>/cos θ. A source closer to the aperture lets in more photons at wider angles, so you count faster and the lines blur. MIMOS II sized its aperture by the same trade [<a href="https://doi.org/10.1029/2003JE002138" target="_blank" rel="noreferrer">Klingelhöfer et al. 2003</a>].</p>
+    <p>A source closer to the aperture lets in more photons at wider angles, so you count faster and the lines blur. MIMOS II sized its aperture by the same trade [<a href="https://doi.org/10.1029/2003JE002138" target="_blank" rel="noreferrer">Klingelhöfer et al. 2003</a>]. The <a href="montecarlo.html">Monte Carlo page</a> derives the effect and compares real head designs.</p>
     <div class="fig fig--light">
       <canvas role="img" id="f5" class="story" aria-label="Side view of a source behind an aperture with rays at angle theta, the Monte Carlo angle distributions for the source 30 mm and 8 mm back, and an iron sextet through each"></canvas>
       <div class="fig-controls"><label>Photon angle (θ) <input type="range" id="f5-th" min="0" max="45" step="1" value="12"></label><span class="seg" id="f5-sb"></span><span class="seg" id="f5-zoom"></span></div>
       <p class="cap"><span class="tag-model">simulated</span><b>Speed versus sharpness.</b> With the source 8 mm behind the aperture (purple) the head collects 8× the counts of 30 mm (blue), but the outer iron line widens to 0.73 mm/s instead of 0.31 (0.28 with no spread). The slider shows the shift for a single angle. The <a href="montecarlo.html">Monte Carlo page</a> has the model behind it and the real head designs.</p>
     </div>
 
-    <h2 class="part" id="status"><span>IV</span>Status</h2>
+    <h2 class="part" id="status"><span>III</span>Status</h2>
     <p class="lead-line">The prototype records both kinds of spectra, and the write-up is under way.</p>
-    <p>The three-year project under PICASSO, NASA’s Planetary Instrument Concepts for the Advancement of Solar System Observations program, closed with a review in November 2026. With one detector, the prototype recorded backscatter Mössbauer spectra of iron minerals, including MGS-1, a Mars soil simulant made to a published mineral recipe [<a href="https://doi.org/10.1016/j.icarus.2018.08.019" target="_blank" rel="noreferrer">Cannon et al. 2019</a>], and XRF spectra of trace elements in a glass standard. We also ran the drive at 60 °C. Once the drive’s repeatable error is corrected, the head’s geometry sets the trade between count rate and line width, though part of the backscatter line width still has another cause. We’re writing up the combined results with our JPL collaborators.</p>
+    <p>The three-year project under PICASSO, NASA’s Planetary Instrument Concepts for the Advancement of Solar System Observations program, closed with a review in November 2026. With one detector, the prototype recorded backscatter Mössbauer spectra of iron minerals, including MGS-1, a Mars soil simulant made to a published mineral recipe [<a href="https://doi.org/10.1016/j.icarus.2018.08.019" target="_blank" rel="noreferrer">Cannon et al. 2019</a>], and XRF spectra of trace elements in a glass standard. We also ran the drive at 60 °C. We’re writing up the combined results with our JPL collaborators.</p>
 
     <h3>On the bench</h3>
     <div class="gallery">
@@ -235,10 +236,10 @@
   <small>Kyle Hunady · Pasadena, CA · updated November 2026</small>
 </footer>
 
-<script src="assets/js/site.js?v=20261202a"></script>
+<script src="assets/js/site.js?v=20261202r"></script>
 <script src="assets/js/md.js?v=20261116081401"></script>
 <script src="assets/js/mc-story-data.js?v=20261118170000"></script>
-<script src="assets/js/mc-story.js?v=20261202a" data-mc="assets/data/mc.json?v=20261116204832"></script>
+<script src="assets/js/mc-story.js?v=20261202r" data-mc="assets/data/mc.json?v=20261116204832"></script>
 <script src="assets/js/sinrg.js?v=20261202k114"></script>
 </body>
 </html>

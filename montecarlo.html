@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=cup3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261202c">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202r">
 <meta name="report-waive" content="M1: section III which the audit does not detect, and the 3-D heads in sections III and V turn; S1: section II draws its generic head with the rays at both knob values before any number, as a side view because the head is generic, and the real heads are drawn in 3-D with their collimators and rays in sections III and V; H1: a public page on the personal site, not a research report, so it is linked from the site's project card">
 <!-- seo-ld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Simulating photon paths in a Mössbauer spectrometer","description":"A Monte Carlo photon model of a backscatter Mössbauer head: how its layout trades count rate against line sharpness, and three head designs compared.","url":"https://kyle-hunady.github.io/montecarlo.html","image":"https://kyle-hunady.github.io/assets/img/og-card.png?v=20261201d","inLanguage":"en","author":{"@type":"Person","@id":"https://kyle-hunady.github.io/#person","name":"Kyle Hunady","url":"https://kyle-hunady.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://kyle-hunady.github.io/#website"}}</script><!-- /seo-ld -->
 <!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kyle-hunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kyle-hunady.github.io/index.html#projects"}, {"@type": "ListItem", "position": 3, "name": "Monte Carlo model", "item": "https://kyle-hunady.github.io/montecarlo.html"}]}</script><!-- /crumbs-ld --></head>
@@ -65,32 +65,25 @@
 <main id="main" class="page">
   <div class="container">
 
-    <div class="callout tldr"><div>A Mössbauer spectrum of a rock on Mars takes hours to collect [<a href="https://doi.org/10.1029/2003JE002138" target="_blank" rel="noreferrer">Klingelhöfer et al. 2003</a>], and the layout of the instrument head sets both how fast it counts and how sharp its lines are. Can we still tell iron minerals apart once the head broadens the lines, and can a new layout count faster without more broadening? Yes to both in the model. All four mineral pairs I tested stayed distinguishable. The hardest pair, hematite and magnetite, needed <b>1.65×</b> the counting time to reach the same precision as a spectrum without broadening. Moving the source about 12 mm farther back in the next design (ver3) would give <b>2×</b> the count rate of the current head at the same resolution.</div></div>
+    <div class="callout tldr"><div>This is the photon-path model behind <a href="instrument.html">Reading rocks with gamma rays</a>. I wrote the model, measured the as-built head from a photograph and ran the comparisons. A Mössbauer spectrum of a rock on Mars takes hours to collect [<a href="https://doi.org/10.1029/2003JE002138" target="_blank" rel="noreferrer">Klingelhöfer et al. 2003</a>], and the layout of the instrument head sets both how fast it counts and how sharp its lines are. Can we still tell iron minerals apart once the head broadens the lines, and can a new layout count faster without more broadening? Yes to both in the model, which covers only the broadening from photon angles. All four mineral pairs I tested stayed distinguishable. The hardest pair, hematite and magnetite, needed at least <b>1.65×</b> the counting time to reach the same precision as a spectrum without broadening. Moving the source about 12 mm farther back in the next design (ver3) would give about <b>twice</b> the detected counts per source decay of the current head at the same line stretch. This is a model prediction, not yet tested on hardware.</div></div>
+
 
     <figure class="fig hero-photo"><img src="assets/img/proj-montecarlo.png?v=20261119" alt="Model of the head: photons leave the cobalt-57 source as a cone, hit the sample, and some reach the detector; at right, the six iron lines the sample makes and the broader lines the detector records" width="1252" height="782">
       <figcaption><b>The model of the head.</b> Gamma rays leave the cobalt-57 (⁵⁷Co) source, scatter off the sample and reach the detector at a spread of angles, which broadens the lines. All spectra on this page are simulated. The instrument itself is on <a href="instrument.html">Reading rocks with gamma rays</a>.</figcaption></figure>
 
+
     <div class="nbmap" role="navigation" aria-label="On this page"><ol class="parts">
-      <li><a href="#read"><b>I. The input spectra</b><span>Where each mineral puts its lines</span></a></li>
-      <li><a href="#trade"><b>II. Why photon angle matters</b><span>Count rate against line width</span></a></li>
-      <li><a href="#pipeline"><b>III. Modeling the current head</b><span>From a photo to a 3-D model</span></a></li>
+      <li><a href="#trade"><b>I. Why photon angle matters</b><span>Count rate against line width</span></a></li>
+      <li><a href="#pipeline"><b>II. Modeling the current head</b><span>From a photo to a 3-D model</span></a></li>
+      <li><a href="#heads"><b>III. Comparing three designs</b><span>ver1, ver2 and ver3 at the same scale</span></a></li>
       <li><a href="#risk"><b>IV. Telling minerals apart</b><span>What broadening costs four mineral pairs</span></a></li>
-      <li><a href="#heads"><b>V. Comparing three designs</b><span>ver1, ver2 and ver3 at the same scale</span></a></li>
-      <li><a href="#limits"><b>VI. How far to trust the model</b><span>What it covers and what it leaves out</span></a></li>
+      <li><a href="#limits"><b>V. How far to trust the model</b><span>What it covers and what it leaves out</span></a></li>
+      <li><a href="#read"><b>The input spectra</b><span>Where each mineral puts its lines (collapsed)</span></a></li>
     </ol></div>
 
-    <h2 class="part" id="read"><span>I</span>The input spectra</h2>
-    <p class="lead-line">Each iron mineral puts its lines at its own source velocities, from near zero out to about ±9 mm/s.</p>
-    <p>The source moves back and forth along its axis on a drive, and its velocity shifts the energy of its 14.4 keV gamma rays very slightly (the Doppler effect). ⁵⁷Fe nuclei in the sample absorb and re-emit these gamma rays only at velocities set by their mineral. The detector sits on the same side as the source and counts what the sample sends back (backscatter), so a rock needs no preparation [<a href="https://doi.org/10.1029/2003JE002138" target="_blank" rel="noreferrer">Klingelhöfer et al. 2003</a>]. Each mineral shows up as a set of lines on the source-velocity axis (<a href="instrument.html#how">how the measurement works</a>). The model asks how much the head’s geometry moves and widens those lines.</p>
-    <div class="fig fig--light">
-      <canvas role="img" id="f2" class="story" aria-label="Nuclear level splitting and spectra for six iron minerals and the α-Fe calibration standard, compared on one velocity axis"></canvas>
-      <div class="fig-controls"><span class="seg" id="f2-min"></span></div>
-      <p class="cap"><span class="tag-model">model</span><b>The magnetic minerals have lines far from zero, where broadening is largest.</b> Six iron minerals and metallic iron (α-Fe), the calibration standard. A field gradient splits a line into a doublet, and a magnetic field splits it into a sextet; the arrows match the lines they make. On the velocity axis, 1 mm/s is 48 neV. Line positions come from rover measurements [<a href="https://doi.org/10.1029/2005JE002584" target="_blank" rel="noreferrer">Morris et al. 2006</a>].</p>
-    </div>
-
-    <h2 class="part" id="trade"><span>II</span>Why photon angle matters</h2>
+    <h2 class="part" id="trade"><span>I</span>Why photon angle matters</h2>
     <p class="lead-line">In this example, moving the source from 30 to 8 mm behind the opening that limits its beam makes the count rate 8× higher and more than doubles the width of line 6, the outermost peak.</p>
-    <p>For a photon leaving at angle θ to the drive axis, only the velocity component along its path, v cos θ, shifts its energy, so a line at v<sub>0</sub> appears at v<sub>0</sub>/cos θ [<a href="https://doi.org/10.1016/0029-554x(69)90275-4" target="_blank" rel="noreferrer">Riesenman et al. 1969</a>]. Photons leave at a range of angles, so the recorded lines shift and spread outward, most of all far from zero velocity [<a href="https://doi.org/10.1016/0029-554x(70)90294-6" target="_blank" rel="noreferrer">Aramu and Maxia 1970</a>]. I call the average fractional shift, ⟨1/cos θ⟩ − 1, the <i>stretch</i>. A closer source sends more of its photons through the opening, so it counts faster, but it also admits a wider range of angles. This figure uses a simplified geometry; section V compares the real designs.</p>
+    <p>For a photon leaving at angle θ to the drive axis, only the velocity component along its path, v cos θ, shifts its energy, so a line at v<sub>0</sub> appears at v<sub>0</sub>/cos θ [<a href="https://doi.org/10.1016/0029-554x(69)90275-4" target="_blank" rel="noreferrer">Riesenman et al. 1969</a>]. Photons leave at a range of angles, so the recorded lines shift and spread outward, most of all far from zero velocity [<a href="https://doi.org/10.1016/0029-554x(70)90294-6" target="_blank" rel="noreferrer">Aramu and Maxia 1970</a>]. I call the average fractional shift, ⟨1/cos θ⟩ − 1, the <i>stretch</i>. A closer source sends more of its photons through the opening, so it counts faster, but it also admits a wider range of angles. This figure uses a simplified geometry; section III compares the real designs.</p>
 
     <div class="fig fig--light">
       <canvas role="img" id="f5" class="story" aria-label="Side view of a source behind an aperture with rays at angle theta, the Monte Carlo angle distributions for the source 30 mm and 8 mm back, and an iron sextet through each"></canvas>
@@ -98,7 +91,7 @@
       <p class="cap"><span class="tag-model">simulated</span><b>A closer source collects 8× the counts and more than doubles the outer line width.</b> The slider sets the angle of one photon; the red arrow is its velocity component along the path. Upper right: how often photons at each angle reach the detector. Lower right: an α-Fe sextet (gray, lines 0.28 mm/s wide), whose line 6 widens to 0.31 mm/s at 30 mm (blue) and 0.73 mm/s at 8 mm (purple).</p>
     </div>
 
-    <h2 class="part" id="pipeline"><span>III</span>Modeling the current head</h2>
+    <h2 class="part" id="pipeline"><span>II</span>Modeling the current head</h2>
     <p class="lead-line">In the simulation of the current instrument, detected photons span 0 to 22° off the drive axis, stretching the spectral lines by 1.8%.</p>
     <p>The head in use now is labeled ver2. The source sits in a lead tube, the collimator, whose opening sets which angles reach the sample. I measured the positions of the parts as built from a photograph of the assembled head.</p>
 
@@ -107,8 +100,23 @@
       <li class="pipe__wide"><figure class="fig fig--light"><span class="pipe__n">2</span><canvas role="img" id="f6b" class="story" aria-label="3-D model of the same head: translucent lead collimator, the limiting opening, the source capsule and its active area, the detector housing and chip, with rays colored by their angle to the drive axis"></canvas><div class="fig-controls"><span class="seg" id="f6-head"></span></div><figcaption><span class="tag-model">simulated</span><b>Build the head in 3-D.</b> The collimator, source capsule and detector housing are see-through, so the parts that set the angles show: the 8 mm source, the 7.8 mm limiting opening and the 7.7 mm detector chip. Rays are colored by angle to the drive axis; gray rays are stopped by the opening. I also drew the simulated paths back onto the photo to check the landmarks; a misplaced one shows up as a beam that misses the sample. The switch shows the head as set up for the α-Fe or the hematite sample.</figcaption></figure></li>
     </ol>
 
+    <h2 class="part" id="heads"><span>III</span>Comparing three designs</h2>
+    <p class="lead-line">The model predicts that moving the source about 12 mm back in ver3 preserves the current 1.8% stretch at about twice the counts per source decay. This is a model prediction, not yet tested on hardware.</p>
+    <p>ver1 is the original design, ver2 the head in use now (section II) and ver3 the next design. As drawn, ver3 collects 8.3× as many counts per source decay as ver2 and stretches the lines by 7.7%. Moved back 12.1 mm along its axis, ver3 collects 2.0× as many and stretches the lines by 1.8%.</p>
+
+    <h3>Three heads, and the hematite line each one records</h3>
+    <div class="fig fig--light">
+      <canvas role="img" id="f9" class="story" aria-label="ver1 (2.9× counts, 4.5% stretch), ver2 (1×, 1.8%) and ver3 (2.0×, 1.8%) heads side by side in 3-D with translucent collimators and detected rays colored by angle"></canvas>
+      <p class="cap"><span class="tag-model">simulated</span><b>ver3 moved back matches the stretch of ver2 at twice the counts.</b> The heads are at the same scale: ver1 (original drawing), ver2 (as built, in use) and ver3 (source moved back 12.1 mm). The source sits 20.5 mm behind the opening in ver1, 19.7 mm in ver2 and 19.9 mm in ver3 moved back. The black ring marks the limiting opening, orange the 8 mm source and teal the 7.7 mm detector chip. Each head shows 45 detected photon paths colored by angle, so ver1’s wider spread shows up as more purple. Counts are detected 14.4 keV photons per source decay, relative to ver2.</p>
+    </div>
+
+    <div class="fig fig--light">
+      <canvas role="img" id="f10" class="story" aria-label="Line 6 of the simulated hematite spectrum through each head"></canvas>
+      <p class="cap"><span class="tag-model">simulated</span><b>ver2 and ver3 give the same hematite spectrum, and ver1 blurs the outer lines.</b> The plot shows line 6, the outermost hematite line, with the input line in blue and the line recorded through the same three heads: ver1 (original drawing), ver2 (as built, in use) and ver3 (source moved back). In ver1 it falls below half its original height and is 2.9× as wide; the ver2 and ver3 curves overlap.</p>
+    </div>
+
     <h2 class="part" id="risk"><span>IV</span>Telling minerals apart</h2>
-    <p class="lead-line">With the current design, all four mineral pairs remained distinguishable in the simulation. The hardest pair needed 1.65× the counting time of a spectrum without broadening.</p>
+    <p class="lead-line">With the current design, all four mineral pairs remained distinguishable in the simulation. The hardest pair needed at least 1.65× the counting time of a spectrum without broadening.</p>
     <h3>Where the lines move</h3>
     <div class="fig fig--light">
       <canvas role="img" id="f8" class="story" aria-label="A mineral's spectrum before and after the broadening of the selected head, with the shift of its outermost line"></canvas>
@@ -116,39 +124,37 @@
       <p class="cap"><span class="tag-model">simulated</span><b>Lines far from zero move the most.</b> Blue shows the input spectrum, and purple shows what the selected geometry would record; the number at lower right is the shift of the outermost line. Hematite’s outer line at 8.6 mm/s moves the most, while a doublet near zero barely changes. The shift is |v₀|(⟨1/cos θ⟩ − 1). The input line width is 0.28 mm/s.</p>
     </div>
     <h3>Four mineral pairs</h3>
-    <p>Broadening spreads counts over more channels and makes overlapping minerals harder to separate. For each pair, the time factor is how much longer to count for the same precision on the mineral fraction, and the percentage is how much of the squared difference between the two spectra survives broadening.</p>
+    <p>Broadening spreads counts over more channels and makes overlapping minerals harder to separate. For each pair, the time factor is the best-case factor by which counting must be longer for the same precision on the mineral fraction, and the percentage is how much of the squared difference between the two spectra survives broadening.</p>
     <div class="fig fig--light">
       <canvas role="img" id="fc" class="story" aria-label="Four mineral pairs, each mixture before and after our head's broadening"></canvas>
       <div class="tablewrap"><table class="mini">
-        <thead><tr><th>Pair (equal iron)<br><small>time factor · spectral difference retained</small></th><th>Our head<br><small>1.8% stretch</small></th><th>Source 8 mm back<br><small>7.2%</small></th></tr></thead>
+        <thead><tr><th>Pair (equal iron)<br><small>time factor · spectral difference retained</small></th><th>Our head<br><small>1.8% stretch</small></th><th>Simplified head, source 8 mm back<br><small>7.2%</small></th></tr></thead>
         <tbody id="mc-cases-table"></tbody>
       </table></div>
-      <p class="cap"><span class="tag-model">simulated</span><b>Hematite with magnetite is the hardest pair, and it stays separable with our head.</b> Hematite and magnetite have outer lines around ±8 mm/s that broaden and overlap. With our current design, this pair needs 1.65× the counting time and retains 82% of its spectral difference. With the source 8 mm back, it needs 5.3× the time and retains 34%. The doublets of olivine and pyroxene need only 1.09×. Blue is each mixture before broadening, purple what our head would record, and the shaded areas are the two minerals alone.</p>
+      <p class="cap"><span class="tag-model">simulated</span><b>Hematite with magnetite is the hardest pair, and it stays separable with our head.</b> Hematite and magnetite have outer lines around ±8 mm/s that broaden and overlap. With our current design, this pair needs at least 1.65× the counting time and retains 82% of its spectral difference. With the simplified head’s source 8 mm back (not ver3), it needs at least 5.3× the time and retains 34%. The doublets of olivine and pyroxene need at least 1.09×. Blue is each mixture before broadening, purple what our head would record, and the shaded areas are the two minerals alone.</p>
     </div>
 
-    <h2 class="part" id="heads"><span>V</span>Comparing three designs</h2>
-    <p class="lead-line">The model predicts that moving the source about 12 mm back in ver3 preserves the current 1.8% stretch at about twice the count rate. This is a model prediction, not yet tested on hardware.</p>
-    <p>ver1 is the original design, ver2 the head in use now (section III) and ver3 the next design. As drawn, ver3 collects 8.3× as many counts as ver2 and stretches the lines by 7.7%. Moving the source 12.1 mm back along its axis brings the stretch down to 1.8% while preserving a twofold gain in count rate.</p>
-
-    <h3>Three heads at the same scale</h3>
-    <div class="fig fig--light">
-      <canvas role="img" id="f9" class="story" aria-label="ver1 (2.9× counts, 4.5% stretch), ver2 (1×, 1.8%) and ver3 (2.0×, 1.8%) heads side by side in 3-D with translucent collimators and detected rays colored by angle"></canvas>
-      <p class="cap"><span class="tag-model">simulated</span><b>ver3 with its source moved back matches the stretch of ver2 at twice the counts.</b> The source sits 20.5 mm behind the opening in ver1, 19.7 mm in ver2 and 19.9 mm in ver3 once moved back. The black ring marks the limiting opening, orange the 8 mm source and teal the 7.7 mm detector chip. Each head shows 45 detected photon paths colored by angle, so ver1’s wider spread shows up as more purple. Counts are detected 14.4 keV photons per source decay, relative to ver2.</p>
-    </div>
-
-    <h3>Hematite through each head</h3>
-    <div class="fig fig--light">
-      <canvas role="img" id="f10" class="story" aria-label="Line 6 of the simulated hematite spectrum through each head"></canvas>
-      <p class="cap"><span class="tag-model">simulated</span><b>ver2 and ver3 give the same hematite spectrum, and ver1 blurs the outer lines.</b> The plot shows line 6, the outermost hematite line, with the original in blue and the line predicted for each design. In ver1 it falls below half its original height and is 2.9× as wide; the ver2 and ver3 curves overlap.</p>
-    </div>
-
-    <h2 class="part" id="limits"><span>VI</span>How far to trust the model</h2>
+    <h2 class="part" id="limits"><span>V</span>How far to trust the model</h2>
     <p class="lead-line">The model covers only the broadening from photon angle.</p>
     <p>The comparison with our measured backscatter spectra is part of a paper in preparation. Source line width and drive error add width the model leaves out (<a href="instrument.html#limits">what limits a spectrum</a>), so I use the model to compare designs by their relative stretch.</p>
     <ul class="caveats">
       <li>Source line width and drive error are outside the model.</li>
+      <li>Stretch is the simulated angular distortion only.</li>
+      <li>Counts per decay is the simulated geometric efficiency of each head.</li>
+      <li>The time factor is a best-case statistical bound on the mineral fraction (the Cramér–Rao bound), not a systematic accuracy.</li>
+      <li>Nothing on this page is a measured instrument result.</li>
       <li>Moving the ver3 source back 12.1 mm would need a longer collimator nose or a new mount.</li>
     </ul>
+
+    <details class="details" id="read">
+      <summary>The input spectra: where each mineral puts its lines (1 figure)</summary>
+      <p>Each iron mineral puts its lines at its own source velocities, from near zero out to about ±9 mm/s; <a href="instrument.html#how">how the measurement works</a> covers the drive, the Doppler shift and the backscatter geometry. The model asks how much the head’s geometry moves and widens those lines.</p>
+      <div class="fig fig--light">
+        <canvas role="img" id="f2" class="story" aria-label="Nuclear level splitting and spectra for six iron minerals and the α-Fe calibration standard, compared on one velocity axis"></canvas>
+        <div class="fig-controls"><span class="seg" id="f2-min"></span></div>
+        <p class="cap"><span class="tag-model">model</span><b>The magnetic minerals have lines far from zero, where broadening is largest.</b> Six iron minerals and metallic iron (α-Fe), the calibration standard. A field gradient splits a line into a doublet, and a magnetic field splits it into a sextet; the arrows match the lines they make. On the velocity axis, 1 mm/s is 48 neV. Line positions come from rover measurements [<a href="https://doi.org/10.1029/2005JE002584" target="_blank" rel="noreferrer">Morris et al. 2006</a>].</p>
+      </div>
+    </details>
 
     <details class="details">
       <summary>How I made the figures</summary>
@@ -164,6 +170,7 @@
         <p class="cap"><span class="tag-model">simulated</span><b>The kernel for our head.</b> The 33,430 detected photons averaged 9.7° off the source axis, none past 22°, a stretch of 1.8%. On the right, each column starts at a true line position and shows where the drive would record it; the columns fan upward from the diagonal because 1/cos θ is at least 1.</p>
       </div>
     </details>
+
 
     <h2 id="sources">Sources</h2>
     <ol class="refs">
@@ -187,8 +194,8 @@
   <small>Kyle Hunady · Pasadena, CA · updated November 2026</small>
 </footer>
 
-<script src="assets/js/site.js?v=20261202a"></script>
+<script src="assets/js/site.js?v=20261202r"></script>
 <script src="assets/js/mc-story-data.js?v=20261118170000"></script>
-<script src="assets/js/mc-story.js?v=20261202a" data-mc="assets/data/mc.json?v=20261116204832"></script>
+<script src="assets/js/mc-story.js?v=20261202r" data-mc="assets/data/mc.json?v=20261116204832"></script>
 </body>
 </html>
