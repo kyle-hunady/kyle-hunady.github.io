@@ -1324,17 +1324,26 @@ dl.role { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.5rem 1rem; ma
 dl.role dt { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); padding-top: 0.2rem; }
 dl.role dd { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
 
-/* bc.html: an inline SVG sketch beside a long entry (ESP32 encoded sizes) */
-.bcitem .bcitem__fig { grid-column: 2; margin-top: -0.2rem; max-width: 26rem; }
-.sk { display: block; width: 100%; height: auto; }
-.sk text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
-.sk .sk-ax { stroke: var(--rule); }
-.sk .sk-bar { fill: var(--accent); }
-.sk .sk-dim { fill: var(--accent-dim); }
-.sk .sk-seg { fill: none; stroke: var(--accent); stroke-dasharray: 4 3; }
-.sk .sk-fail { stroke: var(--rust); stroke-dasharray: 5 4; stroke-width: 1.5; }
-.sk text.sk-failt { fill: var(--rust); }
-.sk text.sk-in { fill: var(--bg); }
+/* bc.html: an optional picture to the right of an entry; stacks under the text below 700 px */
+.bcitem--media { grid-template-columns: 4rem minmax(0, 1fr) 13rem; }
+.bcitem__media { margin: 0.2rem 0 0; }
+.bcitem__media img { display: block; width: 100%; height: auto; border-radius: 0.5rem; }
+.bcitem__media figcaption { font-size: 0.68rem; color: var(--faint); margin-top: 0.4rem; line-height: 1.45; }
+@media (max-width: 700px) {
+  .bcitem--media { grid-template-columns: 4rem minmax(0, 1fr); }
+  .bcitem--media .bcitem__media { grid-column: 2; max-width: 22rem; }
+}
+/* bc.html: the villager, textured boxes in CSS 3-D (markup + texture from tools/code_media.py) */
+.bcitem__media--vx { height: 13rem; display: grid; place-items: center; }
+.vx { position: relative; width: 10rem; height: 13rem; perspective: 900px; }
+.vx__bob { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transform: rotateX(-14deg); animation: vx-bob 4s ease-in-out infinite; }
+.vx__spin, .vx__grp { position: absolute; transform-style: preserve-3d; }
+.vx__spin { animation: vx-spin 14s linear infinite; }
+.vx i { position: absolute; left: 0; top: 0; background: url(../img/code-villager.png) no-repeat; background-size: 320px 320px;
+        image-rendering: pixelated; backface-visibility: hidden; }
+@keyframes vx-spin { from { rotate: y 0deg; } to { rotate: y 360deg; } }
+@keyframes vx-bob { 0%, 100% { translate: 0 -4px; } 50% { translate: 0 4px; } }
+@media (prefers-reduced-motion: reduce) { .vx__bob, .vx__spin { animation: none; } .vx__spin { rotate: y -30deg; } }
 
 /* phones: these selectors are one step more specific than the rules above, so they win without relying on order */
 @media screen and (max-width: 640px) {
