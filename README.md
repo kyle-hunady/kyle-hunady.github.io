@@ -194,7 +194,7 @@ It measures the three things that actually go wrong here — AI vocabulary and c
 - No `mailto:` anywhere — the email buttons copy the address and say so.
 - Only link a repo that has code in it.
 - **Project cards** (index.html #projects) sit in labeled groups. Eyebrow is "Kind · Where, years"; the
-  summary ends on the result when there is one. Link text is "Project page →" on every card that opens a site
+  summary says what the project is in one plain sentence, with no numbers or quantitative results (Kyle, 2026-12-02: "the description is not for quantitative summaries"). Results live on the page. Link text is "Project page →" on every card that opens a site
   page. **Exception: GitHub cards use the GitHub icon + the repo name** ("pulse-height-distribution →"), so the
   visitor knows the link leaves the site.
 - **Cards are not one big link.** The title `<a>` is the only link and its `::after` is stretched over the card
