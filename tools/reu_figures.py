@@ -100,10 +100,12 @@ if SRC:
     # Poster, downsized for the web
     im = Image.open(SRC / "poster_3000.png").convert("RGB")
     im.resize((2000, 1200), Image.LANCZOS).save(OUT / "ucsd-poster.jpg", quality=86, optimize=True)
-    # Home card thumbnail: the poster's center panel (title + schematic)
-    card = im.crop((820, 0, 2090, 1520)).convert("RGB")
-    card.thumbnail((900, 900), Image.LANCZOS)
-    card.save(OUT / "proj-reu.jpg", quality=84, optimize=True)
+    # Home card thumbnail: the poster's center schematic alone (brain, injury, clot,
+    # azide-carrying vehicles). The full center panel is mostly title text, which is
+    # unreadable at card size, so crop to the mechanism.
+    card = im.crop((830, 600, 2060, 1380)).convert("RGB")
+    card.thumbnail((1100, 1100), Image.LANCZOS)
+    card.save(OUT / "proj-reu.jpg", quality=86, optimize=True)
     # Three 10x microscope images in slide order (0:1, 1:1, 5:1)
     files = [SRC / "mic_531886_image3.jpg", SRC / "mic_932938_image6.jpg", SRC / "mic_4966526_image7.jpg"]
     labels = ["0:1", "1:1", "5:1"]

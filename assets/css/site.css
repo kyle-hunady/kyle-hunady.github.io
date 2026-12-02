@@ -1267,8 +1267,8 @@ details.melt-bg summary { font-family: var(--mono); }
 .pg-battery .fig + p, .pg-battery p + .fig, .pg-battery .fig + h3 { margin-top: 1.4rem; }
 .pg-battery .fig--light img { border-radius: .3rem; }
 .eis-plot { height: 17rem; }
-.pg-battery .refs { font-size: .9rem; color: var(--muted); padding-left: 1.2rem; }
-.pg-battery .refs li { margin: .35rem 0; }
+.refs { font-size: .9rem; color: var(--muted); padding-left: 1.2rem; }
+.refs li { margin: .35rem 0; }
 .eis-pair { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1rem; align-items: center; }
 .ckt { width: 100%; height: auto; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linejoin: round; }
 .ckt circle { fill: var(--bg); }
