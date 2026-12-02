@@ -91,16 +91,14 @@ it and re-clone rather than pulling.
 ## Gallery images that are held back
 
 The photo survey of 2026-11-16 staged more instrument images than were published. Held until Kyle
-clears them with the JPL collaborators: interior photos of the open head, the instrument CAD, the
-measured spectra and drive-calibration plots (paper in preparation). The alloy paper is published
-(Acta Materialia 321, 122808); its figures are under the publisher's licence, so redraw rather than
-reproduce them.
+clears them with the JPL collaborators: the instrument CAD, the measured spectra and drive-calibration
+plots (paper in preparation). The alloy paper is published (Acta Materialia 321, 122808); its figures
+are under the publisher's licence, so redraw rather than reproduce them.
 
-Held photos are **not tracked**. Seven unlinked SiNRG photos (open-head detector, jarosite in the open
-head, lead castle, 3-D-printed prototype head, rock to powder, glass standard, gas-detector window,
-each with its `-t` thumbnail) were removed from the tree on 2026-12-02 and kept locally in the
-git-excluded `drafts/held-sinrg/`. They remain in git history. To publish one, copy it back to
-`assets/img/gallery/<page>/` and add a `<figure>` in that page's gallery block.
+**Cleared by Kyle 2026-12-02:** the interior photos of the open head. Seven SiNRG photos are in
+`assets/img/gallery/sinrg/` but not yet linked from a page: open-head detector, jarosite in the open
+head, lead castle, 3-D-printed prototype head, rock to powder, glass standard, gas-detector window
+(each with a `-t` thumbnail). To publish one, add a `<figure>` in that page's gallery block.
 
 ## Cache busting
 
