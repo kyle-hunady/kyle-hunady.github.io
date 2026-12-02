@@ -86,7 +86,7 @@
       </svg></div>
       <figcaption><b>The prototype head.</b> A rock goes in front of three openings: the ²⁴¹Am source for X-ray fluorescence, the silicon drift detector that counts photons from both, and the ⁵⁷Co source for Mössbauer spectroscopy, which a small piezo drive moves back and forth.</figcaption></figure>
 
-    <div class="callout tldr"><div>SiNRG is a lab prototype of a small instrument head for Mars. Pressed against a rock, it measures the elements (<b>X-ray fluorescence</b>, XRF) and which minerals hold the iron (<b>Mössbauer spectroscopy</b>) with one detector. Some iron minerals form in water, and the Mössbauer spectrometers on the Spirit and Opportunity rovers found them on Mars. Mössbauer spectra are slow to collect and their lines blur, and the head’s geometry trades one against the other: moving the source closer collects <b>8× the counts</b> but widens the outer iron line from 0.31 to 0.73 mm/s (line widths are given as source velocity). I measured the drive, debugged the counting electronics and modeled the photon paths. The model points to a head that keeps today’s sharpness at twice the count rate.</div></div>
+    <div class="callout tldr"><div>SiNRG is a lab prototype of a small instrument head for Mars. Pressed against a rock, it measures the elements (<b>X-ray fluorescence</b>, XRF) and which minerals hold the iron (<b>Mössbauer spectroscopy</b>) with one detector. Some iron minerals form in water, and the Mössbauer spectrometers on the Spirit and Opportunity rovers found them on Mars. Mössbauer spectra are slow to collect and their lines blur, and the head’s geometry trades one against the other. In the model, moving the source closer collects <b>8× the counts</b> but widens the outer iron line from 0.31 to 0.73 mm/s (line widths are given as source velocity). I measured the drive, debugged the counting electronics and modeled the photon paths. The model predicts that a redesigned head could keep today’s sharpness at about twice the count rate. That is a prediction for a design, not a measurement.</div></div>
 
     <h2 id="what-i-did">What I did</h2>
     <p class="lead-line">I worked out which part of the head costs counts and which blurs lines.</p>
@@ -94,7 +94,7 @@
       <li><b>Drive.</b> Measured the real velocity of the moving source with a laser vibrometer. Its error repeats the same way every cycle, so it can be mapped and corrected. Compared candidate feedback sensors.</li>
       <li><b>Counting electronics.</b> Traced and debugged the firmware that files each detected photon by the source velocity at that moment.</li>
       <li><b>Photon model.</b> Wrote a Monte Carlo model of photon paths and measured the assembled head from photographs to feed it (<a href="montecarlo.html#pipeline">how the model works</a>). It covers only the blur from photon angles (<a href="montecarlo.html#limits">what the model leaves out</a>).</li>
-      <li><b>A better head.</b> The model predicts that moving the source about 12 mm back in the next design keeps today’s line sharpness and doubles the count rate (<a href="montecarlo.html#heads">design comparison</a>).</li>
+      <li><b>A better head.</b> The model predicts that moving the source about 12 mm back in the next design keeps today’s line sharpness at about twice the count rate (the prediction has not been tested on hardware; <a href="montecarlo.html#heads">design comparison</a>).</li>
     </ul>
 
     <div class="nbmap" role="navigation" aria-label="On this page"><ol class="parts">
