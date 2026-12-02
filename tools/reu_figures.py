@@ -66,31 +66,29 @@ top = ax.secondary_xaxis("top", functions=(lambda v: v, lambda v: v))
 top.set_xticks(x * 1e9, [f"{int(l)} nm" for l in lam])
 top.spines["top"].set_visible(True)
 ax.legend(frameon=False, loc="upper left", fontsize=10)
-ax.annotate("open squares: the intercepts\nthe 2021 notebook compared", xy=(0.25, res["5:1 DBCO"]["intercept"]),
+ax.annotate("open squares: the intercept,\nno fiber-size information", xy=(0.25, res["5:1 DBCO"]["intercept"]),
             xytext=(6.0, 1.30), fontsize=9, color="#555", va="center",
             arrowprops=dict(arrowstyle="-", color="#999", lw=0.8))
 fig.tight_layout()
 fig.savefig(OUT / "ucsd-turbidity-fit.png", dpi=200)
 plt.close(fig)
 
-# Figure 2: fiber mass/length relative to unmodified, three estimates per group
+# Figure 2: fiber mass/length relative to unmodified, two readings of the fit per group
 names = list(A)
 fig, ax = plt.subplots(figsize=(7, 3.6))
 yy = np.arange(len(names))[::-1]
 for j, k in zip(yy, names):
     v = ratio[k]
-    ax.plot(v["before"], j + 0.22, "o", mfc="white", mec="#888", ms=8, mew=1.4)
-    ax.errorbar(v["after"], j, xerr=v["after_se"], fmt="o", color=COL[k], ms=9, capsize=3, lw=1.2)
-    ax.plot(v["ch"], j - 0.22, "D", color=COL[k], mfc="white", ms=7, mew=1.4)
+    ax.errorbar(v["after"], j + 0.15, xerr=v["after_se"], fmt="o", color=COL[k], ms=9, capsize=3, lw=1.2)
+    ax.plot(v["ch"], j - 0.15, "D", color=COL[k], mfc="white", ms=7, mew=1.4)
 ax.axvline(1, color="#bbb", lw=0.8, zorder=0)
 ax.set_yticks(yy, names)
 ax.set_ylim(-0.6, len(names) - 0.4)
 ax.set_xlim(0, 7.6)
 ax.set_xlabel("fiber mass/length relative to unmodified")
-h = [plt.Line2D([], [], ls="", marker="o", mfc="white", mec="#888", ms=8, mew=1.4),
-     plt.Line2D([], [], ls="", marker="o", color="#333", ms=8),
+h = [plt.Line2D([], [], ls="", marker="o", color="#333", ms=8),
      plt.Line2D([], [], ls="", marker="D", mfc="white", mec="#333", ms=7, mew=1.4)]
-ax.legend(h, ["2021 (ratio of intercepts)", "corrected (ratio of slopes, ±1 SE)", "Carr–Hermans check"],
+ax.legend(h, ["ratio of slopes, ±1 SE", "Carr–Hermans check"],
           frameon=False, fontsize=9, loc="upper right", bbox_to_anchor=(1.0, 1.04))
 fig.tight_layout()
 fig.savefig(OUT / "ucsd-mass-length.png", dpi=200)
