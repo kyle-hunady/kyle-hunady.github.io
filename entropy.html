@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The entropy of high-entropy alloys · Kyle Hunady</title>
-<meta name="description" content="Heat capacity of eight high-entropy alloys from 2 to 400 K: where their entropy comes from and how aluminum changes it. Acta Materialia, 2026.">
+<meta name="description" content="Adding aluminum lowered the measured entropy of eight high-entropy alloys, though ideal mixing says it should rise. Calorimetry from 2 to 400 K, diffraction and atomistic models. Acta Materialia, 2026.">
 <link rel="canonical" href="https://kyle-hunady.github.io/entropy.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kyle-hunady.github.io/entropy.html">
@@ -64,23 +64,25 @@
 <main id="main" class="page">
   <div class="container">
 
-    <div class="callout tldr"><div>High-entropy alloys mix five or more elements in near-equal amounts. They are designed on the idea that the entropy of mixing keeps them in one simple crystal structure. Vibrating atoms, electrons and magnetism also carry entropy, and that idea usually leaves them out. I measured them in eight alloys in three families: two Cantor-type families based on CoCrFeNi and CoCrFeMnNi (the Cantor alloy), and one based on the high-melting refractory alloy NbTa<sub>0.5</sub>TiZr, each with and without added aluminum. I measured heat capacity from 2 to 400 K and used X-ray diffraction and electron microscopy to look for chemical order, where elements prefer particular sites. Published with Ihab Elmasri and Brent Fultz in <a href="https://doi.org/10.1016/j.actamat.2026.122808" target="_blank" rel="noreferrer"><i>Acta Materialia</i> (2026)</a>. The simulations in part IV are not in the paper.</div>
-      <div><b>Most of the entropy in these alloys comes from atoms vibrating.</b> At 385 K, vibrations, electrons and magnetism together give CoCrFeMnNi 4.71 k<sub>B</sub> per atom, about three times its ideal mixing entropy of 1.61. Aluminum raises the vibrational frequencies. In each family the alloy with the most aluminum lost 0.34–0.44 k<sub>B</sub> per atom of measured entropy, more than the 0.16–0.22 that aluminum adds through mixing, so the total fell in all three families. For alloys with aluminum, the number of elements does not predict which way the total entropy moves.</div></div>
+    <div class="callout tldr"><div>High-entropy alloys mix five or more elements in near-equal amounts. They are usually described with a simple assumption: the more elements are mixed at random, the higher the entropy. That counts only the arrangements of atoms. It leaves out vibrating atoms, electrons and magnetism, and it assumes no element prefers particular sites. I tested how well the assumption holds in eight alloys in three families: two Cantor-type families based on CoCrFeNi and CoCrFeMnNi (the Cantor alloy), and one based on the high-melting refractory alloy NbTa<sub>0.5</sub>TiZr, each with and without added aluminum. I measured heat capacity from 2 to 400 K, used X-ray diffraction and electron microscopy to look for chemical order, and compared with atomistic models. Published with Ihab Elmasri and Brent Fultz in <a href="https://doi.org/10.1016/j.actamat.2026.122808" target="_blank" rel="noreferrer"><i>Acta Materialia</i> (2026)</a>. The simulations in part IV are not in the paper.</div>
+      <div><b>Adding aluminum lowered the measured entropy, even though ideal mixing says it should rise.</b> In each family, the alloy with the most aluminum gains 0.16–0.22 k<sub>B</sub> per atom from ideal mixing but lost 0.34–0.44 of the entropy measured by calorimetry, so the total fell in all three families. Calorimetry sees vibrations, electrons and magnetism together, and at 385 K it gives CoCrFeMnNi 4.71 k<sub>B</sub> per atom, about three times its ideal mixing entropy of 1.61. The calculations put most of that in vibrations, and aluminum’s light mass and stiff bonds raise the vibrational frequencies. In these alloys, counting elements gave the wrong direction for the change.</div></div>
 
     <h2 id="what-i-did">What I did</h2>
     <ul class="bullets">
-      <li>Characterized phases and chemical order with X-ray diffraction and electron microscopy.</li>
+      <li>Made the eight alloys by arc melting and suction casting, adjusting the melts to limit evaporation of the volatile elements, and checked their compositions by electron microscopy.</li>
+      <li>Characterized phases and chemical order with X-ray diffraction and electron microscopy, and bounded the mixing entropy of the ordered alloys from diffraction intensities, measured compositions and published microscopy.</li>
       <li>Used spin-polarized density functional theory (DFT), a quantum-mechanical calculation of the electrons, to estimate the electronic contribution.</li>
-      <li>Simulated the atomic vibrations, or phonons, with lattice-dynamics calculations and molecular dynamics using the MACE machine-learned force field, to compare with the heat capacity measurements.</li>
+      <li>Simulated the atomic vibrations, or phonons, with lattice-dynamics calculations and molecular dynamics using the MACE machine-learned force field, which I chose after comparing five such force fields against DFT and the measurements.</li>
       <li>Wrote code to calculate entropy and its uncertainty from raw calorimetry data.</li>
     </ul>
 
     <div class="nbmap" role="navigation" aria-label="On this page"><ol class="parts">
-      <li><a href="#what-i-did"><b>What I did</b><span>Diffraction, microscopy, DFT, phonons and the entropy code</span></a></li>
+      <li><a href="#what-i-did"><b>What I did</b><span>Making the alloys, diffraction, microscopy, DFT and phonons</span></a></li>
       <li><a href="#idea"><b>I. Four kinds of entropy</b><span>Mixing, vibrations, electrons and magnetism</span></a></li>
       <li><a href="#doubt"><b>II. Mixing and chemical order</b><span>Why mixing was supposed to matter, and what aluminum does to it</span></a></li>
       <li><a href="#measure"><b>III. Measured entropy</b><span>Heat capacity, and where the entropy goes with aluminum</span></a></li>
       <li><a href="#sim"><b>IV. Simulated vibrations</b><span>Molecular dynamics and phonopy against the measurements</span></a></li>
+      <li><a href="#open"><b>What remains open</b><span>What was measured, what was estimated, and what is still unexplained</span></a></li>
     </ol></div>
 
     <h2 class="part" id="idea"><span>I</span>Four kinds of entropy</h2>
@@ -188,7 +190,7 @@
     </div>
 
     <h3>Where the entropy goes with aluminum</h3>
-    <p>Aluminum is light and forms stiff, partly covalent bonds with the transition metals. Both raise the vibrational frequencies, and higher frequencies mean less vibrational entropy. In the alloys with the most aluminum, its low mass alone accounts for about half of the drop. At high temperature, mass cannot favor one phase over another of the same composition, because both contain the same atoms.</p>
+    <p>Aluminum is light and forms stiff, partly covalent bonds with the transition metals. Both raise the vibrational frequencies, and higher frequencies mean less vibrational entropy. For the alloys with the most aluminum, an estimate from the change in average mass alone accounts for about half of the drop. At high temperature, mass cannot favor one phase over another of the same composition, because both contain the same atoms.</p>
     <div class="fig" data-hea="budget">
       <canvas role="img" class="hea-delta plot" aria-label="Entropy change on adding aluminum, by contribution, for three alloy families"></canvas>
       <div class="legend"><span><i style="background:var(--steel)"></i>Gain from ideal mixing</span><span><i style="background:#8FA095"></i>Measured change</span><span><i style="background:#A99BC9"></i>Ordering or segregation</span><span><i style="background:var(--accent)"></i>Net change</span></div>
@@ -249,6 +251,14 @@
       <div class="legend"><span><i style="background:#8FA095"></i>Measured</span><span><i style="background:var(--accent)"></i>MACE phonons</span></div>
       <p class="cap"><span class="tag-data">data</span><span class="tag-model">simulation</span><b>At 385 K the phonon calculation comes within 0.02 k<sub>B</sub> per atom of NbTa<sub>0.5</sub>TiZr and falls about 0.6 short for CoCrFeMnNi.</b> Neither calculation includes electrons or magnetism. Adding the 0.17 electronic term from DFT would leave the refractory calculation about 0.15 too high, consistent with springs that are too soft: at 50 K the calculated heat capacity of the refractory alloys is 9–18% too high, partly from MACE and mostly from the DFT it was trained on. For CoCrFeMnNi, electrons (0.16) and magnetism (about 0.14, <a href="https://doi.org/10.1103/PhysRevB.106.014418" target="_blank" rel="noreferrer">Elmslie 2022</a>) close about half the gap.</p>
     </div>
+
+    <h2 id="open">What remains open</h2>
+    <ul class="bullets">
+      <li>Calorimetry measures vibrations, electrons and magnetism together. Splitting them relies on DFT for the electrons and on published measurements for the magnetism.</li>
+      <li>The mixing entropy is not measured. For the ordered alloys it is an upper bound from the diffraction intensities, and for the others an estimate from the measured compositions.</li>
+      <li>For CoCrFeMnNi, the phonon calculation plus electrons and magnetism still leaves about 0.3 k<sub>B</sub> per atom of the measured entropy unexplained.</li>
+      <li>The measurements stop at 400 K. They do not establish which phases are stable at the temperatures where these alloys are made, and eight alloys do not show that aluminum lowers the entropy of high-entropy alloys in general.</li>
+    </ul>
 
     <h2 id="sources">Sources</h2>
     <ol class="refs">
