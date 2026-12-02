@@ -391,7 +391,8 @@ function seg(id, opts, onPick, init) {   // segmented button group
   const SAMPLES = { fe: [MIN[0], 0.30, "fe_8mm"], hem: [MIN[1], 0.30, "hem"], jar: [MIN[6], 0.22, "jarosite_co57"] };
   const TV = 12, TN = 4801, TDV = 2 * TV / (TN - 1);   // resonance lookup table over +-12 mm/s
   const SHOW = { 1: 14, 10: 40, 100: 90 };            // photons drawn in the head per second (a sample of the real ones)
-  let samp = "fe", speed = 1, playing = true, tau = 0, nEmit = 0, nDet = 0, nRes = 0;
+  const RM3 = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;   // reduced motion: start paused
+  let samp = "fe", speed = 1, playing = !RM3, tau = 0, nEmit = 0, nDet = 0, nRes = 0;
   let counts, expo, shape, pbar, eff, cosQ;
   const NQ = 4096;                                    // cos(theta) quantile table: one lookup per photon
   const photons = [];
@@ -442,6 +443,7 @@ function seg(id, opts, onPick, init) {   // segmented button group
   }
   seg("f3-samp", [["fe", "α-Fe"], ["hem", "hematite"], ["jar", "jarosite"]], v => { samp = v; reset(); }, "fe");
   seg("f3-speed", [[1, "1×"], [10, "10×"], [100, "100×"]], v => { speed = +v; }, 1);
+  if (!playing) document.getElementById("f3-play").textContent = "Play";
   document.getElementById("f3-play").onclick = e => { playing = !playing; e.target.textContent = playing ? "Pause" : "Play"; };
   document.getElementById("f3-reset").onclick = () => reset();
   const vOf = p => { p = ((p % 2) + 2) % 2; return p < 1 ? -VMAX + 2 * VMAX * p : VMAX - 2 * VMAX * (p - 1); };

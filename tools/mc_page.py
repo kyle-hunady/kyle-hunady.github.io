@@ -133,7 +133,12 @@ def bodies(B):
               "the ver1/ver2/ver3 study")
     rt.assume("statistical error", "about 0.5 % on counts per decay, 0.01 % on stretch", "computed",
               "the ver1/ver2/ver3 study")
-    return rt.html()
+    # public caption: say where the numbers come from instead of naming the internal module (2026-12 review B11)
+    html = rt.html().replace(' data-unsourced="0"', "", 1)
+    return html.replace("Model geometry from research_kit.region_table.",
+                        "Model geometry. The numbers come from the original design drawing (ver1), measurements from a "
+                        "photo of the head (ver2) and the CAD of the next design (ver3); the source column gives each "
+                        "row’s origin.", 1)
 
 
 # ---------------------------------------------------------------- 3. pipeline images + kernel matrix

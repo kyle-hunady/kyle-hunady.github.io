@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=cup3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261130b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202a">
 <!-- seo-ld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Faster entropy estimates with a downloaded force field","description":"Does MACE-OMAT-0, a downloadable force field, reproduce a Caltech thesis’s entropy of melting for Pb, Bi, Sn, Ge and Si? Checked element by element.","url":"https://kyle-hunady.github.io/melting.html","image":"https://kyle-hunady.github.io/assets/img/proj-melting.jpg","inLanguage":"en","author":{"@type":"Person","@id":"https://kyle-hunady.github.io/#person","name":"Kyle Hunady","url":"https://kyle-hunady.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://kyle-hunady.github.io/#website"}}</script><!-- /seo-ld -->
 <!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kyle-hunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kyle-hunady.github.io/index.html#projects"}, {"@type": "ListItem", "position": 3, "name": "Faster entropy estimates", "item": "https://kyle-hunady.github.io/melting.html"}]}</script><!-- /crumbs-ld --></head>
 <body>
@@ -73,9 +73,9 @@
     <div class="fig" data-melt="answer">
       <div class="legend melt-key"><span><i class="k-exp"></i>Experiment (dashed line)</span><span><i class="k-her"></i>Bernal-Choban, fitted potential (thesis)</span><span><i class="k-us"></i>MACE-OMAT-0, downloaded (this project)</span></div>
       <div class="melt3d melt-ans" style="--n:3;--nm:1;--h:16rem">
-        <canvas class="m-ans" data-q="tm" aria-label="Melting point of each element, percent off experiment, for the fitted and the downloaded potential"></canvas>
-        <canvas class="m-ans" data-q="fus" aria-label="Entropy of fusion of each element, percent off experiment, for the fitted and the downloaded potential"></canvas>
-        <canvas class="m-ans" data-q="el" aria-label="Electronic entropy of fusion in kB per atom, fitted-potential thesis value against the downloaded model"></canvas>
+        <canvas role="img" class="m-ans" data-q="tm" aria-label="Melting point of each element, percent off experiment, for the fitted and the downloaded potential"></canvas>
+        <canvas role="img" class="m-ans" data-q="fus" aria-label="Entropy of fusion of each element, percent off experiment, for the fitted and the downloaded potential"></canvas>
+        <canvas role="img" class="m-ans" data-q="el" aria-label="Electronic entropy of fusion in kB per atom, fitted-potential thesis value against the downloaded model"></canvas>
       </div>
       <div class="fig-out" aria-live="polite"></div>
       <div class="tablewrap m-tab"></div>
@@ -103,7 +103,7 @@
     <h3>The targets: her measured entropies</h3>
     <p>The entropy gained on melting has three parts: <b>vibrational</b> (softer vibrations in the liquid), <b>configurational</b> (the many arrangements a liquid moves among) and <b>electronic</b> (electrons excited near the Fermi level). Bernal-Choban measured the vibrational part by inelastic neutron scattering, computed the electronic part with DFT on simulation snapshots, and took the configurational part as what remains. Entropies are in Boltzmann’s constant per atom (1 k<sub>B</sub> per atom ≈ 8.3 J/(mol·K)).</p>
     <div class="fig" data-melt="fus">
-      <canvas class="m-fus plot" aria-label="Measured entropy of fusion of six elements as bars, split into parts for Pb, Ge and Si"></canvas>
+      <canvas role="img" class="m-fus plot" aria-label="Measured entropy of fusion of six elements as bars, split into parts for Pb, Ge and Si"></canvas>
       <div class="fig-out" aria-live="polite"></div>
       <div class="legend"><span class="m-split"><i style="background:var(--rust);border-radius:1px"></i>Vibrational</span><span class="m-split"><i style="background:#8FA095;border-radius:1px"></i>Electronic</span><span class="m-split"><i style="background:#A99BC9;border-radius:1px"></i>Configurational</span><span class="m-split"><i style="background:rgba(143,160,149,0.35);border-radius:1px"></i>Total only</span><span class="m-split"><i style="background:#F2F3F0;height:2px"></i>Measured total</span><span class="m-whole" hidden><i style="background:#8FA095;border-radius:1px"></i>Measured</span><span><i style="background:transparent;border:1px dashed #F2F3F0"></i>Richards’ rule ≈ 1.1</span></div>
       <div class="fig-controls">
@@ -118,8 +118,8 @@
     <p>A model has its own melting point, so every MACE number is taken at the model’s T<sub>m</sub>, not the measured one. Before looking for it, the model has to make a real crystal and a real liquid.</p>
     <div class="fig" data-melt="cells" data-src="assets/data/melt-cells.json">
       <div class="melt3d" style="--n:2;--nm:2;--h:15rem">
-        <figure><canvas class="m-cs" aria-label="Crystal cell from molecular dynamics, atoms vibrating"></canvas><figcaption class="m-capS"><b>Crystal</b></figcaption></figure>
-        <figure><canvas class="m-cl" aria-label="Liquid cell from molecular dynamics, atoms moving freely"></canvas><figcaption class="m-capL"><b>Liquid</b></figcaption></figure>
+        <figure><canvas role="img" class="m-cs" aria-label="Crystal cell from molecular dynamics, atoms vibrating"></canvas><figcaption class="m-capS"><b>Crystal</b></figcaption></figure>
+        <figure><canvas role="img" class="m-cl" aria-label="Liquid cell from molecular dynamics, atoms moving freely"></canvas><figcaption class="m-capL"><b>Liquid</b></figcaption></figure>
       </div>
       <div class="fig-out" aria-live="polite"></div>
       <div class="fig-controls">
@@ -132,9 +132,9 @@
     <h3>Lead melts at 611 K in the model</h3>
     <p>Heating a perfect crystal overshoots T<sub>m</sub>, because a periodic crystal has no surface where melting can start. I use the coexistence method instead (<a href="https://doi.org/10.1103/PhysRevB.49.3109" target="_blank" rel="noreferrer">Morris et al. 1994</a>): a long box, half crystal and half liquid, held at constant temperature and pressure. Above the model’s T<sub>m</sub> the liquid grows; below it the crystal grows. Each atom is labeled crystal-like or liquid-like by the symmetry of its neighbor shell (q̄<sub>6</sub>; <a href="https://doi.org/10.1103/PhysRevB.28.784" target="_blank" rel="noreferrer">Steinhardt et al. 1983</a>; <a href="https://doi.org/10.1063/1.2977970" target="_blank" rel="noreferrer">Lechner &amp; Dellago 2008</a>).</p>
     <div class="fig" data-melt="coex" data-src="assets/data/melt-coex.json">
-      <canvas class="m-slab" aria-label="Lead slab at 590 K in 3-D, crystal-like atoms gold and liquid-like atoms blue; the crystal region widens"></canvas>
-      <canvas class="m-slab" aria-label="Lead slab at 663 K in 3-D; the crystal region shrinks to nothing"></canvas>
-      <canvas class="m-frac plot plot--short" aria-label="Fraction of crystal-like atoms against time at 590 K and 663 K"></canvas>
+      <canvas role="img" class="m-slab" aria-label="Lead slab at 590 K in 3-D, crystal-like atoms gold and liquid-like atoms blue; the crystal region widens"></canvas>
+      <canvas role="img" class="m-slab" aria-label="Lead slab at 663 K in 3-D; the crystal region shrinks to nothing"></canvas>
+      <canvas role="img" class="m-frac plot plot--short" aria-label="Fraction of crystal-like atoms against time at 590 K and 663 K"></canvas>
       <div class="legend"><span><i style="background:var(--accent)"></i>Crystal-like atom</span><span><i style="background:var(--steel)"></i>Liquid-like atom</span></div>
       <div class="fig-out" aria-live="polite"></div>
       <div class="fig-controls">
@@ -145,7 +145,7 @@
     </div>
     <p>The slope of the crystal fraction against time gives the speed of the crystal–liquid boundary. I bracketed lead in three rounds of narrower, longer runs (up to 280 ps, two seeds each). The speed changes sign between 605 and 620 K, and interpolating the seed averages to zero gives 611 ± 3 K.</p>
     <div class="fig" data-melt="vt" data-src="assets/data/melt-extra.json">
-      <canvas class="m-vt m-big plot plot--tall" data-el="Pb" aria-label="Interface velocity against temperature for every lead slab run, crossing zero at 611 K"></canvas>
+      <canvas role="img" class="m-vt m-big plot plot--tall" data-el="Pb" aria-label="Interface velocity against temperature for every lead slab run, crossing zero at 611 K"></canvas>
       <div class="legend"><span><i style="background:var(--accent)"></i>Crystal grows</span><span><i style="background:var(--steel)"></i>Crystal melts</span><span><i style="background:rgba(242,243,240,0.55)"></i>No clear motion</span><span><i style="background:transparent;border:1px solid #F2F3F0"></i>MACE: seed average + read-off (×)</span><span><i style="background:transparent;border:1px dashed #F2F3F0"></i>Experiment 601 K</span><span><i style="background:#A99BC9"></i>Bernal-Choban’s fitted potential 663 K</span></div>
       <div class="fig-out" aria-live="polite"></div>
       <p class="cap"><span class="tag-model">simulation</span><b>MACE melts lead at 611 K, 10 K above experiment; her fitted potential melted it at 663 K.</b> Each dot is one 1,024-atom slab run, with the two seeds side by side. The open circle at 480 K failed a start-up check and is not used.</p>
@@ -155,8 +155,8 @@
     <p>Trying another element costs nothing extra, so I ran the same test on bismuth, zinc, germanium and silicon. All four melt early in the model: bismuth by 100 K, zinc by 233 K, germanium by 386 K and silicon by 233 K. The plots show germanium and silicon, which have the most runs.</p>
     <div class="fig" data-melt="vt" data-src="assets/data/melt-extra.json">
       <div class="melt3d" style="--n:2;--nm:1;--h:12rem">
-        <canvas class="m-vt" data-el="Ge" aria-label="Interface velocity against temperature for germanium slab runs"></canvas>
-        <canvas class="m-vt" data-el="Si" aria-label="Interface velocity against temperature for silicon slab runs"></canvas>
+        <canvas role="img" class="m-vt" data-el="Ge" aria-label="Interface velocity against temperature for germanium slab runs"></canvas>
+        <canvas role="img" class="m-vt" data-el="Si" aria-label="Interface velocity against temperature for silicon slab runs"></canvas>
       </div>
       <div class="legend"><span><i style="background:var(--accent)"></i>Crystal grows</span><span><i style="background:var(--steel)"></i>Crystal melts</span><span><i style="background:rgba(242,243,240,0.55)"></i>No clear motion</span><span><i style="background:rgba(242,243,240,0.25);border-radius:1px"></i>MACE melting point</span><span><i style="background:transparent;border:1px dashed #F2F3F0"></i>Experiment</span></div>
       <div class="fig-out" aria-live="polite"></div>
@@ -180,9 +180,9 @@
     <p>The electronic entropy of a snapshot follows from its electronic density of states g(E) and the Fermi function f: S<sub>el</sub> = −k<sub>B</sub> ∫ g(E) [f ln f + (1 − f) ln(1 − f)] dE (<a href="https://doi.org/10.1016/j.pmatsci.2009.05.002" target="_blank" rel="noreferrer">Fultz 2010</a>), so only states within a few k<sub>B</sub>T of the Fermi level count. I compute g(E) with DFT (VASP, <a href="https://doi.org/10.1103/PhysRevB.54.11169" target="_blank" rel="noreferrer">Kresse &amp; Furthmüller 1996</a>; PBE, <a href="https://doi.org/10.1103/PhysRevLett.77.3865" target="_blank" rel="noreferrer">Perdew et al. 1996</a>) on snapshots of the MACE crystal and liquid, as she did on hers.</p>
     <div class="fig" data-melt="dos" data-src="assets/data/melt-extra.json">
       <div class="melt3d" style="--n:3;--nm:1;--h:11rem">
-        <canvas class="m-dos" data-el="Pb" aria-label="Electronic density of states near the Fermi level, solid and liquid lead"></canvas>
-        <canvas class="m-dos" data-el="Ge" aria-label="Electronic density of states near the Fermi level, solid and liquid germanium"></canvas>
-        <canvas class="m-dos" data-el="Si" aria-label="Electronic density of states near the Fermi level, solid and liquid silicon"></canvas>
+        <canvas role="img" class="m-dos" data-el="Pb" aria-label="Electronic density of states near the Fermi level, solid and liquid lead"></canvas>
+        <canvas role="img" class="m-dos" data-el="Ge" aria-label="Electronic density of states near the Fermi level, solid and liquid germanium"></canvas>
+        <canvas role="img" class="m-dos" data-el="Si" aria-label="Electronic density of states near the Fermi level, solid and liquid silicon"></canvas>
       </div>
       <div class="fig-out" aria-live="polite"></div>
       <div class="legend"><span><i style="background:var(--accent)"></i>Crystal</span><span><i style="background:var(--steel)"></i>Liquid</span><span><i style="background:transparent;border:1px dashed #F2F3F0"></i>Fermi level</span></div>
@@ -203,7 +203,7 @@
       <h3>Melting is a balance of heat and entropy</h3>
       <p>At fixed temperature and pressure the phase with the lower Gibbs free energy, G = H − TS, is stable. The liquid has the higher enthalpy, because breaking the crystal costs energy, but also the higher entropy. Heating makes the −TS term count for more until the two free energies cross at T<sub>m</sub>.</p>
       <div class="fig" data-melt="gibbs">
-        <canvas class="m-g plot" aria-label="Free energy of the liquid relative to the crystal against temperature, crossing zero at the melting point"></canvas>
+        <canvas role="img" class="m-g plot" aria-label="Free energy of the liquid relative to the crystal against temperature, crossing zero at the melting point"></canvas>
         <div class="legend"><span><i style="background:#8FA095"></i>Crystal</span><span><i style="background:var(--steel)"></i>Liquid</span><span><i style="background:transparent;border:1px dashed var(--accent)"></i>Melting point</span></div>
         <div class="fig-out" aria-live="polite"></div>
         <div class="fig-controls">
@@ -218,7 +218,7 @@
       <p>MACE (<a href="https://arxiv.org/abs/2206.07697" target="_blank" rel="noreferrer">Batatia et al. 2022</a>) writes the energy as a sum over atoms, each depending only on the atoms within 6 Å. It is a graph neural network: each pair inside the cutoff is an edge, and in each of two layers every atom collects direction- and distance-aware messages from its neighbors, so information travels up to 12 Å. MACE-OMAT-0 was trained on Meta’s OMat24 set (<a href="https://arxiv.org/abs/2410.12771" target="_blank" rel="noreferrer">Barroso-Luque et al. 2024</a>), over 100 million DFT calculations that include distorted, rattled and high-temperature structures, which is what makes liquids worth trying.</p>
       <div class="fig" data-melt="cutoff">
         <div class="melt3d" style="--n:1;--nm:1;--h:18rem">
-          <figure><canvas class="m-cut" data-xtal="Pb" aria-label="Ideal fcc lead around one atom, with the 6 angstrom MACE cutoff sphere; 18 atoms inside"></canvas></figure>
+          <figure><canvas role="img" class="m-cut" data-xtal="Pb" aria-label="Ideal fcc lead around one atom, with the 6 angstrom MACE cutoff sphere; 18 atoms inside"></canvas></figure>
         </div>
         <div class="fig-out" aria-live="polite"></div>
         <div class="fig-controls">
@@ -251,7 +251,7 @@
       <li>J. P. Perdew, K. Burke, M. Ernzerhof. Generalized gradient approximation made simple. <a href="https://doi.org/10.1103/PhysRevLett.77.3865" target="_blank" rel="noreferrer"><i>Physical Review Letters</i> 77, 3865 (1996)</a>.</li>
     </ul>
 
-    <div class="next-links"><a class="btn" href="entropy.html">Alloy entropy</a><a class="btn" href="automation.html">Research automation</a><a class="btn" href="index.html#projects">All projects</a></div>
+    <div class="next-links"><a class="btn" href="entropy.html">Alloy entropy</a><a class="btn" href="automation.html">Literature workflow</a><a class="btn" href="index.html#projects">All projects</a></div>
 
   </div>
 </main>
@@ -266,7 +266,7 @@
   <small>Kyle Hunady · Pasadena, CA · updated November 2026</small>
 </footer>
 
-<script src="assets/js/site.js?v=20261122m1"></script>
-<script src="assets/js/melt.js?v=20261130b"></script>
+<script src="assets/js/site.js?v=20261202a"></script>
+<script src="assets/js/melt.js?v=20261202a"></script>
 </body>
 </html>

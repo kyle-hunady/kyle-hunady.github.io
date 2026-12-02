@@ -239,3 +239,29 @@
     if (b) b.click();
   }, { passive: true });
 })();
+
+/* Videos marked data-inview-play (instrument.html piezo clips) play only while
+ * on screen and pause when scrolled away, so a phone does not download and
+ * decode them on load. Under prefers-reduced-motion they never start on their
+ * own; the controls still work. A video the visitor paused stays paused. */
+(function () {
+  var vids = document.querySelectorAll('video[data-inview-play]');
+  if (!vids.length || !('IntersectionObserver' in window)) return;
+  var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  vids.forEach(function (v) {
+    v.addEventListener('pause', function () { if (!v._autoPause) v._userPaused = true; v._autoPause = false; });
+    v.addEventListener('play', function () { v._userPaused = false; });
+  });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        if ((rm && rm.matches) || v._userPaused || !v.paused) return;
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      } else if (!v.paused) {
+        v._autoPause = true; v.pause();
+      }
+    });
+  }, { threshold: 0.25 });
+  vids.forEach(function (v) { io.observe(v); });
+})();

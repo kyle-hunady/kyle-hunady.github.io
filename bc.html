@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=cup3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261130b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202a">
 <!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kyle-hunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kyle-hunady.github.io/index.html#projects"}, {"@type": "ListItem", "position": 3, "name": "B.C. (before Claude)", "item": "https://kyle-hunady.github.io/bc.html"}]}</script><!-- /crumbs-ld --></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -74,11 +74,40 @@
         <div class="bcitem__kind">Inkscape 1.0 extension (Python)</div>
         <p>I used this extension to lay out more than 50 card scans, nine to a page in a 3 × 3 grid. When one grid fills up, the extension starts another on a new layer. I saved each page with <a href="#export-layers">export-layers</a>.</p></div>
     </article>
-    <article class="bcitem">
+    <article class="bcitem" id="esp32cam-gdrive">
       <div class="bcitem__year">2022</div>
       <div><h2 class="bcitem__name"><a href="https://github.com/kyle-hunady/esp32cam-gdrive" target="_blank" rel="noreferrer"><svg><use href="#i-github"/></svg>esp32cam-gdrive</a></h2>
         <div class="bcitem__kind">ESP32-CAM firmware (C++) and Google Apps Script</div>
-        <p>I programmed a small Wi-Fi camera to take photos on a timer and send them to Google Drive through a Google Apps Script web app. To set it up, connect your phone to the camera’s hotspot and enter your Wi-Fi details on the setup page.</p></div>
+        <p>I started from an <a href="https://www.electroniclinic.com/esp32-cam-send-images-to-google-drive-iot-security-camera/" target="_blank" rel="noreferrer">Electronic Clinic tutorial</a>, which works the same way as <a href="https://github.com/gsampallo/esp32cam-gdrive" target="_blank" rel="noreferrer">gsampallo’s esp32cam-gdrive</a>: it base64- and URL-encodes a JPEG into one String and POSTs it to a Google Apps Script that saves it to Drive. I wanted full UXGA (1600 × 1200) instead of SVGA (800 × 600).</p>
+        <p>At UXGA, uploads worked with the camera facing the ceiling and failed facing the room. Loose pins, the antenna, the cable and brightness were not the cause, since a flashlight on the ceiling still uploaded. Size was. A flat ceiling encoded to about 70–75k characters and a detailed room to 130–220k, and uploads failed above about 135k. The JPEG sits in PSRAM, but the encoded String lives in the heap, where I estimated about 150 kB was free.</p>
+        <p>My first fix, building the String in two halves, only seemed to work, and I retracted it. The fix that held makes a dry pass to compute the Content-Length, then sends the image in three segments over one HTTPS POST, so about a third is in memory at a time. UXGA uploads now go through. Waiting 8 s for the exposure and discarding three frames fixed green-tinted first frames. Wi-Fi is set up from the camera’s hotspot page.</p>
+      </div>
+      <figure class="fig bcitem__fig">
+        <svg class="sk" viewBox="0 0 320 150" role="img" aria-labelledby="sk-t">
+          <title id="sk-t">Encoded image size in thousands of characters: ceiling shots about 70 to 75, room shots 130 to 220, uploads failed above about 135, and each of three segments after the fix about 73 or less.</title>
+          <text class="sk-failt" x="208" y="13" text-anchor="middle">uploads failed above ~135k</text>
+          <line class="sk-ax" x1="78" y1="118" x2="310" y2="118"/>
+          <g text-anchor="middle">
+            <line class="sk-ax" x1="78" y1="118" x2="78" y2="122"/><text x="78" y="133">0</text>
+            <line class="sk-ax" x1="126.3" y1="118" x2="126.3" y2="122"/><text x="126.3" y="133">50</text>
+            <line class="sk-ax" x1="174.7" y1="118" x2="174.7" y2="122"/><text x="174.7" y="133">100</text>
+            <line class="sk-ax" x1="223" y1="118" x2="223" y2="122"/><text x="223" y="133">150</text>
+            <line class="sk-ax" x1="271.3" y1="118" x2="271.3" y2="122"/><text x="271.3" y="133">200</text>
+            <text x="194" y="147">encoded size (thousands of characters)</text>
+          </g>
+          <g text-anchor="end"><text x="72" y="42">ceiling</text><text x="72" y="72">room</text><text x="72" y="102">each part</text></g>
+          <rect class="sk-bar" x="78" y="31" width="67.7" height="14"/>
+          <rect class="sk-dim" x="145.7" y="31" width="4.8" height="14"/>
+          <text x="155" y="42">70–75k</text>
+          <rect class="sk-dim" x="78" y="61" width="125.7" height="14"/>
+          <rect class="sk-bar" x="203.7" y="61" width="87" height="14"/>
+          <text class="sk-in" x="247.2" y="72" text-anchor="middle">130–220k</text>
+          <rect class="sk-seg" x="78.5" y="91.5" width="70" height="13"/>
+          <text x="155" y="102">≤ ~75k</text>
+          <line class="sk-fail" x1="208.5" y1="20" x2="208.5" y2="112"/>
+        </svg>
+        <figcaption><span class="tag-data">logged</span><b>Encoded size decided whether an upload worked.</b> Ceiling shots stayed under the line and room shots crossed it. After the fix, each of the three parts sent is about the size of a ceiling shot. A sketch of the sizes I logged in <a href="https://github.com/kyle-hunady/esp32cam-gdrive/issues/3" target="_blank" rel="noreferrer">issue #3</a>; the dashed bar is a third of the largest room shot.</figcaption>
+      </figure>
     </article>
     <article class="bcitem">
       <div class="bcitem__year">2022</div>
@@ -95,6 +124,6 @@
   <small>Kyle Hunady · Pasadena, CA · updated November 2026</small>
 </footer>
 
-<script src="assets/js/site.js?v=20261122m1"></script>
+<script src="assets/js/site.js?v=20261202a"></script>
 </body>
 </html>

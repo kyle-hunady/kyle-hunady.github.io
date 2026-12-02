@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=cup3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261130b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202a">
 <!-- seo-ld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Solid electrolytes and Li-ion cathodes","description":"Undergraduate research in Gleb Yushin’s lab at Georgia Tech: a Li₂OHCl solid electrolyte, impedance spectroscopy, and foamed porous Li-ion cathodes.","url":"https://kyle-hunady.github.io/battery.html","image":"https://kyle-hunady.github.io/assets/img/og-card.png?v=20261201d","inLanguage":"en","author":{"@type":"Person","@id":"https://kyle-hunady.github.io/#person","name":"Kyle Hunady","url":"https://kyle-hunady.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://kyle-hunady.github.io/#website"}}</script><!-- /seo-ld -->
 <!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kyle-hunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kyle-hunady.github.io/index.html#projects"}, {"@type": "ListItem", "position": 3, "name": "Battery materials", "item": "https://kyle-hunady.github.io/battery.html"}]}</script><!-- /crumbs-ld --></head>
 <body class="pg-battery">
@@ -57,6 +57,8 @@
   <div class="container">
 
     <div class="callout tldr"><div><b>Most of the resistance in my Li<sub>2</sub>OHCl pellets was at the grain boundaries and the lithium contacts</b>, about 90% in the one pellet I could fit cleanly. In a second project, foaming a thick NMC cathode coating gave about 17% more capacity at a 20-minute discharge rate.</div></div>
+
+    <dl class="role"><dt>My part</dt><dd>I made the Li<sub>2</sub>OHCl powder and pellets and measured and fit their impedance. For the cathodes, I developed the foaming method, measured pore fractions in micrographs and tested the coatings in half-cells.</dd></dl>
 
     <div class="nbmap" role="navigation" aria-label="On this page"><ol class="parts">
       <li><a href="#sse"><b>I. Solid electrolyte</b><span>Making Li<sub>2</sub>OHCl from two salts</span></a></li>
@@ -99,7 +101,7 @@
           <text x="165" y="15">R</text>
           <text x="164" y="117">C</text>
         </svg>
-        <canvas class="plot eis-plot" aria-label="Simulated Nyquist plot of a series resistor plus one parallel RC: a semicircle, redrawn as the sliders change"></canvas>
+        <canvas role="img" class="plot eis-plot" aria-label="Simulated Nyquist plot of a series resistor plus one parallel RC: a semicircle, redrawn as the sliders change"></canvas>
       </div>
       <div class="fig-out" aria-live="polite"></div>
       <div class="fig-controls">
@@ -155,7 +157,7 @@
           <text class="ct" x="256" y="124">CPE<tspan dy="3" font-size="9">dl</tspan></text>
           <text class="sst ss-only" x="350" y="100">CPE<tspan dy="3" font-size="9">ss</tspan></text>
         </svg>
-        <canvas class="plot eis-plot" aria-label="Simulated Nyquist plot of a Li | electrolyte | Li cell: an intercept, a grain-boundary arc and a lithium-face arc, redrawn as the controls change"></canvas>
+        <canvas role="img" class="plot eis-plot" aria-label="Simulated Nyquist plot of a Li | electrolyte | Li cell: an intercept, a grain-boundary arc and a lithium-face arc, redrawn as the controls change"></canvas>
       </div>
       <div class="fig-out" aria-live="polite"></div>
       <div class="fig-controls">
@@ -264,7 +266,7 @@
   <small>Kyle Hunady · Pasadena, CA · updated November 2026</small>
 </footer>
 
-<script src="assets/js/site.js?v=20261122m1"></script>
+<script src="assets/js/site.js?v=20261202a"></script>
 <script src="assets/js/eis-primer.js?v=20261130a"></script>
 </body>
 </html>

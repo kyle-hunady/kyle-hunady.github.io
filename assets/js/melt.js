@@ -440,7 +440,7 @@
       var sp = box.dataset.sp;
       J.gallery.filter(function (T) { return !sp || T.sp === sp; }).forEach(function (T) {
         var fig = document.createElement('figure'), cv = document.createElement('canvas'), cap = document.createElement('figcaption');
-        cv.setAttribute('aria-label', T.title); fig.appendChild(cv); fig.appendChild(cap); box.appendChild(fig);
+        cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', T.title); fig.appendChild(cv); fig.appendChild(cap); box.appendChild(fig);
         var badge = { SOLID: GOLD, LIQUID: BLUE, MIXED: LILAC }[T.badge] || INK;
         cap.innerHTML = '<b>' + T.title + '</b>' + T.sub + ' · <span style="color:' + badge + '">' + T.badge.toLowerCase() + '</span>';
         // the report rotated each cell so c points up the screen (to_up); undo it so c is this viewer's vertical

@@ -8,13 +8,20 @@ index.html            home: hero, about, research (two image-led blocks), projec
 instrument.html       project page: SiNRG Mössbauer + XRF head (physics primer, applications, subsystem models; figures from sinrg.js + mc-story.js)
 sinrg.html            noindex redirect to instrument.html (briefly live 2026-11-18)
 entropy.html          project page: alloy entropy (Debye entropy figure, gallery)
-automation.html       project page: research automation, figures drawn from measured numbers
+automation.html       project page: research automation (the literature workflow), figures drawn from measured numbers
+lit/grcop.html, lit/grcop-v1.html   standalone report artifacts that automation.html presents (own styles, back link only)
+montecarlo.html       project page: photon-path Monte Carlo of the spectrometer head (mc-story.js, data from tools/mc_page.py)
+melting.html          project page: entropy of melting with a downloaded machine-learned potential (melt.js)
+battery.html          project page: Li2OHCl solid electrolyte and foamed NMC cathodes, Georgia Tech (eis-primer.js)
+reu.html              project page: modified clots as a drug target, UC San Diego REU 2021
+squares.html          project page: sound squares for Imagination Squared (the template to copy for a new standard page)
+bc.html               B.C. (before Claude): small builds as one .bcitem row each, newest first
 art.html              art gallery (resin lamp, paper, cyanotypes)
 latte.html            the café: latte gallery, linked only from the footer cup
 404.html              not-found page (GitHub Pages serves it automatically)
 about|research|projects.html   noindex redirects into index.html, kept for old inbound links
 assets/css/site.css   every style, all pages
-assets/js/site.js     nav highlighting, copy-to-clipboard, gallery lightbox
+assets/js/site.js     nav highlighting, copy-to-clipboard, gallery lightbox, play-in-view videos (data-inview-play)
 assets/js/md.js       linePlot (tiny canvas plotter) + MDSim, an MD engine with no page yet (shelved 2026-11-16)
 assets/js/eis-primer.js  battery.html EIS primer: simulated Nyquist plots (R_s + R‖C, Li | electrolyte | Li)
 assets/js/latte-dates.js   generated: photo number -> date
@@ -182,6 +189,19 @@ It measures the three things that actually go wrong here — AI vocabulary and c
   lightbox, so the full-resolution crops (1.7 MB each, 195 MB total) were 16x of pure waste.
 - No `mailto:` anywhere — the email buttons copy the address and say so.
 - Only link a repo that has code in it.
+- **Project cards** (index.html #projects) sit in labeled groups. Eyebrow is "Kind · Where, years"; the
+  summary ends on the result when there is one. Link text is "Project page →" on every card that opens a site
+  page. **Exception: GitHub cards use the GitHub icon + the repo name** ("pulse-height-distribution →"), so the
+  visitor knows the link leaves the site.
+- **Cards are not one big link.** The title `<a>` is the only link and its `::after` is stretched over the card
+  (`.is-linked` in site.css); thumbnails get `alt=""` because the title names the card. The two research blocks
+  use the same pattern. Hover and keyboard focus still mark the whole card.
+- **One name per page.** The label in `tools/crumbs.py` PAGES is also the text of every next-link button that
+  points to that page.
+- **New page:** add its row to `tools/crumbs.py` PAGES and run `python -I tools/crumbs.py`, add a card on home, a
+  `<url>` in sitemap.xml and a line in the file map above, then run `python -I tools/site_check.py`, which fails
+  on any of those that is missing or on a page whose site.css `?v=` differs from the rest. (`-I` because
+  `tools/copy.py` shadows the stdlib `copy`.)
 - New interactive controls are real `<button>` or `<a>` elements so keyboard and touch work without
   extra code.
 
