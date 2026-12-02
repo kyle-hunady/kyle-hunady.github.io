@@ -29,6 +29,7 @@ PAGES = {
     "melting.html": (PROJECTS, "Faster entropy estimates"),
     "montecarlo.html": (PROJECTS, "Spectrometer modeling"),
     "battery.html": (PROJECTS, "Battery materials"),
+    "reu.html": (PROJECTS, "Clots as a drug target"),
     "automation.html": (PROJECTS, "Literature workflow"),
     "bc.html": (PROJECTS, "B.C. (before Claude)"),
     "art.html": (PROJECTS, "Art and making"),

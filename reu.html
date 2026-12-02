@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clots as a drug target · Kyle Hunady</title>
+<meta name="description" content="Summer 2021 NSF REU in Ester Kwon’s lab at UC San Diego: multi-wavelength turbidity of fibrin clots made from fibrinogen carrying a DBCO click-chemistry handle, and a 2026 correction to that analysis.">
+<link rel="canonical" href="https://kyle-hunady.github.io/reu.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kyle-hunady.github.io/reu.html">
+<meta property="og:title" content="Clots as a drug target · Kyle Hunady">
+<meta property="og:description" content="Measuring whether a click-chemistry handle on fibrinogen changes the clot it forms, and correcting the 2021 analysis.">
+<meta property="og:image" content="https://kyle-hunady.github.io/assets/img/og-card.png?v=20261201d">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0C0B">
+<link rel="icon" href="favicon.ico?v=cup2" sizes="any">
+<link rel="icon" href="favicon-32.png?v=cup2" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-16.png?v=cup2" type="image/png" sizes="16x16">
+<link rel="icon" href="favicon-48.png?v=cup2" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=cup2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=20261130b">
+<!-- seo-ld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Modified clots as a drug target after brain injury","description":"Summer 2021 NSF REU in Ester Kwon’s lab at UC San Diego: multi-wavelength turbidity of fibrin clots made from fibrinogen carrying a DBCO click-chemistry handle, and a 2026 correction to that analysis.","url":"https://kyle-hunady.github.io/reu.html","image":"https://kyle-hunady.github.io/assets/img/og-card.png?v=20261201d","inLanguage":"en","author":{"@type":"Person","@id":"https://kyle-hunady.github.io/#person","name":"Kyle Hunady","url":"https://kyle-hunady.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://kyle-hunady.github.io/#website"}}</script><!-- /seo-ld -->
+<!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kyle-hunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kyle-hunady.github.io/index.html#projects"}, {"@type": "ListItem", "position": 3, "name": "Clots as a drug target", "item": "https://kyle-hunady.github.io/reu.html"}]}</script><!-- /crumbs-ld --></head>
+<body class="pg-reu">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5.4 9.3A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.7L14 9V3"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-3.6 2.9-5.8 6.5-5.8s6.5 2.2 6.5 5.8"/><path d="M16.5 5.3a3.4 3.4 0 0 1 0 6.4"/><path d="M18 14.6c2.2.6 3.5 2.4 3.5 5.4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+</svg>
+<nav aria-label="Sections">
+  <a href="index.html" aria-label="Home" title="Home"><svg><use href="#i-home"/></svg></a>
+  <a href="index.html#about" aria-label="About" title="About"><svg><use href="#i-user"/></svg></a>
+  <a href="index.html#research" aria-label="Research" title="Research"><svg><use href="#i-flask"/></svg></a>
+  <a href="index.html#projects" aria-label="Projects" title="Projects"><svg><use href="#i-grid"/></svg></a>
+  <a href="index.html#outreach" aria-label="Leadership and service" title="Leadership and service"><svg><use href="#i-users"/></svg></a>
+  <a href="index.html#contact" aria-label="Contact" title="Contact"><svg><use href="#i-mail"/></svg></a>
+</nav>
+
+<header class="page__head">
+  <div class="container header__container">
+    <!-- crumbs --><div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#projects">Projects</a></li><li aria-current="page">Clots as a drug target</li></ol></div><!-- /crumbs -->
+    <p class="header__eyebrow">Bioengineering · NSF REU at UC San Diego, summer 2021</p>
+    <h1>Modified clots as a drug target after brain injury</h1>
+    <p class="header__line">In a virtual summer program in Ester Kwon’s lab, I analyzed whether adding a click-chemistry handle to the clotting protein fibrinogen changes the clot it forms. Five years later I found an error in that analysis and redid it.</p>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="container">
+
+    <div class="callout tldr"><div><b>Clots made from modified fibrinogen had fibers about 4 to 6 times thicker than unmodified clots</b>, and the 5:1 DBCO ratio was the thickest. Redoing the fits in 2026 changed the numbers but not the ranking: the 2021 notebook compared the wrong parameter of the fit.</div></div>
+
+    <figure class="fig fig--light">
+      <img src="assets/img/ucsd-poster.jpg" alt="Conference poster titled Modification of nanofibrous clots to treat traumatic brain injury. A background column, a center schematic of a brain injury where fibrinogen carrying click-chemistry groups forms a clot that therapeutic vehicles attach to, and a results column with turbidity curves and two microscope images." width="2000" height="1200" loading="eager">
+      <figcaption><b>The poster I presented at the end of the program.</b> Leia Davillier and I were listed as presenters, Jason Wu as mentor and Ester Kwon as advisor. Leia had a family emergency that week, so I gave the talk and the poster alone.</figcaption>
+    </figure>
+
+    <div class="nbmap" role="navigation" aria-label="On this page"><ol class="parts">
+      <li><a href="#clot"><b>I. The target</b><span>Why a clot is a useful place to deliver a drug</span></a></li>
+      <li><a href="#turbidity"><b>II. Turbidity</b><span>Reading fiber size from scattered light</span></a></li>
+      <li><a href="#redo"><b>III. The correction</b><span>What changed when I redid the fits in 2026</span></a></li>
+      <li><a href="#after"><b>IV. Afterward</b><span>What the lab published in 2024</span></a></li>
+    </ol></div>
+
+    <h2 class="part" id="clot"><span>I</span>Why a clot is a useful place to deliver a drug</h2>
+    <p>Traumatic brain injury accounts for about 30% of injury deaths in the United States (<a href="https://doi.org/10.15585/mmwr.ss6609a1" target="_blank" rel="noreferrer">Taylor 2017</a>). Treating it is hard partly because the blood-brain barrier keeps most drugs out of brain tissue. The barrier is damaged for roughly a day after an impact, which gives a short window to deliver something, and then it closes again.</p>
+    <p>A clot forms at the injury during that same period. Thrombin cuts the blood protein fibrinogen into fibrin monomers, which assemble into the fiber mesh that stops the bleeding. The lab’s idea was to use that mesh as an anchor. If fibrinogen is given intravenously carrying a dibenzocyclooctyne group (DBCO), it joins the clot and leaves the DBCO sticking out. A therapeutic given later, carrying an azide group, bonds to that DBCO without a copper catalyst. The drug then arrives after the barrier has closed, because the target is the clot rather than the brain (<a href="https://doi.org/10.1021/acs.bioconjchem.9b00360" target="_blank" rel="noreferrer">Brown 2019</a>).</p>
+    <p>When I joined, this was pilot work with no published data. The group had seen modified fibrinogen stay at the injury site for several days in mice, and had shown that an azide dye reacts with it.</p>
+    <p>Changing a clotting protein carries a risk at both ends. A clot that is too loose dissolves early and the bleeding continues. A clot that is too dense resists the enzymes that normally clear it, and a piece that breaks loose can block a vessel elsewhere. My summer’s question was whether the modification changes the clot.</p>
+
+    <h2 class="part" id="turbidity"><span>II</span>Reading fiber size from scattered light</h2>
+    <p>Fibrin fibers scatter light, so a clot forming in a plate reader gets steadily more absorbing. The shape of that absorbance against wavelength carries information about the fibers themselves. For fibers much thinner than the wavelength, the turbidity falls as λ<sup>−3</sup>, and the slope of maximum absorbance against λ<sup>−3</sup> is proportional to the mass-to-length ratio of the fibers, which is a measure of how thick they are (<a href="https://doi.org/10.1021/ma60061a009" target="_blank" rel="noreferrer">Carr 1978</a>, <a href="https://doi.org/10.1021/ma60078a022" target="_blank" rel="noreferrer">Carr 1980</a>). Reading three wavelengths in a microplate gives that slope for every well (<a href="https://doi.org/10.1097/00001721-200209000-00008" target="_blank" rel="noreferrer">Wolberg 2002</a>).</p>
+    <p>We compared four groups: unmodified fibrinogen, fibrinogen carrying only the VT750 fluorescent tag used for imaging, and two DBCO-to-fibrinogen ratios, 1:1 and 5:1. Each group ran in triplicate. Thrombin started the clotting, and the reader took absorbance at 350, 450 and 550 nm every 30 seconds for an hour, following a published turbidity protocol (<a href="https://doi.org/10.3791/61519" target="_blank" rel="noreferrer">Zeng 2020</a>).</p>
+    <p>The program was remote, so the clots and the microscope images were made in the lab. I analyzed the plate-reader output in a Colab notebook: time to reach 90% of maximum turbidity, maximum turbidity, and the λ<sup>−3</sup> fit for each group.</p>
+
+    <figure class="fig fig--light fig--narrow">
+      <img src="assets/img/ucsd-turbidity-fit.png?v=20261201a" alt="Maximum absorbance against lambda to the minus three for four groups. Dots are the three wavelengths, lines are the fits. Unmodified has the shallowest slope, then 1:1 DBCO, then the tag-only group, then 5:1 DBCO with the steepest. Open squares mark the intercepts at zero." width="1400" height="920" loading="lazy">
+      <figcaption><b>The three wavelengths of each group, fitted against λ<sup>−3</sup>.</b> Fiber thickness is set by the slope of each line. The 2021 notebook compared the open squares, which are the intercepts. Points are the average of three wells; the time series behind them was not kept, so these averages are all that can be replotted.</figcaption>
+    </figure>
+
+    <h2 class="part" id="redo"><span>III</span>What changed when I redid the fits in 2026</h2>
+    <p>In 2026 I went back through the notebook while writing up the project. The regression was fine, but the line that collected the results stored <code>reg.intercept_</code> in a list named <code>slopes</code>, and every ratio after it compared intercepts. The intercept of this fit is the part of the absorbance that does not depend on wavelength, which includes the plate and the buffer, and it does not track fiber thickness.</p>
+    <p>I refit the published averages two ways: as the slope ratio, and through the <a href="https://doi.org/10.1021/ma60061a009" target="_blank" rel="noreferrer">Carr-Hermans</a> form, which plots 1/(Aλ<sup>3</sup>) against 1/λ<sup>2</sup> and takes the mass-to-length ratio from the intercept of that line. The two agree on the order and differ by roughly 20% on the size.</p>
+
+    <figure class="fig fig--light fig--narrow">
+      <img src="assets/img/ucsd-mass-length.png?v=20261201a" alt="Fiber mass to length relative to unmodified for each group, with three estimates per group: the 2021 intercept ratio, the corrected slope ratio with error bars, and the Carr-Hermans check. Tag only is 2.9, 4.5 and 3.3. One to one DBCO is 2.2, 3.8 and 2.6. Five to one DBCO is 5.5, 6.3 and 5.5." width="1400" height="720" loading="lazy">
+      <figcaption><b>The correction moves every group up and leaves the order alone.</b> The 5:1 ratio stays the thickest at 5.5 to 6.3 times unmodified. The tag alone raises fiber thickness more than the 1:1 DBCO ratio does, which was also true in 2021. Error bars are one standard error of a three-point fit, so they only describe the fit, not the scatter between wells.</figcaption>
+    </figure>
+
+    <p>The modified groups also took about twice as long to reach 90% of maximum turbidity. More turbid and slower to form both fit a denser network of thicker fibers.</p>
+    <p>Fluorescence images of the same clots showed dark clumps that grew with the DBCO ratio. Those clumps are aggregated fibrinogen, which is the form most likely to break loose and block a vessel.</p>
+
+    <figure class="fig fig--light">
+      <img src="assets/img/ucsd-micrographs.jpg" alt="Three fluorescence microscope images of clots at 10x magnification, labeled 0:1, 1:1 and 5:1. The 0:1 image shows thin smooth fibril outlines, 1:1 shows some darker patches, and 5:1 is covered in dark clumps." width="1936" height="640" loading="lazy">
+      <figcaption><b>Aggregation rises with the DBCO ratio.</b> All three at 10× magnification. The 5:1 clot, which has the thickest fibers, also has the most clumps.</figcaption>
+    </figure>
+
+    <p>These clots were made entirely from modified fibrinogen, while a dose given to an animal would be a fraction of the fibrinogen already in its blood. The recommendation we presented was to repeat the experiment with that fraction nearer 10%, and to check whether the aggregation follows the DBCO, which is hydrophobic, or the tag.</p>
+    <p>The original time series was kept in a spreadsheet that no longer exists, so the refit uses the averages printed in the notebook and cannot show well-to-well scatter. Three wavelengths is the minimum for this fit. Nothing was blank-subtracted, and every group is assumed to hold the same amount of fibrinogen. Turbidity is also a bulk measurement, so it gives an average over the well rather than a picture of any one fiber.</p>
+
+    <h2 class="part" id="after"><span>IV</span>What the lab published in 2024</h2>
+    <p>The project reached print three years later: <a href="https://doi.org/10.1002/adma.202301738" target="_blank" rel="noreferrer">Reprograming clots for in vivo chemical targeting in traumatic brain injury</a>, by Rebecca Kandell, Jason Wu and Ester Kwon. In a mouse injury model, fibrinogen carrying a strained cyclooctyne reaches the lesion and stays for more than four days, and azide-carrying materials, including the antioxidant enzyme catalase, click onto it afterward.</p>
+    <p>Three things differ from the summer’s experiment. The click handle is BCN rather than DBCO, chosen because it is less hydrophobic and therefore better suited to intravenous dosing. The clots are mixtures of modified and unmodified fibrinogen at 10, 30 and 60% by weight, rather than fully modified. The clot measurement is a single wavelength at 550 nm for clotting time and lysis time, backed by confocal and electron microscopy for structure, rather than a multi-wavelength fit.</p>
+    <p>Their result is that only the 60% mixtures at the higher modification densities changed anything measurable: clotting time rose by factors of 1.16 and 1.23, lysis time by 1.20 and 1.26, and the clot structure looked much like the controls. The paper argues those differences are smaller than the normal clinical range.</p>
+    <p>My analysis is not cited there, and the multi-wavelength method I used does not appear in it. The two directions we suggested in 2021, a less hydrophobic handle and a lower modified fraction, are both in the published work, but I have no evidence that the summer’s results are why.</p>
+
+    <h2 id="did">What I did</h2>
+    <p>I analyzed the turbidity data, made the figures, wrote the internal slide deck for the group, and presented the talk and poster at the summer symposium run by San Diego Nanotechnology Infrastructure. Leia Davillier wrote the protocol report for the experiment. Jason Wu, then a graduate student, was my mentor, and Ester Kwon was the advisor. The clotting, the plate reader and the microscope were all in La Jolla, and I worked from home.</p>
+
+    <h2 id="sources">Sources</h2>
+    <ol class="refs">
+      <li>R. M. Kandell, J. R. Wu, E. J. Kwon, Reprograming clots for in vivo chemical targeting in traumatic brain injury. <i>Advanced Materials</i> 36, 2301738 (2024). <a href="https://doi.org/10.1002/adma.202301738" target="_blank" rel="noreferrer">doi</a></li>
+      <li>M. E. Carr, J. Hermans, Size and density of fibrin fibers from turbidity. <i>Macromolecules</i> 11, 46 (1978). <a href="https://doi.org/10.1021/ma60061a009" target="_blank" rel="noreferrer">doi</a></li>
+      <li>M. E. Carr, D. A. Gabriel, Dextran-induced changes in fibrin fiber size and density based on wavelength dependence of gel turbidity. <i>Macromolecules</i> 13, 1473 (1980). <a href="https://doi.org/10.1021/ma60078a022" target="_blank" rel="noreferrer">doi</a></li>
+      <li>A. S. Wolberg, D. A. Gabriel, M. Hoffman, Analyzing fibrin clot structure using a microplate reader. <i>Blood Coagulation &amp; Fibrinolysis</i> 13, 533 (2002). <a href="https://doi.org/10.1097/00001721-200209000-00008" target="_blank" rel="noreferrer">doi</a></li>
+      <li>Z. Zeng, T. Nallan Chakravarthula, N. J. Alves, Leveraging turbidity and thromboelastography for complementary clot characterization. <i>Journal of Visualized Experiments</i> 160, e61519 (2020). <a href="https://doi.org/10.3791/61519" target="_blank" rel="noreferrer">doi</a></li>
+      <li>A. C. Brown, E. Lavik, S. E. Stabenfeldt, Biomimetic strategies to treat traumatic brain injury by leveraging fibrinogen. <i>Bioconjugate Chemistry</i> 30, 1951 (2019). <a href="https://doi.org/10.1021/acs.bioconjchem.9b00360" target="_blank" rel="noreferrer">doi</a></li>
+      <li>C. A. Taylor et al., Traumatic brain injury-related emergency department visits, hospitalizations, and deaths, United States, 2007 and 2013. <i>MMWR Surveillance Summaries</i> 66, 1 (2017). <a href="https://doi.org/10.15585/mmwr.ss6609a1" target="_blank" rel="noreferrer">doi</a></li>
+      <li>K. Hunady, L. Davillier, Modification of nanofibrous clots to treat traumatic brain injury. Talk and poster, SDNI summer symposium, UC San Diego (August 2021).</li>
+    </ol>
+    <div class="next-links"><a class="btn" href="battery.html">Battery materials</a><a class="btn" href="index.html#projects">All projects</a></div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-links"><a href="index.html">Home</a><a href="https://github.com/kyle-hunady" target="_blank" rel="noreferrer">GitHub</a><a href="latte.html" class="cup" title="The latte log"><svg><use href="#i-cup"/></svg>Latte log</a></div>
+  <small>Kyle Hunady · Pasadena, CA · updated December 2026</small>
+</footer>
+
+<script src="assets/js/site.js?v=20261122m1"></script>
+</body>
+</html>
