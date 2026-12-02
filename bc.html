@@ -66,21 +66,21 @@
       <div class="bcitem__year">2020</div>
       <div><h2 class="bcitem__name"><a href="https://github.com/kyle-hunady/export-layers" target="_blank" rel="noreferrer"><svg><use href="#i-github"/></svg>export-layers</a></h2>
         <div class="bcitem__kind">Inkscape 1.0 extension (Python)</div>
-        <p>I updated jespino’s <a href="https://github.com/jespino/inkscape-export-layers" target="_blank" rel="noreferrer">Inkscape extension</a> for version 1.0. It saves each layer of a drawing as a separate SVG, PNG, JPEG or PDF.</p></div>
+        <p><a href="https://inkscape.org/" target="_blank" rel="noreferrer">Inkscape</a> is a free vector-drawing program. Version 1.0 changed its extension interface and command line, and jespino’s <a href="https://github.com/jespino/inkscape-export-layers" target="_blank" rel="noreferrer">export-layers extension</a> stopped working, so I updated it for 1.0. It saves each layer of a drawing as a separate SVG, PNG, JPEG or PDF. A layer marked as fixed, such as a background, goes into every file.</p></div>
     </article>
     <article class="bcitem">
       <div class="bcitem__year">2020</div>
       <div><h2 class="bcitem__name"><a href="https://github.com/kyle-hunady/multilayer-grid" target="_blank" rel="noreferrer"><svg><use href="#i-github"/></svg>multilayer-grid</a></h2>
         <div class="bcitem__kind">Inkscape 1.0 extension (Python)</div>
-        <p>I used this extension to lay out more than 50 card scans, nine to a page in a 3 × 3 grid. When one grid fills up, the extension starts another on a new layer. I saved each page with <a href="#export-layers">export-layers</a>.</p></div>
+        <p>This extension arranges selected objects into a grid, and when one grid fills up it starts another on a new layer. I used it to lay out more than 50 card scans, nine to a page in a 3 × 3 grid, one page per layer. I saved each page with <a href="#export-layers">export-layers</a>.</p></div>
     </article>
     <article class="bcitem" id="esp32cam-gdrive">
       <div class="bcitem__year">2022</div>
       <div><h2 class="bcitem__name"><a href="https://github.com/kyle-hunady/esp32cam-gdrive" target="_blank" rel="noreferrer"><svg><use href="#i-github"/></svg>esp32cam-gdrive</a></h2>
         <div class="bcitem__kind">ESP32-CAM firmware (C++) and Google Apps Script</div>
-        <p>I started from an <a href="https://www.electroniclinic.com/esp32-cam-send-images-to-google-drive-iot-security-camera/" target="_blank" rel="noreferrer">Electronic Clinic tutorial</a>, which works the same way as <a href="https://github.com/gsampallo/esp32cam-gdrive" target="_blank" rel="noreferrer">gsampallo’s esp32cam-gdrive</a>: it base64- and URL-encodes a JPEG into one String and POSTs it to a Google Apps Script that saves it to Drive. I wanted full UXGA (1600 × 1200) instead of SVGA (800 × 600).</p>
-        <p>At UXGA, uploads worked with the camera facing the ceiling and failed facing the room. Loose pins, the antenna, the cable and brightness were not the cause, since a flashlight on the ceiling still uploaded. Size was. A flat ceiling encoded to about 70–75k characters and a detailed room to 130–220k, and uploads failed above about 135k. The JPEG sits in PSRAM, but the encoded String lives in the heap, where I estimated about 150 kB was free.</p>
-        <p>My first fix, building the String in two halves, only seemed to work, and I retracted it. The fix that held makes a dry pass to compute the Content-Length, then sends the image in three segments over one HTTPS POST, so about a third is in memory at a time. UXGA uploads now go through. Waiting 8 s for the exposure and discarding three frames fixed green-tinted first frames. Wi-Fi is set up from the camera’s hotspot page.</p>
+        <p>An ESP32-CAM is a small Wi-Fi microcontroller board with a camera. This one takes a photo on a timer and uploads it to Google Drive, for timelapses. I started from an <a href="https://www.electroniclinic.com/esp32-cam-send-images-to-google-drive-iot-security-camera/" target="_blank" rel="noreferrer">Electronic Clinic tutorial</a>, which works the same way as <a href="https://github.com/gsampallo/esp32cam-gdrive" target="_blank" rel="noreferrer">gsampallo’s esp32cam-gdrive</a>: the board turns the JPEG into one long string of text with <a href="https://datatracker.ietf.org/doc/html/rfc4648" target="_blank" rel="noreferrer">base64</a>, about a third larger than the image, and sends it to a short <a href="https://developers.google.com/apps-script" target="_blank" rel="noreferrer">Google Apps Script</a> that saves it to Drive. I wanted full UXGA (1600 × 1200) instead of SVGA (800 × 600).</p>
+        <p>At UXGA, uploads worked with the camera facing the ceiling and failed facing the room. At SVGA every angle worked. Pressing on the pins ruled out loose pins. Turning the whole setup in place ruled out the cable. A flashlight on the ceiling ruled out brightness. With Wi-Fi off, the encoding step alone still failed, so the upload was not the problem. Size was the cause. JPEG compresses a flat, plain ceiling far better than a room with furniture and plants, so the same resolution gives very different file sizes. A ceiling encoded to about 70–75k characters and a room to 130–220k, and uploads failed above about 135k. The board keeps the JPEG in a separate memory chip (PSRAM), but the encoded text has to fit in its working memory (the heap), where I estimated about 150 kB was free.</p>
+        <p>My first fix encoded the image in two halves but joined them back into one string before sending, so it only seemed to work. The fix that held reads through the image once to count the encoded length, which the upload needs up front, then encodes and sends it in three parts over one HTTPS upload, so about a third is in memory at a time. UXGA uploads now go through. Waiting 8 s for the exposure and discarding three frames fixed green-tinted first frames. Wi-Fi is set up from the camera’s hotspot page.</p>
       </div>
       <figure class="fig bcitem__fig">
         <svg class="sk" viewBox="0 0 320 150" role="img" aria-labelledby="sk-t">
@@ -106,14 +106,14 @@
           <text x="155" y="102">≤ ~75k</text>
           <line class="sk-fail" x1="208.5" y1="20" x2="208.5" y2="112"/>
         </svg>
-        <figcaption><span class="tag-data">logged</span><b>Encoded size decided whether an upload worked.</b> Ceiling shots stayed under the line and room shots crossed it. After the fix, each of the three parts sent is about the size of a ceiling shot. A sketch of the sizes I logged in <a href="https://github.com/kyle-hunady/esp32cam-gdrive/issues/3" target="_blank" rel="noreferrer">issue #3</a>; the dashed bar is a third of the largest room shot.</figcaption>
+        <figcaption><span class="tag-data">logged</span><b>Encoded size decided whether an upload worked.</b> Encoded size is the length of the photo as base64 text. Ceiling shots stayed under the line and room shots crossed it. After the fix, each of the three parts sent is about the size of a ceiling shot; the dashed bar is a third of the largest room shot.</figcaption>
       </figure>
     </article>
     <article class="bcitem">
       <div class="bcitem__year">2022</div>
       <div><h2 class="bcitem__name"><a href="https://github.com/kyle-hunady/villager-essentials" target="_blank" rel="noreferrer"><svg><use href="#i-github"/></svg>villager-essentials</a></h2>
         <div class="bcitem__kind">Minecraft server plugin (Java, Spigot 1.19)</div>
-        <p>I wrote this for multiplayer Minecraft servers. When one player earns a discount with a villager, everyone who trades with that villager gets it. When a zombie kills a villager, the villager always turns into a zombie villager. Zombies also pick up items.</p></div>
+        <p>In Minecraft, villagers trade items with players. A player who cures a zombie villager gets a permanent discount, but the discount goes to that player alone (<a href="https://minecraft.wiki/w/Zombie_Villager" target="_blank" rel="noreferrer">Minecraft Wiki</a>). I wrote this plugin for multiplayer servers running <a href="https://www.spigotmc.org/" target="_blank" rel="noreferrer">Spigot</a>. When one player earns a discount with a villager, everyone who trades with that villager gets it. When a zombie kills a villager, the villager always turns into a zombie villager, which otherwise happens half the time on Normal difficulty and never on Easy. Zombies also pick up items, which keeps them from despawning in villager farms.</p></div>
     </article>
     <div class="next-links"><a class="btn" href="index.html#projects">All projects</a></div>
   </div>

@@ -49,7 +49,7 @@
     <!-- crumbs --><div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#projects">Projects</a></li><li aria-current="page">Sound squares</li></ol></div><!-- /crumbs -->
     <p class="header__eyebrow">Electronics for an art installation · Georgia Tech, 2019–2020</p>
     <h1>Sound squares for <i>Imagination Squared</i></h1>
-    <p class="header__line">An artist collected over a thousand small squares from people answering one prompt about resilience. Some people sent a sound instead of a picture. My job was to make a square that could play one.</p>
+    <p class="header__line">An artist collected over a thousand small squares from people answering one prompt about resilience. Some people sent a sound instead of a picture. My job was to make a square that could play one. The wall of sound squares was designed but never built. The show used one board that played all 74 recordings in turn.</p>
   </div>
 </header>
 
@@ -58,18 +58,18 @@
 
     <figure class="fig fig--light">
       <img src="assets/img/squares-mounted.jpg" alt="Two views of a 5-inch wooden box. Left, the front: a plain wooden face with four small holes in the middle for sound and a round metal push button near the lower right corner. Right, the back opened up: a 50 mm speaker is mounted behind the four holes, the push button comes through the face, and a small green circuit board sits on the bottom of the box, wired to both." width="1800" height="984" loading="eager">
-      <figcaption><b>A sound square, front and inside.</b> From the front it is a 5-inch wooden square with a button and four small holes. Inside, a 50 mm speaker sits behind the holes and my circuit board sits on the floor of the box. Press the button and it plays that square’s recording; press it again and it stops.</figcaption>
+      <figcaption><b>A sound square as designed, front and inside.</b> From the front it is a 5-inch wooden square with a button and four small holes. Inside, a 50 mm speaker sits behind the holes and my circuit board sits on the floor of the box. Press the button and it plays that square’s recording; press it again and it stops.</figcaption>
     </figure>
 
     <h2 id="project">The project</h2>
-    <p><i>Imagination Squared</i> is a community art project by Christina Foard. She hands out blank 5-inch wooden squares, people turn them into an answer to a prompt, and the squares go back up together as one big wall. The first edition, in Jacksonville in 2010, collected about a thousand. The Athens edition, <i>Pathways to Resilience</i>, ran through the University of Georgia and asked what resilience looks like, or sounds like.</p>
+    <p><i>Imagination Squared</i> is a community art project by Christina Foard. She hands out blank 5-inch wooden squares, people turn them into an answer to a prompt, and the squares go back up together as one big wall. The first edition, in Jacksonville in 2010, collected about a thousand (<a href="#ref-about">project history</a>). The Athens edition, <i>Pathways to Resilience</i>, ran through the University of Georgia and asked what resilience looks like, or sounds like.</p>
 
     <figure class="fig fig--light">
       <img src="assets/img/squares-visual.jpg" alt="Eight painted or sculpted squares from the Athens edition: a black and white sea turtle, a white square with a crack and a small flower, a purple and green paper flower in a box, a drawing of a dandelion with long roots, a dark square covered in silver glitter and dots, a pinecone on a green background, a teal shell on black with dotted swirls, and a green box with a cocoon and a yellow butterfly." width="1728" height="856" loading="lazy">
       <figcaption><b>Some of the visual squares from Athens.</b> Top row: <i>Plight of the Sea Turtle</i> (Emma Kelsick), <i>A Crack in the Concrete</i> (AJ Mattox), <i>Spring</i> (Claire Teitelbaum), <i>Growth</i> (Emily Cassidy). Bottom row: <i>Moonshine</i> and <i>Pinecone Meditation</i> (Julie Gunby), <i>Phenotypic Plasticity</i> (Julie Blaze), <i>Our Metamorphosis</i> (Viviana Bravo). Images from the <a href="https://imaginationsquared.ecology.uga.edu/" target="_blank" rel="noreferrer">project’s gallery</a>.</figcaption>
     </figure>
 
-    <p>Athens ended up with 1,030 visual squares and 74 recordings. Many of the recordings were by music students in Mark Mobley’s class at UGA’s Hodgson School of Music. The idea was that a sound square would hang on the wall with all the others and look like one, until you noticed the button.</p>
+    <p>Athens ended up with 1,030 visual squares and 74 recordings. Many of the recordings were 40-second pieces by music students in Mark Mobley’s class at UGA’s Hodgson School of Music (<a href="#ref-hodgson">Hodgson School 2019</a>). The idea was that a sound square would hang on the wall with all the others and look like one, until you noticed the button.</p>
 
     <h2 id="job">The job</h2>
     <p>I was a Georgia Tech undergrad, and I designed the electronics. The plan was for up to 160 sound squares, so the board had to be cheap and the same in every square.</p>
@@ -79,25 +79,24 @@
       <figcaption><b>The board.</b> The small black chip is an ATtiny85 microcontroller. The module standing on pins is a DFPlayer Mini, a cheap MP3 player that reads a microSD card. The orange knob sets the volume, and the button, power and speaker each plug into their own connector.</figcaption>
     </figure>
 
-    <p>Each square gets its own microSD card with one recording on it, so every board runs the same code. The chip watches the button. When it’s pressed, the chip asks the player whether anything is playing, and tells it to start or stop. All the squares would share one 5 V power line run along the wall behind them, with each square tapped into it. At most about a third of an amp per square, one 40 A supply covers about 57 squares with room to spare. Parts for 160 squares came to about $1,700, which the artist paid for.</p>
+    <p>Each square gets its own microSD card with one recording on it, so every board runs the same code. The microcontroller, a small programmable chip, watches the button. When it’s pressed, it asks the MP3 player whether anything is playing, and tells it to start or stop. All the squares would share one 5 V power line run along the wall behind them, with each square tapped into it. Each square draws at most about a third of an amp, so one 5 V, 40 A supply run at half its rating covers about 57 squares. Parts for 160 squares came to about $1,700, which the artist paid for.</p>
 
     <h2 id="versions">Two versions of the board</h2>
-    <p>I laid out the first board in 2019 and had 200 made. In summer 2020 I redrew it. The circuit didn’t change, but the new one has screw holes so it can be fixed inside the box, a sturdier power connector, and thicker traces for the power and the speaker.</p>
+    <p>I laid out the first board in 2019 and had 200 made. In summer 2020 I redrew it. The circuit didn’t change, but the new one has screw holes so it can be fixed inside the box, a sturdier power connector, and thicker traces (the copper paths on the board) for the power and the speaker.</p>
 
     <figure class="fig fig--light">
       <img src="assets/img/squares-boards.png" alt="The 2019 and 2020 circuit boards drawn to the same scale. The 2019 board is a plain rectangle with no mounting holes. The 2020 board is a little longer and narrower, with rounded corners, a hole in each corner, and wider power traces." width="2000" height="1287" loading="lazy">
-      <figcaption><b>2019 and 2020, same scale.</b> Drawn from the original EAGLE files.</figcaption>
+      <figcaption><b>2019 and 2020, same scale.</b> Same circuit. The 2020 board adds a mounting hole in each corner and wider traces for power and the speaker.</figcaption>
     </figure>
 
     <h2 id="installed">What actually went up</h2>
     <p>The wall of sound squares never got built. The show opened at the Lyndon House Arts Center in Athens in September 2020, in the middle of COVID, with limited space. So instead of 74 squares each playing its own recording, I installed a single board that cycled through all 74.</p>
-    <p>The project lists me as its installation, electrical and sound engineer. The squares and the recordings are the work of Christina Foard and everyone who answered her question.</p>
+    <p>The project lists me as its installation, electrical and sound engineer (<a href="#ref-about">project history</a>). The squares and the recordings are the work of Christina Foard and everyone who answered her question.</p>
 
     <h2 id="sources">Sources</h2>
     <ol class="refs">
-      <li><i>Imagination Squared</i>, project history and gallery. <a href="https://imaginationsquared.ecology.uga.edu/about/" target="_blank" rel="noreferrer">imaginationsquared.ecology.uga.edu</a></li>
-      <li>Interdisciplinary collaboration between the Lamar Dodd School of Art and the Hodgson School of Music. UGA Hodgson School of Music news, December 2019. <a href="https://musi.franklin.uga.edu/news/stories/2019/interdisciplinary-collaboration-between-lamar-dodd-school-art-and-hodgson-school" target="_blank" rel="noreferrer">musi.franklin.uga.edu</a></li>
-      <li>The square, speaker, button and board renders come from my original Autodesk and EAGLE files.</li>
+      <li id="ref-about"><i>Imagination Squared</i>, project history and gallery. <a href="https://imaginationsquared.ecology.uga.edu/about/" target="_blank" rel="noreferrer">imaginationsquared.ecology.uga.edu</a></li>
+      <li id="ref-hodgson">Interdisciplinary collaboration between the Lamar Dodd School of Art and the Hodgson School of Music. UGA Hodgson School of Music news, December 2019. <a href="https://musi.franklin.uga.edu/news/stories/2019/interdisciplinary-collaboration-between-lamar-dodd-school-art-and-hodgson-school" target="_blank" rel="noreferrer">musi.franklin.uga.edu</a></li>
     </ol>
     <div class="next-links"><a class="btn" href="art.html">Art and making</a><a class="btn" href="index.html#projects">All projects</a></div>
   </div>
