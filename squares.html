@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sound squares · Kyle Hunady</title>
-<meta name="description" content="Electronics for the sound squares in Christina Foard’s Imagination Squared: Pathways to Resilience (Athens, 2020): an ATtiny85 and DFPlayer board that plays one recording per square, in two versions, and the wall wiring.">
+<meta name="description" content="Electronics for the sound squares in Christina Foard’s Imagination Squared: Pathways to Resilience (Athens, 2020): an ATtiny85 and DFPlayer board designed to play one recording per square, its two versions, the planned wall wiring, and the single cycling player that was installed.">
 <link rel="canonical" href="https://kyle-hunady.github.io/squares.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kyle-hunady.github.io/squares.html">
 <meta property="og:title" content="Sound squares · Kyle Hunady">
-<meta property="og:description" content="The boards inside the 74 sound squares of Imagination Squared, Athens 2020.">
+<meta property="og:description" content="The board designed for the sound squares of Imagination Squared, Athens 2020.">
 <meta property="og:image" content="https://kyle-hunady.github.io/assets/img/og-card.png?v=20261201d">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0C0B">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=20261130b">
-<!-- seo-ld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sound squares for Imagination Squared","description":"Electronics for the sound squares in Christina Foard’s Imagination Squared: Pathways to Resilience (Athens, 2020): an ATtiny85 and DFPlayer board that plays one recording per square, in two versions, and the wall wiring.","url":"https://kyle-hunady.github.io/squares.html","image":"https://kyle-hunady.github.io/assets/img/squares-board-3d.jpg","inLanguage":"en","author":{"@type":"Person","@id":"https://kyle-hunady.github.io/#person","name":"Kyle Hunady","url":"https://kyle-hunady.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://kyle-hunady.github.io/#website"}}</script><!-- /seo-ld -->
+<!-- seo-ld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sound squares for Imagination Squared","description":"Electronics for the sound squares in Christina Foard’s Imagination Squared: Pathways to Resilience (Athens, 2020): an ATtiny85 and DFPlayer board designed to play one recording per square, its two versions, the planned wall wiring, and the single cycling player that was installed.","url":"https://kyle-hunady.github.io/squares.html","image":"https://kyle-hunady.github.io/assets/img/squares-board-3d.jpg","inLanguage":"en","author":{"@type":"Person","@id":"https://kyle-hunady.github.io/#person","name":"Kyle Hunady","url":"https://kyle-hunady.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://kyle-hunady.github.io/#website"}}</script><!-- /seo-ld -->
 <!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kyle-hunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kyle-hunady.github.io/index.html#projects"}, {"@type": "ListItem", "position": 3, "name": "Sound squares", "item": "https://kyle-hunady.github.io/squares.html"}]}</script><!-- /crumbs-ld --></head>
 <body class="pg-squares">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,26 +49,26 @@
     <!-- crumbs --><div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#projects">Projects</a></li><li aria-current="page">Sound squares</li></ol></div><!-- /crumbs -->
     <p class="header__eyebrow">Electronics for an art installation · Georgia Tech, 2019–2020</p>
     <h1>Sound squares for <i>Imagination Squared</i></h1>
-    <p class="header__line">Christina Foard’s community art project asks people to answer a prompt on a small square. In the Athens edition some of the answers were recordings, and I designed the boards that play them.</p>
+    <p class="header__line">Christina Foard’s community art project asks people to answer a prompt on a small square. In the Athens edition some of the answers were recordings, and I designed the boards to play them.</p>
   </div>
 </header>
 
 <main id="main" class="page">
   <div class="container">
 
-    <div class="callout tldr"><div><b>74 of the 1,104 squares on the wall played a recording when you pressed them.</b> Each one held a small board of my design: an ATtiny85 microcontroller, an MP3 module with its own microSD card, and a 3 W speaker, all powered from a shared 5 V line along the wall.</div></div>
+    <div class="callout tldr"><div><b>The plan was a wall of up to 160 sound squares, each playing its own recording at the press of a button.</b> I designed the board for it: an ATtiny85 microcontroller, an MP3 module with its own microSD card, and a 3 W speaker. At the Lyndon House in 2020, COVID and limited space cut that down to one board cycling through all 74 recordings, which I installed.</div></div>
 
     <figure class="fig fig--light fig--narrow">
       <img src="assets/img/squares-board-3d.jpg" alt="A small green circuit board with four mounting holes. On it: an ATtiny85 chip in a socket, an orange volume trimmer, a resistor and capacitor, two white JST connectors labeled BUT and POW, a green screw terminal for the speaker, and a DFPlayer Mini MP3 module with its microSD slot, standing on two rows of header pins." width="978" height="727" loading="eager">
-      <figcaption><b>The board that goes inside each square</b>, in its 2020 layout. The ATtiny85 sits in a socket so it can be swapped. The DFPlayer Mini plays audio from a microSD card. The button plugs into BUT, the power wires into POW, and the speaker into the green screw terminal.</figcaption>
+      <figcaption><b>The board designed to go inside each square</b>, in its 2020 layout. The ATtiny85 sits in a socket so it can be swapped. The DFPlayer Mini plays audio from a microSD card. The button plugs into BUT, the power wires into POW, and the speaker into the green screw terminal.</figcaption>
     </figure>
 
     <h2 id="project">The project</h2>
-    <p><i>Imagination Squared</i> is a participatory artwork by Christina Foard. People get a blank square and a prompt, and the squares that come back are hung together as one wall. The earlier editions in Jacksonville were all visual. The Athens edition, <i>Pathways to Resilience</i>, was organized at the University of Georgia and added sound. It collected 1,030 visual squares and 74 sound squares and hung at the Lyndon House Arts Center from September 2020 to January 2021.</p>
-    <p>Many of the recordings came from undergraduates in Mark Mobley’s class at UGA’s Hodgson School of Music. On the wall, a sound square looks like the others except for a button. Pressing it plays that square’s recording, and pressing it again stops it.</p>
+    <p><i>Imagination Squared</i> is a participatory artwork by Christina Foard. People get a blank square and a prompt, and the squares that come back are hung together as one wall. The earlier editions in Jacksonville were all visual. The Athens edition, <i>Pathways to Resilience</i>, was organized at the University of Georgia and added sound. It collected 1,030 visual squares and 74 recorded responses and hung at the Lyndon House Arts Center from September 2020 to January 2021.</p>
+    <p>Many of the recordings came from undergraduates in Mark Mobley’s class at UGA’s Hodgson School of Music. As designed, a sound square looks like the others except for a button. Pressing it plays that square’s recording, and pressing it again stops it.</p>
 
     <h2 id="board">The board</h2>
-    <p>Each square holds an ATtiny85, an 8-pin microcontroller, and a DFPlayer Mini, an inexpensive MP3 module that reads a microSD card and can drive a 3 W speaker by itself. The ATtiny sends commands to the player over a serial line at 9600 baud. The player’s BUSY pin tells the ATtiny whether audio is playing.</p>
+    <p>Each square was to hold an ATtiny85, an 8-pin microcontroller, and a DFPlayer Mini, an inexpensive MP3 module that reads a microSD card and can drive a 3 W speaker by itself. The ATtiny sends commands to the player over a serial line at 9600 baud. The player’s BUSY pin tells the ATtiny whether audio is playing.</p>
 
     <figure class="fig fig--light">
       <img src="assets/img/squares-schematic.png" alt="Schematic. The ATtiny85 on the left connects PB0 to the DFPlayer TX line, PB1 through resistor R1 to the DFPlayer RX line, PB2 to the button through R2 with capacitor C1 to ground, PB3 to the DFPlayer BUSY pin, and PB4 to the wiper of trimmer R3. A two-pin power connector supplies 5 V. The DFPlayer speaker outputs go to a two-pin screw terminal." width="1800" height="963" loading="lazy">
@@ -88,7 +88,7 @@
 
     <p>The 2019 board had nothing to hold it in place inside a square, and the 2020 layout adds screw holes. Its power connector changed from JST-PH to JST-XH, which is rated for more current and grips its plug harder.</p>
 
-    <h2 id="wall">On the wall</h2>
+    <h2 id="wall">The wall as designed</h2>
     <p>Before ordering anything I modeled the wall in Inventor to plan the wiring. Each square is a hollow wooden box with a button near one corner of its face. A single two-wire power cable runs along the wall behind the squares and passes through each box, and each board taps into it.</p>
 
     <div class="fig-row">
@@ -102,10 +102,13 @@
       </figure>
     </div>
 
-    <p>A square draws at most about 0.35 A at 5 V. A 5 V, 40 A supply run at half load gives 20 A, enough for about 57 squares, so two supplies cover 74. I chose 12 AWG wire for the shared line, T-tap connectors so each square could splice in without cutting the run, and foam strip to carry the wires behind the squares. Parts for 160 squares cost about $1,700.</p>
+    <p>A square draws at most about 0.35 A at 5 V. A 5 V, 40 A supply run at half load gives 20 A, enough for about 57 squares per supply. I chose 12 AWG wire for the shared line, T-tap connectors so each square could splice in without cutting the run, and foam strip to carry the wires behind the squares. Parts for 160 squares cost about $1,700.</p>
+
+    <h2 id="installed">What was installed</h2>
+    <p>The wall of buttons was never built. With COVID restrictions and little room in the gallery, the exhibition at the Lyndon House Arts Center used a single board that cycled through all 74 recordings, and I installed it there.</p>
 
     <h2 id="did">What I did</h2>
-    <p>I designed the circuit and both board layouts, wrote the firmware, picked and ordered the parts, and planned the power and wiring for the wall. The project credits me as its installation, electrical and sound engineer. The squares and the recordings are the work of Christina Foard and the many people who answered her prompt.</p>
+    <p>I designed the circuit and both board layouts, wrote the firmware, picked and ordered the parts, planned the power and wiring for the wall, and installed the player at the Lyndon House. The project credits me as its installation, electrical and sound engineer. The squares and the recordings are the work of Christina Foard and the many people who answered her prompt.</p>
 
     <h2 id="sources">Sources</h2>
     <ol class="refs">
