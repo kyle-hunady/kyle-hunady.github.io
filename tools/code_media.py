@@ -23,6 +23,9 @@
    (%APPDATA%/.minecraft/versions/<v>/<v>.jar, opened as a zip, nothing run), else the single PNG from
    minecraft.wiki. No client jar exists on this machine (only the Paper server jar, which has no textures), so
    without the flag a flat-colour stand-in is drawn in the SAME 64 x 64 UV layout and the real skin is a drop-in.
+   LIVE (2026-12-02): minecraft.wiki "Villager (texture).png" (base) alpha-composited with "Plains (villager
+   texture).png" (brown robe). Running WITHOUT --villager-skin overwrites it with the stand-in; pass the
+   committed assets/img/code-villager.png itself as --villager-skin to keep it.
    Box UVs follow the vanilla VillagerModel: head 8x10x8 @ (0,0), nose 2x4x2 @ (24,0), robe 8x20x6 @ (0,38),
    arms 4x8x4 @ (44,22) and 8x4x4 @ (40,38) tilted 0.75 rad, legs 4x12x4 @ (0,22).
 """
