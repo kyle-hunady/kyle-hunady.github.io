@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=cup3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261202b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Kyle Hunady","url":"https://kyle-hunady.github.io/",
  "jobTitle":"PhD candidate, Materials Science","affiliation":{"@type":"CollegeOrUniversity","name":"California Institute of Technology"},
@@ -95,7 +95,7 @@
       <div><div class="thread__tag">Planetary instrumentation · Caltech and JPL · 2022–</div>
         <h3 class="thread__title"><a href="instrument.html">Miniaturized Mössbauer spectrometer</a></h3>
         <p>I work with JPL on a NASA PICASSO prototype that combines backscatter Mössbauer spectroscopy with X-ray fluorescence to identify iron-bearing minerals and a rock’s composition in place. My part is working out what limits the spectra: how wide the lines get and how long a measurement takes. I measured the piezo drive’s motion with a laser vibrometer, compared sensors for its feedback loop, debugged the counting electronics, and use a Monte Carlo model of photon paths to compare detector layouts.</p>
-        <div class="project__links"><span class="chip--state">Paper in preparation</span><span class="project__more">Project page →</span><a class="thread__also" href="montecarlo.html">Side study: the photon-path model →</a></div>
+        <div class="project__links"><span class="chip--state">Paper in preparation</span><span class="project__more">Project page →</span></div>
       </div>
     </article>
     <article class="thread is-linked">
@@ -103,7 +103,7 @@
       <div><div class="thread__tag">Alloy thermodynamics · Caltech · 2022–</div>
         <h3 class="thread__title"><a href="entropy.html">The entropy of high-entropy alloys</a></h3>
         <p>High-entropy alloys are named for the entropy of mixing several elements, but atomic vibrations, electrons, and magnetism add entropy too. I measured the heat capacity of three alloy families from 2 to 400&nbsp;K, with and without added aluminum, and used diffraction and microscopy to estimate the mixing part. At 385&nbsp;K, those three measured contributions together were 2.4 to 4.2 times the ideal entropy of mixing. Adding aluminum lowered the total in all three families.</p>
-        <div class="project__links"><span class="chip--state">Acta Materialia, 2026</span><span class="project__more">Project page →</span><a class="thread__also" href="melting.html">Side study: melting entropy from a downloaded force field →</a></div>
+        <div class="project__links"><span class="chip--state">Acta Materialia, 2026</span><span class="project__more">Project page →</span></div>
       </div>
     </article>
     <div class="pubs exp__item"><div class="exp__when pubs__label">Publications</div>
@@ -131,6 +131,7 @@
   <div class="container">
 
     <div class="proj-run">
+      <h3 class="proj-run__label">Research tools and side studies</h3>
       <div class="projects__grid">
         <article class="project is-linked">
           <div class="project__thumb" data-motion="lit" data-strip="assets/img/proj-literature-strip.jpg?v=20261122"><img src="assets/img/proj-literature.jpg" alt="" width="1252" height="772" loading="lazy"><div class="lit-prompt" aria-hidden="true"><div class="lit-prompt__run is-shown"><span class="lit-prompt__p">&#x276F;</span> <b class="lit-prompt__cmd" data-type="45">/lit-fetch</b> <span data-type="20">how do GRCop-42 and GRCop-84 compare for additively manufactured rocket combustion chambers?</span><span class="lit-prompt__st" data-count="23"><span class="lit-prompt__ok">&#x2713;</span> 23 papers read &#xB7; report written</span></div><div class="lit-prompt__run"><span class="lit-prompt__p">&#x276F;</span> <b class="lit-prompt__cmd" data-type="45">/lit-fetch</b> <span data-type="20">curate 30 papers on miniaturized M&#xF6;ssbauer and XRF; report on possible improvements to our own system</span><span class="lit-prompt__st" data-count="52"><span class="lit-prompt__ok">&#x2713;</span> 52 papers read &#xB7; report written</span></div><div class="lit-prompt__run"><span class="lit-prompt__p">&#x276F;</span> <b class="lit-prompt__cmd" data-type="45">/lit-fetch</b> <span data-type="20">where does a measured entropy drop on adding Al to high-entropy alloys sit in the HEA literature?</span><span class="lit-prompt__st" data-count="50"><span class="lit-prompt__ok">&#x2713;</span> 50 papers read &#xB7; report written</span></div></div></div>
@@ -140,6 +141,26 @@
             <span class="project__more">Project page →</span></div>
         </article>
         <article class="project is-linked">
+          <div class="project__thumb" data-motion="mc"><img src="assets/img/proj-montecarlo.png?v=20261119" alt="" width="1252" height="782" loading="lazy"></div>
+          <div class="project__body"><div class="project__tag">Simulation · Caltech and JPL, 2026</div>
+            <h4 class="project__title"><a href="montecarlo.html">Simulating photon paths in a Mössbauer spectrometer</a></h4>
+            <p>A photon-path model for comparing head layouts, which predicts the next design doubles the count rate at the same resolution.</p>
+            <span class="project__more">Project page →</span></div>
+        </article>
+        <article class="project is-linked">
+          <div class="project__thumb" data-motion="melt"><img src="assets/img/proj-melting.jpg?v=20261122b" alt="" width="900" height="562" loading="lazy"></div>
+          <div class="project__body"><div class="project__tag">Machine-learned potentials · Caltech, 2026</div>
+            <h4 class="project__title"><a href="melting.html">Faster entropy estimates with a downloaded force field</a></h4>
+            <p>Testing a downloadable machine-learned potential on the entropy of melting. For germanium, silicon and bismuth it lands within 4% of experiment.</p>
+            <span class="project__more">Project page →</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="proj-run">
+      <h3 class="proj-run__label">Earlier research</h3>
+      <div class="projects__grid">
+        <article class="project is-linked">
           <div class="project__thumb project__thumb--split" data-motion="drift"><img src="assets/img/proj-lirap-half.jpg" alt="" width="449" height="562" loading="lazy"><img src="assets/img/proj-nmc.jpg" alt="" width="560" height="700" loading="lazy"></div>
           <div class="project__body"><div class="project__tag">Battery materials · Georgia Tech, 2019–2022</div>
             <h4 class="project__title"><a href="battery.html">Solid electrolytes and Li-ion cathodes</a></h4>
@@ -147,21 +168,45 @@
             <span class="project__more">Project page →</span></div>
         </article>
         <article class="project is-linked">
-          <div class="project__thumb" data-motion="drift"><img src="assets/img/proj-squares.jpg?v=20261201b" alt="" width="900" height="562" loading="lazy"></div>
-          <div class="project__body"><div class="project__tag">Electronics for art · Georgia Tech, 2019–2020</div>
-            <h4 class="project__title"><a href="squares.html">Sound squares for <i>Imagination Squared</i></a></h4>
-            <p>A board that plays a recording when you press a square; at the 2020 show one board cycled through all 74 recordings.</p>
+          <div class="project__thumb" data-motion="drift"><img src="assets/img/proj-reu.jpg" alt="" width="1100" height="698" loading="lazy"></div>
+          <div class="project__body"><div class="project__tag">Bioengineering · UC San Diego, 2021</div>
+            <h4 class="project__title"><a href="reu.html">Modified clots as a drug target</a></h4>
+            <p>Getting drugs to a brain injury through the body’s own clot. The modified clots grew fibers about 4 to 6 times thicker.</p>
             <span class="project__more">Project page →</span></div>
         </article>
       </div>
     </div>
 
     <div class="proj-run">
-      <h3 class="proj-run__label">More</h3>
+      <h3 class="proj-run__label">Builds</h3>
+      <div class="projects__grid">
+        <article class="project is-linked">
+          <div class="project__thumb" data-motion="drift"><img src="assets/img/proj-squares.jpg?v=20261201b" alt="" width="900" height="562" loading="lazy"></div>
+          <div class="project__body"><div class="project__tag">Electronics for art · Georgia Tech, 2019–2020</div>
+            <h4 class="project__title"><a href="squares.html">Sound squares for <i>Imagination Squared</i></a></h4>
+            <p>A board that plays a recording when you press a square; at the 2020 show one board cycled through all 74 recordings.</p>
+            <span class="project__more">Project page →</span></div>
+        </article>
+        <article class="project is-linked">
+          <div class="project__thumb" data-motion="drift" style="--ox:45%;--oy:45%"><img src="assets/img/proj-sca.jpg" alt="" width="900" height="562" loading="lazy"></div>
+          <div class="project__body"><div class="project__tag">Lab tools · GitHub, 2025</div>
+            <h4 class="project__title"><a href="https://github.com/kyle-hunady/pulse-height-distribution" target="_blank" rel="noreferrer">Setting energy windows for gas-filled detectors</a></h4>
+            <p>Plots detector pulse heights from an oscilloscope to set an energy window.</p>
+            <span class="project__more"><svg><use href="#i-github"/></svg> pulse-height-distribution →</span></div>
+        </article>
+        <article class="project is-linked">
+          <div class="project__thumb" data-motion="anim" data-anim="assets/img/proj-subway-anim.webp?v=20261123b"><img src="assets/img/proj-subway-poster.jpg?v=20261123a" alt="" width="896" height="560" loading="lazy"></div>
+          <div class="project__body"><div class="project__tag">Personal · GitHub</div>
+            <h4 class="project__title"><a href="https://github.com/kyle-hunady/walk-or-run-mta" target="_blank" rel="noreferrer">Subway arrival display</a></h4>
+            <p>An ESP32 display of live NYC subway times, so you know whether to run.</p>
+            <span class="project__more"><svg><use href="#i-github"/></svg> walk-or-run-mta →</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="proj-run">
+      <h3 class="proj-run__label">Smaller things</h3>
       <ul class="proj-small">
-        <li><a href="reu.html">Modified clots as a drug target</a><span>UC San Diego, 2021. Getting drugs to a brain injury through the body’s own clot.</span></li>
-        <li><a href="https://github.com/kyle-hunady/walk-or-run-mta" target="_blank" rel="noreferrer"><svg><use href="#i-github"/></svg> Subway arrival display</a><span>An ESP32 display of live NYC subway times, so you know whether to run.</span></li>
-        <li><a href="https://github.com/kyle-hunady/pulse-height-distribution" target="_blank" rel="noreferrer"><svg><use href="#i-github"/></svg> Detector energy windows</a><span>Plots gas-detector pulse heights from an oscilloscope to set an energy window.</span></li>
         <li><a href="bc.html">B.C. (before Claude)</a><span>Inkscape extensions, a Minecraft plugin, and an ESP32 camera.</span></li>
         <li><a href="art.html">I love lamps</a><span>And vector graphics. And modular origami. And plants, cyanotypes, and more.</span></li>
       </ul>
