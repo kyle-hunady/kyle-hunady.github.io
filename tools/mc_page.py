@@ -124,6 +124,9 @@ def bodies(B):
                     dims=f"Ø7.7, {g['chip_to_sample_along_axis_mm']:.2f} from the sample, axis "
                          f"{g['detector_tilt_from_normal_deg']:.1f}° off normal", source=src[k], status=st[k],
                     transported=True)]
+        if k == "ver3pb":  # the next design's CAD is held until the paper (site README, K-132 2026-12-02)
+            for row in ex[-3:]:
+                row["dims"] = "from the CAD, held until publication"
     ex.append(dict(id="P", name="sample plane (all heads)", mat="re-emitter", dims="infinite plane z = 0",
                    source="study assumption", status="assumed", transported=True))
     rt = RegionTable([], extras=ex, frame="Sample frame: sample at z = 0, +z toward the head. Distances in mm.")

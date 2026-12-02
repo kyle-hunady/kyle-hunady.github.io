@@ -91,9 +91,9 @@
     <h2 id="what-i-did">What I did</h2>
     <p class="lead-line">I worked out which part of the head costs counts and which blurs lines.</p>
     <ul class="bullets">
-      <li><b>Drive.</b> Measured the real velocity of the moving source with a laser vibrometer. It missed the target by 0.11 mm/s RMS, the same way every cycle, so the error can be mapped and corrected. Compared candidate feedback sensors.</li>
+      <li><b>Drive.</b> Measured the real velocity of the moving source with a laser vibrometer. Its error repeats the same way every cycle, so it can be mapped and corrected. Compared candidate feedback sensors.</li>
       <li><b>Counting electronics.</b> Traced and debugged the firmware that files each detected photon by the source velocity at that moment.</li>
-      <li><b>Photon model.</b> Wrote a Monte Carlo model of photon paths and measured the assembled head from photographs to feed it (<a href="montecarlo.html#pipeline">how the model works</a>). In our spectra, the part of the line width that grows with velocity matches the model. Line centers shift only 0.7 to 0.85 as far as predicted, and part of the extra width in backscatter does not depend on velocity, so it comes from something other than photon angles (<a href="montecarlo.html#limits">what the model leaves out</a>).</li>
+      <li><b>Photon model.</b> Wrote a Monte Carlo model of photon paths and measured the assembled head from photographs to feed it (<a href="montecarlo.html#pipeline">how the model works</a>). It covers only the blur from photon angles (<a href="montecarlo.html#limits">what the model leaves out</a>).</li>
       <li><b>A better head.</b> The model predicts that moving the source about 12 mm back in the next design keeps today’s line sharpness and doubles the count rate (<a href="montecarlo.html#heads">design comparison</a>).</li>
     </ul>
 
@@ -156,7 +156,7 @@
     <div class="fig fig--light">
       <canvas role="img" id="f3" class="story" aria-label="A source on a drive moving toward a sample, its displacement and velocity over one cycle, and a spectrum of counts per velocity channel that grows only under a moving red marker"></canvas>
       <div class="fig-controls"><button type="button" class="btn btn--light" id="f3-play">Pause</button><button type="button" class="btn btn--light" id="f3-reset">Restart</button><span class="seg" id="f3-samp"></span><span class="seg" id="f3-speed"></span></div>
-      <p class="cap"><span class="tag-model">simulated</span><b>A spectrum builds up as the drive sweeps.</b> Counts rise at the velocities where the rock’s iron absorbs, and the noise shrinks as passes add up. Simulated one photon at a time with our head’s photon angles; the real drive runs about 150 times faster.</p>
+      <p class="cap"><span class="tag-model">simulated</span><b>A spectrum builds up as the drive sweeps.</b> Counts rise at the velocities where the rock’s iron absorbs, and the noise shrinks as passes add up. Simulated one photon at a time with our head’s photon angles.</p>
     </div>
 
     <h3>Two depths from one detector</h3>
@@ -175,7 +175,7 @@
     </div>
 
     <h3>The drive</h3>
-    <p>MIMOS II moved its source with a 50 g voice coil [<a href="https://doi.org/10.1029/2003JE002138" target="_blank" rel="noreferrer">Klingelhöfer et al. 2003</a>]. Our head uses a 7 g piezo actuator. A piezo is small, but its motion depends on its history, drifts as it warms and can ring. An earlier piezo spectrometer that measured through a thin sample, with strain-gauge feedback, gave lines nearly as sharp as a conventional drive [<a href="https://doi.org/10.1063/5.0157651" target="_blank" rel="noreferrer">Guzman et al. 2023</a>]. This drive runs a 4,096-point waveform 30 times a second, and an iterative learning loop reads a strain gauge on the actuator and corrects the next waveform. It settles in about 20 passes.</p>
+    <p>MIMOS II moved its source with a 50 g voice coil [<a href="https://doi.org/10.1029/2003JE002138" target="_blank" rel="noreferrer">Klingelhöfer et al. 2003</a>]. Our head uses a 7 g piezo actuator. A piezo is small, but its motion depends on its history, drifts as it warms and can ring. An earlier piezo spectrometer that measured through a thin sample, with strain-gauge feedback, gave lines nearly as sharp as a conventional drive [<a href="https://doi.org/10.1063/5.0157651" target="_blank" rel="noreferrer">Guzman et al. 2023</a>]. This drive plays a 4,096-point waveform over and over, and an iterative learning loop reads a strain gauge on the actuator and corrects the next waveform.</p>
     <div class="fig">
       <div class="vid2">
         <figure><video src="assets/img/gallery/sinrg/piezo-drive-slowmo.mp4" width="960" height="540" muted loop playsinline controls preload="metadata" data-inview-play aria-label="Slow-motion video of the piezo drive running, as filmed"></video><figcaption><b>As filmed.</b> The drive running, in slow motion.</figcaption></figure>
