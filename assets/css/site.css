@@ -1316,6 +1316,10 @@ h3.proj-run__label { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.14e
 .proj-small li { display: grid; grid-template-columns: 14rem 1fr; gap: 0.2rem 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
 .proj-small li a { color: var(--accent); font-size: 0.85rem; }
 .proj-small li a:hover { color: var(--white); }
+.proj-small li a svg { width: .8rem; height: .8rem; vertical-align: -1px; margin-right: .2rem; }
+/* side-study link under a research thread: sits above the thread's stretched title link */
+.thread__also { position: relative; z-index: 4; font-size: 0.68rem; letter-spacing: 0.08em; color: var(--muted); }
+.thread__also:hover, .thread__also:focus-visible { color: var(--accent); }
 .proj-small li span { font-family: var(--sans); color: var(--muted); font-size: 0.85rem; }
 
 /* battery.html: one "My part" line under the opening box */
