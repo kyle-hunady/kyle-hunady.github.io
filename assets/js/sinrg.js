@@ -120,7 +120,7 @@ if (fm) seg("fm-pair", PAIRS.map(p => p.name), fm);
 // The model is single exponential, weight(z) ~ exp(-mu_eff z), so mu_eff = ln 20 / z95 and the shading below is exact.
 const DEPTH = [
   { name: "Basalt", note: "FeO 14 wt %, 2.9 g/cm³", d14: 303, d64: 91 },
-  { name: "Highland soil", note: "FeO 4.5 wt %, 1.5 g/cm³", d14: 768, d64: 170 },
+  { name: "Lunar highland soil", note: "FeO 4.5 wt %, 1.5 g/cm³", d14: 768, d64: 170 },
   { name: "Hematite", note: "Fe₂O₃, 5.3 g/cm³", d14: 54, d64: 48 },
 ];
 const LN20 = Math.log(20);
