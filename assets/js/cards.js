@@ -25,15 +25,23 @@
   var slowNet = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "");
 
   var live = [];   // {el, layer, start(), stop(), visible}
+  var FRAME_MS = 31;   // canvas cards redraw at most ~30 times a second
+  // one column (phones): the two canvas cards (Monte Carlo head, melting slabs) stack and can both be on screen;
+  // together they dropped a throttled phone to ~8 fps, so there only the more visible one runs (the other keeps its frame)
+  var ONECOL = window.matchMedia ? window.matchMedia("screen and (max-width: 640px)") : null;
+  function apply() {
+    var lead = null;
+    if (ONECOL && ONECOL.matches) live.forEach(function (m) { if (m.heavy && m.visible && (!lead || m.ratio > lead.ratio)) lead = m; });
+    live.forEach(function (m) { var on = m.visible && !document.hidden && (!m.heavy || !lead || m === lead); on ? m.start() : m.stop(); });
+  }
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       var m = live.find(function (x) { return x.el === e.target; }); if (!m) return;
-      m.visible = e.isIntersecting; m.visible && !document.hidden ? m.start() : m.stop();
+      m.visible = e.isIntersecting; m.ratio = e.intersectionRatio;
     });
-  }, { rootMargin: "80px 0px" });
-  document.addEventListener("visibilitychange", function () {
-    live.forEach(function (m) { m.visible && !document.hidden ? m.start() : m.stop(); });
-  });
+    apply();
+  }, { rootMargin: "80px 0px", threshold: [0, 0.25, 0.5, 0.75, 1] });
+  document.addEventListener("visibilitychange", apply);
 
   function init() {
     if (RM && RM.matches) return;
@@ -45,7 +53,7 @@
       if (kind === "melt" && !slowNet) m = meltSlabs(el);
       if (kind === "anim" && !slowNet) m = animImg(el);
       if (!m) return;
-      m.el = el; m.visible = false; live.push(m); io.observe(el);
+      m.el = el; m.visible = false; m.ratio = 0; m.heavy = kind === "mc" || kind === "melt"; live.push(m); io.observe(el);
     });
   }
   function teardown() {
@@ -350,9 +358,10 @@
 
     var raf = 0, last = 0, t = 0, drawn = false;
     function frame(now) {
+      raf = requestAnimationFrame(frame);
+      if (drawn && now - last < FRAME_MS) return;   // 30 fps is plenty for a thumbnail and halves the cost
       t += Math.min(0.1, (now - last) / 1000); last = now; t %= T;
       draw(t); if (!drawn) { drawn = true; layer.classList.add("is-ready"); }
-      raf = requestAnimationFrame(frame);
     }
     return { layer: layer,
       start: function () { if (raf) return; last = performance.now(); raf = requestAnimationFrame(frame); },
@@ -367,10 +376,10 @@
   function meltSlabs(el) {
     var cv = document.createElement("canvas"), ctx = cv.getContext("2d"); if (!ctx) return null;
     var layer = layerOn(el, cv), J = null, loading = false, IW = 1800, IH = 1124, T = 14;
-    var GOLD = [217, 178, 111], BLUE = [127, 167, 201], SPR = {};
+    var GOLD = [217, 178, 111], BLUE = [127, 167, 201], SPR = {}, PX, PY, PC, KEY;
     function sprite(rgb, r) {
       var k = rgb.join() + r; if (SPR[k]) return SPR[k];
-      var c = document.createElement("canvas"); c.width = c.height = 2 * r + 2; var g = c.getContext("2d");
+      var c = document.createElement("canvas"); c.width = c.height = Math.ceil(2 * r + 2); var g = c.getContext("2d");
       var gr = g.createRadialGradient(r * 0.65, r * 0.6, r * 0.08, r + 1, r + 1, r);
       var sh = function (f) { return "rgb(" + rgb.map(function (v) { return Math.round(f > 0 ? v + (255 - v) * f : v * (1 + f)); }).join(",") + ")"; };
       gr.addColorStop(0, sh(0.7)); gr.addColorStop(0.4, sh(0)); gr.addColorStop(1, sh(-0.6));
@@ -380,8 +389,8 @@
     function draw(t) {
       var dpr = Math.min(window.devicePixelRatio || 1, 2), w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
       if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
-      var s = Math.max(cv.width / IW, cv.height / IH);
-      ctx.setTransform(s, 0, 0, s, (cv.width - IW * s) / 2, (cv.height - IH * s) / 2);
+      var s = Math.max(cv.width / IW, cv.height / IH), tx = (cv.width - IW * s) / 2, ty = (cv.height - IH * s) / 2;
+      ctx.setTransform(s, 0, 0, s, tx, ty);
       ctx.fillStyle = "#151716"; ctx.fillRect(0, 0, IW, IH);
       var FWD = 0.8, ph = (t % T) / T, rev = ph >= FWD, u = rev ? 1 - (ph - FWD) / (1 - FWD) : ph / FWD;   // 0 -> 1, rewind 4x faster
       var v = rev ? (ph - FWD) / (1 - FWD) : 0, dim = rev ? Math.min(1, v / 0.12, (1 - v) / 0.12) : 0;   // eased 0 -> 1 -> 0 over the rewind
@@ -390,24 +399,35 @@
         // view down fcc [110], the close-packed direction, so the crystal reads as columns; on the square
         // cross-section (x - y) mod L is the exact periodic projection coordinate (same as the static image)
         var hv = L[0] / Math.SQRT2, sc = Math.min((IW - 140) / L[2], 400 / hv), x0 = (IW - L[2] * sc) / 2, y0 = 245 + row * 510,
-            r = Math.max(4, Math.round(1.05 * sc)), nb = Math.ceil(N / 8), pts = [], E = r / sc;
+            r = Math.max(4, Math.round(1.05 * sc)), nb = Math.ceil(N / 8), E = r / sc, n = 0;
+        // allocation-free: positions into reused typed arrays, painter's order by one native sort of
+        // (depth << 12 | index) keys -- the per-atom arrays and comparator sort cost ~35 ms a frame on a phone
+        if (!PX || PX.length < 4 * N) { PX = new Float32Array(4 * N); PY = new Float32Array(4 * N); PC = new Uint8Array(4 * N); KEY = new Uint32Array(4 * N); }
+        var F = R.F, b0 = f0 * N * 3, b1 = f1 * N * 3, cb = (wgt < 0.5 ? f0 : f1) * nb, L0 = L[0], L2 = L[2], ky = sc / Math.SQRT2;
+        var put = function (zz, vv, dq, cr) { PX[n] = x0 + zz * sc; PY[n] = y0 + vv * ky; PC[n] = cr; KEY[n] = (dq << 12) | n; n++; };
         for (var i = 0; i < N; i++) {
-          var p = [];
-          for (var k = 0; k < 3; k++) { var a = R.F[(f0 * N + i) * 3 + k] / 256, d = R.F[(f1 * N + i) * 3 + k] / 256 - a; d -= Math.round(d); p.push(((a + wgt * d) % 1 + 1) % 1 * L[k]); }
-          p[2] = ((p[2] - R.zs) % L[2] + L[2]) % L[2];   // crystal starts at the left face, like the static image
-          var cr = (R.C[(wgt < 0.5 ? f0 : f1) * nb + (i >> 3)] >> (i & 7)) & 1;
-          var sv = ((p[0] - p[1]) % L[0] + L[0]) % L[0], dep = ((p[0] + p[1]) % L[0] + L[0]) % L[0];
+          var o = i * 3, a0 = F[b0 + o] / 256, a1 = F[b0 + o + 1] / 256, a2 = F[b0 + o + 2] / 256,
+              d0 = F[b1 + o] / 256 - a0, d1 = F[b1 + o + 1] / 256 - a1, d2 = F[b1 + o + 2] / 256 - a2;
+          d0 -= Math.round(d0); d1 -= Math.round(d1); d2 -= Math.round(d2);
+          var p0 = ((a0 + wgt * d0) % 1 + 1) % 1 * L0, p1 = ((a1 + wgt * d1) % 1 + 1) % 1 * L[1], p2 = ((a2 + wgt * d2) % 1 + 1) % 1 * L2;
+          p2 = ((p2 - R.zs) % L2 + L2) % L2;   // crystal starts at the left face, like the static image
+          var cr = (R.C[cb + (i >> 3)] >> (i & 7)) & 1;
+          var sv = ((p0 - p1) % L0 + L0) % L0, dep = ((p0 + p1) % L0 + L0) % L0, dq = 0xFFFFF - Math.min(0xFFFFF, Math.round(dep / L0 * 0xFFFFF)) >>> 0;
           // an atom within one radius of a face is also drawn at its periodic image; the box clip cuts both at the
           // face, so atoms cross it cleanly instead of fading (the fade read as a smudge round every edge)
-          var os = [sv], oz = [p[2]];
-          if (sv > L[0] - E) os.push(sv - L[0]); if (sv < E) os.push(sv + L[0]);
-          if (p[2] > L[2] - E) oz.push(p[2] - L[2]); if (p[2] < E) oz.push(p[2] + L[2]);
-          os.forEach(function (a1) { oz.forEach(function (c1) { pts.push([x0 + c1 * sc, y0 + a1 / Math.SQRT2 * sc, dep, cr]); }); });
+          var sv2 = sv > L0 - E ? sv - L0 : sv < E ? sv + L0 : null, z2 = p2 > L2 - E ? p2 - L2 : p2 < E ? p2 + L2 : null;
+          put(p2, sv, dq, cr);
+          if (sv2 !== null) put(p2, sv2, dq, cr);
+          if (z2 !== null) { put(z2, sv, dq, cr); if (sv2 !== null) put(z2, sv2, dq, cr); }
         }
-        pts.sort(function (a2, b2) { return b2[2] - a2[2]; });
+        var keys = KEY.subarray(0, n); keys.sort();   // far (large dep) first, as before
         ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, L[2] * sc, hv * sc); ctx.clip();
         ctx.globalAlpha = 1 - 0.45 * dim;
-        pts.forEach(function (q) { ctx.drawImage(sprite(q[3] ? GOLD : BLUE, r), q[0] - r, q[1] - r); });
+        // sprites are made at their on-screen size and drawn 1:1 in device pixels: ~2,000 atoms a frame, and
+        // shrinking a 1800-px-layout sprite every draw was most of the card's cost (lag on phones)
+        var rd = Math.max(1.5, Math.round(r * s * 2) / 2), sg = sprite(GOLD, rd), sb = sprite(BLUE, rd);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        for (var j = 0; j < n; j++) { var q = keys[j] & 0xFFF; ctx.drawImage(PC[q] ? sg : sb, tx + PX[q] * s - rd, ty + PY[q] * s - rd); }
         ctx.restore();
         ctx.globalAlpha = 1; ctx.font = "500 60px 'IBM Plex Mono', Consolas, monospace"; ctx.fillStyle = "#F2F3F0";
         var cy = y0 - 44, xr = x0 + L[2] * sc;
@@ -426,9 +446,10 @@
     }
     var raf = 0, last = 0, t = 0, drawn = false;
     function frame(now) {
+      raf = requestAnimationFrame(frame);
+      if (drawn && now - last < FRAME_MS) return;   // 30 fps is plenty for a thumbnail and halves the cost
       t += Math.min(0.1, (now - last) / 1000); last = now; t %= T;
       draw(t); if (!drawn) { drawn = true; layer.classList.add("is-ready"); }
-      raf = requestAnimationFrame(frame);
     }
     function go() { last = performance.now(); raf = requestAnimationFrame(frame); }
     return { layer: layer,
