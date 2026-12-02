@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>B.C. (before Claude) · Kyle Hunady</title>
-<meta name="description" content="Four projects I built from 2020 to 2022, including two Inkscape extensions, an ESP32 camera and a Minecraft server plugin.">
+<title>Code · Kyle Hunady</title>
+<meta name="description" content="Six small repositories: two Inkscape extensions, an ESP32 camera, a Minecraft server plugin, an oscilloscope tool for detector energy windows, and a subway arrival display.">
 <link rel="canonical" href="https://kyle-hunady.github.io/bc.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kyle-hunady.github.io/bc.html">
-<meta property="og:title" content="B.C. (before Claude) · Kyle Hunady">
-<meta property="og:description" content="Four projects I built from 2020 to 2022, including two Inkscape extensions, an ESP32 camera and a Minecraft server plugin.">
+<meta property="og:title" content="Code · Kyle Hunady">
+<meta property="og:description" content="Six small repositories: two Inkscape extensions, an ESP32 camera, a Minecraft server plugin, an oscilloscope tool for detector energy windows, and a subway arrival display.">
 <meta property="og:image" content="https://kyle-hunady.github.io/assets/img/og-card.png?v=20261201d">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0C0B">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=20261202a">
-<!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kyle-hunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kyle-hunady.github.io/index.html#projects"}, {"@type": "ListItem", "position": 3, "name": "B.C. (before Claude)", "item": "https://kyle-hunady.github.io/bc.html"}]}</script><!-- /crumbs-ld --></head>
+<!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kyle-hunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kyle-hunady.github.io/index.html#projects"}, {"@type": "ListItem", "position": 3, "name": "Code", "item": "https://kyle-hunady.github.io/bc.html"}]}</script><!-- /crumbs-ld --></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -53,10 +53,10 @@
 
 <header class="page__head">
   <div class="container header__container">
-    <!-- crumbs --><div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#projects">Projects</a></li><li aria-current="page">B.C. (before Claude)</li></ol></div><!-- /crumbs -->
-    <p class="header__eyebrow">2020–2022</p>
-    <h1>B.C. (before Claude)</h1>
-    <p class="header__line">A few things I built for drawing, taking photos and playing Minecraft. My newer projects include <a href="automation.html">tools for keeping up with research papers</a>.</p>
+    <!-- crumbs --><div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#projects">Projects</a></li><li aria-current="page">Code</li></ol></div><!-- /crumbs -->
+    <p class="header__eyebrow">2020–2026</p>
+    <h1>Code</h1>
+    <p class="header__line">Small repositories, each one filling a gap in a tool I was using. My larger projects have their own pages, including <a href="automation.html">tools for keeping up with research papers</a>.</p>
   </div>
 </header>
 
@@ -78,8 +78,8 @@
       <div class="bcitem__year">2022</div>
       <div><h2 class="bcitem__name"><a href="https://github.com/kyle-hunady/esp32cam-gdrive" target="_blank" rel="noreferrer"><svg><use href="#i-github"/></svg>esp32cam-gdrive</a></h2>
         <div class="bcitem__kind">ESP32-CAM firmware (C++) and Google Apps Script</div>
-        <p>An ESP32-CAM is a small Wi-Fi microcontroller board with a camera. This one takes a photo on a timer and uploads it to Google Drive, for timelapses. I started from an <a href="https://www.electroniclinic.com/esp32-cam-send-images-to-google-drive-iot-security-camera/" target="_blank" rel="noreferrer">Electronic Clinic tutorial</a>, which works the same way as <a href="https://github.com/gsampallo/esp32cam-gdrive" target="_blank" rel="noreferrer">gsampallo’s esp32cam-gdrive</a>: the board turns the JPEG into one long string of text with <a href="https://datatracker.ietf.org/doc/html/rfc4648" target="_blank" rel="noreferrer">base64</a>, about a third larger than the image, and sends it to a short <a href="https://developers.google.com/apps-script" target="_blank" rel="noreferrer">Google Apps Script</a> that saves it to Drive. I wanted full UXGA (1600 × 1200) instead of SVGA (800 × 600).</p>
-        <p>At UXGA, uploads worked with the camera facing the ceiling and failed facing the room. At SVGA every angle worked. Pressing on the pins ruled out loose pins. Turning the whole setup in place ruled out the cable. A flashlight on the ceiling ruled out brightness. With Wi-Fi off, the encoding step alone still failed, so the upload was not the problem. Size was the cause. JPEG compresses a flat, plain ceiling far better than a room with furniture and plants, so the same resolution gives very different file sizes. A ceiling encoded to about 70–75k characters and a room to 130–220k, and uploads failed above about 135k. The board keeps the JPEG in a separate memory chip (PSRAM), but the encoded text has to fit in its working memory (the heap), where I estimated about 150 kB was free.</p>
+        <p>An ESP32-CAM is a small Wi-Fi microcontroller board with a camera. This one takes a photo on a timer and uploads it to Google Drive, for timelapses. I started from an <a href="https://www.electroniclinic.com/esp32-cam-send-images-to-google-drive-iot-security-camera/" target="_blank" rel="noreferrer">Electronic Clinic tutorial</a>, which works the same way as <a href="https://github.com/gsampallo/esp32cam-gdrive" target="_blank" rel="noreferrer">gsampallo’s esp32cam-gdrive</a>. The board turns the JPEG into one long string of text with <a href="https://datatracker.ietf.org/doc/html/rfc4648" target="_blank" rel="noreferrer">base64</a>, about a third larger than the image, and sends it to a short <a href="https://developers.google.com/apps-script" target="_blank" rel="noreferrer">Google Apps Script</a> that saves it to Drive. I wanted full UXGA (1600 × 1200) instead of SVGA (800 × 600).</p>
+        <p>At UXGA, uploads worked with the camera facing the ceiling and failed facing the room. At SVGA every angle worked. Pressing on the pins ruled out loose pins, turning the whole setup in place ruled out the cable, and a flashlight on the ceiling ruled out brightness. With Wi-Fi off, the encoding step alone still failed, so the upload was not the problem. The cause was the encoded size. JPEG compresses a flat, plain ceiling far better than a room with furniture and plants, so the same resolution gives very different file sizes. A ceiling encoded to about 70–75k characters and a room to 130–220k, and uploads failed above about 135k. The board keeps the JPEG in a separate memory chip (PSRAM), but the encoded text has to fit in its working memory (the heap), where I estimated about 150 kB was free.</p>
         <p>My first fix encoded the image in two halves but joined them back into one string before sending, so it only seemed to work. The fix that held reads through the image once to count the encoded length, which the upload needs up front, then encodes and sends it in three parts over one HTTPS upload, so about a third is in memory at a time. UXGA uploads now go through. Waiting 8 s for the exposure and discarding three frames fixed green-tinted first frames. Wi-Fi is set up from the camera’s hotspot page.</p>
       </div>
       <figure class="fig bcitem__fig">
@@ -114,6 +114,18 @@
       <div><h2 class="bcitem__name"><a href="https://github.com/kyle-hunady/villager-essentials" target="_blank" rel="noreferrer"><svg><use href="#i-github"/></svg>villager-essentials</a></h2>
         <div class="bcitem__kind">Minecraft server plugin (Java, Spigot 1.19)</div>
         <p>In Minecraft, villagers trade items with players. A player who cures a zombie villager gets a permanent discount, but the discount goes to that player alone (<a href="https://minecraft.wiki/w/Zombie_Villager" target="_blank" rel="noreferrer">Minecraft Wiki</a>). I wrote this plugin for multiplayer servers running <a href="https://www.spigotmc.org/" target="_blank" rel="noreferrer">Spigot</a>. When one player earns a discount with a villager, everyone who trades with that villager gets it. When a zombie kills a villager, the villager always turns into a zombie villager, which otherwise happens half the time on Normal difficulty and never on Easy. Zombies also pick up items, which keeps them from despawning in villager farms.</p></div>
+    </article>
+    <article class="bcitem" id="pulse-height-distribution">
+      <div class="bcitem__year">2025</div>
+      <div><h2 class="bcitem__name"><a href="https://github.com/kyle-hunady/pulse-height-distribution" target="_blank" rel="noreferrer"><svg><use href="#i-github"/></svg>pulse-height-distribution</a></h2>
+        <div class="bcitem__kind">Oscilloscope tools (Python, PyQt5)</div>
+        <p>A gas-filled detector turns each particle that enters it into a voltage pulse, and the height of that pulse follows the particle’s energy. Counting only the particles you care about means setting an energy window, a pair of voltage limits, and to choose those limits you need to see how the pulse heights are distributed. These tools read the peak voltage of each pulse from a Siglent oscilloscope and plot a histogram of them as the measurement runs, so the window can be read off the picture. A second script saves whole waveforms to a file, and a third re-plots a saved run with different bin widths.</p></div>
+    </article>
+    <article class="bcitem" id="walk-or-run-mta">
+      <div class="bcitem__year">2026</div>
+      <div><h2 class="bcitem__name"><a href="https://github.com/kyle-hunady/walk-or-run-mta" target="_blank" rel="noreferrer"><svg><use href="#i-github"/></svg>walk-or-run-mta</a></h2>
+        <div class="bcitem__kind">ESP32-C3 and an OLED screen (C)</div>
+        <p>New York City publishes live subway arrivals as a <a href="https://gtfs.org/documentation/realtime/reference/" target="_blank" rel="noreferrer">GTFS-realtime</a> feed, the same public format most transit agencies use. A small ESP32-C3 board reads that feed over Wi-Fi and shows the next trains at my two stations on a 128x64 screen, so you know whether to run.</p></div>
     </article>
     <div class="next-links"><a class="btn" href="index.html#projects">All projects</a></div>
   </div>

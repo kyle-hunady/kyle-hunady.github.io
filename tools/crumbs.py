@@ -32,7 +32,7 @@ PAGES = {
     "reu.html": (PROJECTS, "Clots as a drug target"),
     "squares.html": (PROJECTS, "Sound squares"),
     "automation.html": (PROJECTS, "Literature workflow"),
-    "bc.html": (PROJECTS, "B.C. (before Claude)"),
+    "bc.html": (PROJECTS, "Code"),
     "art.html": (PROJECTS, "Art and making"),
     "latte.html": (None, "Latte log"),
 }

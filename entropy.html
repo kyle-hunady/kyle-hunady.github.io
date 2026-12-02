@@ -64,8 +64,8 @@
 <main id="main" class="page">
   <div class="container">
 
-    <div class="callout tldr"><div>High-entropy alloys mix five or more elements in near-equal amounts. They are usually described with a simple assumption: the more elements are mixed at random, the higher the entropy. That counts only the arrangements of atoms. It leaves out vibrating atoms, electrons and magnetism, and it assumes no element prefers particular sites. I tested how well the assumption holds in eight alloys in three families: two Cantor-type families based on CoCrFeNi and CoCrFeMnNi (the Cantor alloy), and one based on the high-melting refractory alloy NbTa<sub>0.5</sub>TiZr, each with and without added aluminum. I measured heat capacity from 2 to 400 K, used X-ray diffraction and electron microscopy to look for chemical order, and compared with atomistic models. Published with Ihab Elmasri and Brent Fultz in <a href="https://doi.org/10.1016/j.actamat.2026.122808" target="_blank" rel="noreferrer"><i>Acta Materialia</i> (2026)</a>. The simulations in part IV are not in the paper.</div>
-      <div><b>Adding aluminum lowered the measured entropy, even though ideal mixing says it should rise.</b> In each family, the alloy with the most aluminum gains 0.16–0.22 k<sub>B</sub> per atom from ideal mixing but lost 0.34–0.44 of the entropy measured by calorimetry, so the total fell in all three families. Calorimetry sees vibrations, electrons and magnetism together, and at 385 K it gives CoCrFeMnNi 4.71 k<sub>B</sub> per atom, about three times its ideal mixing entropy of 1.61. The calculations put most of that in vibrations, and aluminum’s light mass and stiff bonds raise the vibrational frequencies. In these alloys, counting elements gave the wrong direction for the change.</div></div>
+    <div class="callout tldr"><div>High-entropy alloys mix five or more elements in near-equal amounts. They are usually described with a simple assumption, that mixing more elements at random gives more entropy. That counts only the arrangements of atoms. It leaves out vibrating atoms, electrons and magnetism, and it assumes no element prefers particular sites. I tested how well the assumption holds in eight alloys in three families: two Cantor-type families based on CoCrFeNi and CoCrFeMnNi (the Cantor alloy), and one based on the high-melting refractory alloy NbTa<sub>0.5</sub>TiZr, each with and without added aluminum. I measured heat capacity from 2 to 400 K, used X-ray diffraction and electron microscopy to look for chemical order, and compared with atomistic models. Published with Ihab Elmasri and Brent Fultz in <a href="https://doi.org/10.1016/j.actamat.2026.122808" target="_blank" rel="noreferrer"><i>Acta Materialia</i> (2026)</a>. The simulations in part IV are not in the paper.</div>
+      <div><b>Adding aluminum lowered the measured entropy, even though ideal mixing says it should rise.</b> In each family, the alloy with the most aluminum gains 0.16–0.22 k<sub>B</sub> per atom from ideal mixing but lost 0.34–0.44 of the entropy measured by calorimetry, so the total fell in all three families. Calorimetry sees vibrations, electrons and magnetism together, and at 385 K it gives CoCrFeMnNi 4.71 k<sub>B</sub> per atom, about three times its ideal mixing entropy of 1.61. The calculations put most of that in vibrations, and aluminum’s light mass and stiff bonds raise the vibrational frequencies.</div></div>
 
     <h2 id="what-i-did">What I did</h2>
     <ul class="bullets">
@@ -146,7 +146,7 @@
       <p class="cap"><span class="tag-data">literature</span><b>Only the original alloy stayed a single face-centered cubic (FCC) phase.</b> After three days at 1000 °C (850 °C for the Cu alloy), the other five held intermetallic compounds or two separate solid solutions.</p>
     </div>
 
-    <h3>B2 order: aluminum and nickel pick sides</h3>
+    <h3>Aluminum and nickel pick sides in B2 order</h3>
     <p>The formula k<sub>B</sub> ln <i>n</i> assumes random mixing. In AlCoCrFeNi, aluminum and nickel prefer the corners of the body-centered cubic (BCC) cell, so corners and centers end up with different compositions. That is the B2 structure, the same pattern as CsCl, and it allows fewer arrangements.</p>
     <div class="fig" data-hea="cell">
       <div class="fig-row">
@@ -178,7 +178,7 @@
     <h2 class="part" id="measure"><span>III</span>Measured entropy</h2>
 
     <h3>Heat capacity from 2 to 400 K</h3>
-    <p>Heat capacity C<sub>p</sub> is the energy it takes to warm a sample by one degree. The area under C<sub>p</sub>/T from absolute zero up to a temperature T is the entropy at T: here the vibrational, electronic and magnetic kinds together. Atoms do not swap sites at these temperatures, so the mixing entropy does not show up in C<sub>p</sub>. I measured all eight alloys in a Physical Property Measurement System (PPMS) from 2 to 400 K, three times at each temperature.</p>
+    <p>Heat capacity C<sub>p</sub> is the energy it takes to warm a sample by one degree. The area under C<sub>p</sub>/T from absolute zero up to a temperature T is the entropy at T, which here covers the vibrational, electronic and magnetic kinds together. Atoms do not swap sites at these temperatures, so the mixing entropy does not show up in C<sub>p</sub>. I measured all eight alloys in a Physical Property Measurement System (PPMS) from 2 to 400 K, three times at each temperature.</p>
     <div class="fig" data-hea="cppair" data-hea-src="assets/data/hea-cp.json">
       <div class="fig-row fig-row--3">
         <canvas role="img" class="hea-cpt plot" data-fam="cantor" aria-label="Cp over T for CoCrFeNi and AlCoCrFeNi, the area between them shaded"></canvas>
@@ -201,8 +201,8 @@
 
     <p>I simulated the vibrations to see how much of the measured entropy they explain. Both methods below need the force on every atom as the atoms move. DFT takes minutes per arrangement; MACE, a machine-learned force field trained on DFT results, takes a fraction of a second for 160 atoms.</p>
 
-    <h3>Molecular dynamics: what temperature means</h3>
-    <p>I placed 160 atoms of Al<sub>0.3</sub>NbTa<sub>0.5</sub>TiZr at random on a BCC lattice in a periodic cell, gave each atom a starting velocity, and stepped Newton’s equations forward 2 femtoseconds at a time, 20,000 steps or 40 picoseconds per run. In a simulation, temperature measures how fast the atoms move: the average kinetic energy per atom is (3/2) k<sub>B</sub>T. A thermostat adjusts the velocities to hold the target temperature.</p>
+    <h3>What temperature means in molecular dynamics</h3>
+    <p>I placed 160 atoms of Al<sub>0.3</sub>NbTa<sub>0.5</sub>TiZr at random on a BCC lattice in a periodic cell, gave each atom a starting velocity, and stepped Newton’s equations forward 2 femtoseconds at a time, 20,000 steps or 40 picoseconds per run. In a simulation, temperature measures how fast the atoms move, and the average kinetic energy per atom is (3/2) k<sub>B</sub>T. A thermostat adjusts the velocities to hold the target temperature.</p>
     <div class="fig" data-hea="md" data-src="assets/data/hea-md.json">
       <div class="kinds" style="grid-template-columns:1fr">
         <figure><canvas role="img" class="hea-md" data-k="2" aria-label="The 160-atom cell at 300 K, atoms moving"></canvas><figcaption class="hea-mdcap" data-k="2"><b>300 K</b></figcaption></figure>
@@ -221,7 +221,7 @@
       <p class="cap"><span class="tag-model">simulation</span><b>Hotter atoms swing farther but stay close to their sites.</b> Top: the full cell at 300 K from the MACE run; drag to turn it. Bottom: the path of the ringed niobium atom over 3 picoseconds at 50, 150 and 300 K, at true scale. Its typical displacement grows from 0.07 Å at 50 K to 0.16 Å at 300 K, against 2.9 Å between neighbors. Swings this small are why a spring model of the bonds works.</p>
     </div>
 
-    <h3>Phonopy: vibrations from springs</h3>
+    <h3>Phonopy finds vibrations from springs</h3>
     <p>Phonopy is an open-source code that finds a crystal’s vibrations from the forces caused by small displacements (<a href="https://doi.org/10.1016/j.scriptamat.2015.07.021" target="_blank" rel="noreferrer">Togo 2015</a>). I moved each atom by 0.01 Å and used MACE for the forces on the other atoms. Near equilibrium those forces act like springs, and phonopy turns the springs into the crystal’s vibration patterns, called modes or phonons, and their frequencies. Softer springs and heavier atoms give lower frequencies, and lower frequencies give more entropy.</p>
     <div class="fig" data-hea="phon" data-src="assets/data/hea-md.json">
       <canvas role="img" class="hea-phdos plot plot--short" aria-label="Histogram of the vibration energies of the 160-atom cell, bars lit by entropy per mode"></canvas>
@@ -249,7 +249,7 @@
         <canvas role="img" class="hea-dos plot" data-id="CCFMN1" aria-label="Measured entropy of CoCrFeMnNi as dots and the MACE phonon calculation as a line, against temperature"></canvas>
       </div>
       <div class="legend"><span><i style="background:#8FA095"></i>Measured</span><span><i style="background:var(--accent)"></i>MACE phonons</span></div>
-      <p class="cap"><span class="tag-data">data</span><span class="tag-model">simulation</span><b>At 385 K the phonon calculation comes within 0.02 k<sub>B</sub> per atom of NbTa<sub>0.5</sub>TiZr and falls about 0.6 short for CoCrFeMnNi.</b> Neither calculation includes electrons or magnetism. Adding the 0.17 electronic term from DFT would leave the refractory calculation about 0.15 too high, consistent with springs that are too soft: at 50 K the calculated heat capacity of the refractory alloys is 9–18% too high, partly from MACE and mostly from the DFT it was trained on. For CoCrFeMnNi, electrons (0.16) and magnetism (about 0.14, <a href="https://doi.org/10.1103/PhysRevB.106.014418" target="_blank" rel="noreferrer">Elmslie 2022</a>) close about half the gap.</p>
+      <p class="cap"><span class="tag-data">data</span><span class="tag-model">simulation</span><b>At 385 K the phonon calculation comes within 0.02 k<sub>B</sub> per atom of NbTa<sub>0.5</sub>TiZr and falls about 0.6 short for CoCrFeMnNi.</b> Neither calculation includes electrons or magnetism. Adding the 0.17 electronic term from DFT would leave the refractory calculation about 0.15 too high, consistent with springs that are too soft. At 50 K the calculated heat capacity of the refractory alloys is 9–18% too high, partly from MACE and mostly from the DFT it was trained on. For CoCrFeMnNi, electrons (0.16) and magnetism (about 0.14, <a href="https://doi.org/10.1103/PhysRevB.106.014418" target="_blank" rel="noreferrer">Elmslie 2022</a>) close about half the gap.</p>
     </div>
 
     <h2 id="open">What remains open</h2>
