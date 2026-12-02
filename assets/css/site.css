@@ -818,8 +818,9 @@ body.cafe { --bg: #120E0B; --surface: #1C1612; --surface-2: #261E18; }
 .bcitem { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; padding: 1.2rem 0; border-top: 1px solid var(--rule); }
 .bcitem__year { color: var(--faint); font-size: 0.8rem; padding-top: 0.15rem; }
 .page h2.bcitem__name { margin-top: 0; font-size: 1rem; }
-.bcitem__name a { display: inline-flex; align-items: center; gap: 0.45rem; }
-.bcitem__name svg { width: 1rem; height: 1rem; }
+.bcitem__name a { display: inline-flex; align-items: center; gap: 0.5rem; }
+.bcitem__name svg { width: 0.85rem; height: 0.85rem; flex: none; color: var(--faint); transition: color .15s; }
+.bcitem__name a:hover svg { color: currentColor; }
 .bcitem__kind { font-size: 0.72rem; color: var(--accent); margin: 0.15rem 0 0.4rem; }
 
 /* outreach photos and logo badges link to the organization's site */
@@ -1146,7 +1147,8 @@ details.melt-bg summary { font-family: var(--mono); }
   /* chips, footer links, breadcrumbs, outline, report bar: grow the hit
      area without moving the layout (padding + matching negative margin) */
   .project__links a, .project__links .chip--state, .art-links a { min-height: var(--tap); }
-  .foot-links a, .crumbs a, .rframe__bar a, .bcitem__name a { display: inline-block; padding: 0.6rem 0.15rem; margin: -0.6rem -0.15rem; }
+  .foot-links a, .crumbs a, .rframe__bar a { display: inline-block; padding: 0.6rem 0.15rem; margin: -0.6rem -0.15rem; }
+  .bcitem__name a { padding: 0.6rem 0.15rem; margin: -0.6rem -0.15rem; }
   .parts a { padding: 0.4rem 0; }
   .parts li + li { margin-top: 0.1rem; }
   .gfold > summary, details.details summary { padding: 0.6rem 0; }
