@@ -375,7 +375,7 @@
   // Atoms crossing a periodic face fade across.
   function meltSlabs(el) {
     var cv = document.createElement("canvas"), ctx = cv.getContext("2d"); if (!ctx) return null;
-    var layer = layerOn(el, cv), J = null, loading = false, IW = 1800, IH = 1124, T = 14;
+    var layer = layerOn(el, cv), J = null, loading = false, IW = 1800, IH = 1124, T = 12.4;
     var GOLD = [217, 178, 111], BLUE = [127, 167, 201], SPR = {}, PX, PY, PC, KEY;
     function sprite(rgb, r) {
       var k = rgb.join() + r; if (SPR[k]) return SPR[k];
@@ -392,8 +392,8 @@
       var s = Math.max(cv.width / IW, cv.height / IH), tx = (cv.width - IW * s) / 2, ty = (cv.height - IH * s) / 2;
       ctx.setTransform(s, 0, 0, s, tx, ty);
       ctx.fillStyle = "#151716"; ctx.fillRect(0, 0, IW, IH);
-      var FWD = 0.8, ph = (t % T) / T, rev = ph >= FWD, u = rev ? 1 - (ph - FWD) / (1 - FWD) : ph / FWD;   // 0 -> 1, rewind 4x faster
-      var v = rev ? (ph - FWD) / (1 - FWD) : 0, dim = rev ? Math.min(1, v / 0.12, (1 - v) / 0.12) : 0;   // eased 0 -> 1 -> 0 over the rewind
+      var FWD = 0.9, ph = (t % T) / T, rev = ph >= FWD, u = rev ? 1 - (ph - FWD) / (1 - FWD) : ph / FWD;   // 0 -> 1, rewind 9x faster (~1.2 s; Kyle 12-02)
+      var v = rev ? (ph - FWD) / (1 - FWD) : 0, dim = rev ? Math.min(1, v / 0.2, (1 - v) / 0.2) : 0;   // eased 0 -> 1 -> 0 over the rewind
       ["590", "663"].forEach(function (key, row) {
         var R = J.runs[key], N = R.n, nf = R.t_ps.length, L = R.box, x = u * (nf - 1), f0 = Math.floor(x), f1 = Math.min(f0 + 1, nf - 1), wgt = x - f0;
         // view down fcc [110], the close-packed direction, so the crystal reads as columns; on the square
