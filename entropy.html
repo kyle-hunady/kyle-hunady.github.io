@@ -147,7 +147,7 @@
 
     <h2 class="part" id="sim"><span>III</span>Simulations against calorimetry</h2>
 
-    <p>These simulations are follow-on work after the paper and are not in it. I simulated the vibrations to see how much of the measured entropy they explain. Both methods below need the force on every atom as the atoms move. DFT takes minutes per arrangement; MACE, a machine-learned force field trained on DFT results, takes a fraction of a second for 160 atoms.</p>
+    <p>These simulations came after the paper and are not in it. I simulated the vibrations to see how much of the measured entropy they explain. Both methods below need the force on every atom as the atoms move. DFT takes minutes per arrangement; MACE, a machine-learned force field trained on DFT results, takes a fraction of a second for 160 atoms.</p>
 
     <p class="cap-under"><b>Molecular dynamics found that the springs barely change with temperature.</b> In five cells (NbTa<sub>0.5</sub>TiZr with 0, 0.2 and 0.3 Al, three arrangements of the aluminum-free alloy), the MD motion at 300 K gave frequencies within −0.4% to +0.9% of phonopy’s. Matching the measured low-temperature heat capacity of NbTa<sub>0.5</sub>TiZr would take frequencies about 14% higher, so temperature effects explain less than a tenth of that gap.</p>
 
@@ -245,7 +245,7 @@
         <label>Enthalpy advantage of the ordered compound <input class="hea-dh" type="range" min="20" max="150" step="5" value="80"></label>
         <label>Vibrational entropy difference <input class="hea-svib" type="range" min="-0.6" max="0.6" step="0.05" value="0"></label>
       </div>
-      <p class="cap"><span class="tag-model">model</span><b>Vibrations can shift the balance more than an extra element.</b> The solid solution (green) is stable where its free energy is below the ordered compound’s (red). With the starting settings, a sixth element lowers the crossover from 577 K to 518 K. Giving the solid solution 0.4 k<sub>B</sub> per atom less vibrational entropy than the compound raises it to 768 K, so vibrational differences of a few tenths of k<sub>B</sub> per atom can move the crossover.</p>
+      <p class="cap"><span class="tag-model">model</span><b>Vibrations can shift the balance more than an extra element.</b> The solid solution (green) is stable where its free energy is below the ordered compound’s (red). With the starting settings, a sixth element lowers the crossover from 577 K to 518 K. Giving the solid solution 0.4 k<sub>B</sub> per atom less vibrational entropy than the compound raises it to 768 K.</p>
     </div>
 
     <h3>Same mixing entropy, different phases</h3>
