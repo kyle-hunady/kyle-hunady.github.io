@@ -247,8 +247,10 @@
    * A 2x2x2 block of BCC cells in oblique projection. Two sublattices: corners (alpha)
    * and body centers (beta). Order parameter eta mixes each sublattice from the random
    * equiatomic AlCoCrFeNi (0.2 each) toward the most ordered B2 state that keeps the
-   * composition: alpha = Al 0.4, Ni 0.4, Co 0.2; beta = Co 0.2, Cr 0.4, Fe 0.4. Al and Ni are
-   * only 40 % of the atoms, so they cannot fill the corners alone. S_cfg at full order is
+   * composition: alpha = Al 0.4, Co 0.2, Cr 0.4; beta = Ni 0.4, Co 0.2, Fe 0.4. Al and Ni sit on
+   * OPPOSITE sublattices to maximize Al-Ni neighbors, as in the paper (main.tex sec:b2, SI Fig. S1
+   * formation energies); Co splits evenly. Cr-with-Al / Fe-with-Ni is one of the lowest-entropy
+   * splits of the rest (each sublattice 0.4/0.4/0.2), and is not claimed. S_cfg at full order is
    * 1.055 kB, the floor for any B2 arrangement of this alloy (no sublattice can hold more
    * than 0.4 of one element). The linear mix keeps the composition at every eta.
    * S_cfg = mean over sublattices of -sum c ln c. The {100} superlattice intensity scales
@@ -256,7 +258,7 @@
   function cell(root) {
     var cv = $(root, 'canvas.hea-cell'), cvP = $(root, 'canvas.hea-peak'), eta = $(root, '.hea-eta'), out = $(root, '.fig-out');
     var EL = ['Al', 'Ni', 'Co', 'Cr', 'Fe'], Z = [13, 28, 27, 24, 26], COL = [GOLD, BLUE, SAGE, ROSE, LILAC];
-    var ALPHA = [0.4, 0.4, 0.2, 0, 0], BETA = [0, 0, 0.2, 0.4, 0.4];
+    var ALPHA = [0.4, 0, 0.2, 0.4, 0], BETA = [0, 0.4, 0.2, 0, 0.4];
     var sites = [];
     for (var x = 0; x <= 2; x++) for (var y = 0; y <= 2; y++) for (var z = 0; z <= 2; z++) sites.push({ p: [x, y, z], sub: 0, u: Math.random() });
     for (var a = 0; a < 2; a++) for (var b = 0; b < 2; b++) for (var d = 0; d < 2; d++) sites.push({ p: [a + 0.5, b + 0.5, d + 0.5], sub: 1, u: Math.random() });

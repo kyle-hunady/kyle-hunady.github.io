@@ -117,7 +117,7 @@
     <h2 class="part" id="doubt"><span>II</span>Chemical order and segregation</h2>
 
     <h3>Aluminum and nickel pick sides in B2 order</h3>
-    <p>The formula k<sub>B</sub> ln <i>n</i> assumes random mixing. In AlCoCrFeNi, aluminum and nickel prefer the corners of the body-centered cubic (BCC) cell, so corners and centers end up with different compositions. That is the B2 structure, the same pattern as CsCl, and it allows fewer arrangements.</p>
+    <p>The formula k<sub>B</sub> ln <i>n</i> assumes random mixing. In AlCoCrFeNi, aluminum takes one set of sites in the body-centered cubic (BCC) cell and nickel the other, so each aluminum atom has nickel neighbors and the two sets end up with different compositions. That is the B2 structure, the same pattern as CsCl, and it allows fewer arrangements.</p>
     <div class="fig" data-hea="cell">
       <div class="fig-row">
         <canvas role="img" class="hea-cell plot plot--cell" aria-label="A block of body-centered cubic cells, corners and centers colored by element"></canvas>
@@ -127,8 +127,13 @@
       <div class="fig-controls">
         <label>Random mixing <input class="hea-eta" type="range" min="0" max="1" step="0.02" value="1"> B2 order</label>
       </div>
-      <p class="cap"><span class="tag-model">model</span><b>B2 order can cut the mixing entropy of AlCoCrFeNi from 1.61 to 1.05 k<sub>B</sub> per atom.</b> Ordering moves Al and Ni (gold and blue) onto the corners. They are only 40% of the atoms, so cobalt fills the remaining corner sites. The measured B2 diffraction peak puts the real alloy at 1.31 k<sub>B</sub> per atom or less.</p>
+      <p class="cap"><span class="tag-model">model</span><b>B2 order can cut the mixing entropy of AlCoCrFeNi from 1.61 to 1.05 k<sub>B</sub> per atom.</b> Ordering moves Al (gold) onto the corners and Ni (blue) onto the centers. Co, Cr and Fe fill the remaining sites; the split drawn here is one of the arrangements with the lowest mixing entropy. The measured B2 diffraction peak puts the real alloy at 1.31 k<sub>B</sub> per atom or less.</p>
     </div>
+
+    <figure class="fig fig--light fig--narrow">
+      <img src="assets/img/hea-b2-formation-energies.png" alt="Six-by-six heat map of DFT formation energies of B2 compounds for every pair of Al, Co, Cr, Fe, Mn and Ni. Al-Ni (-0.662 eV per atom) and Al-Co (-0.605) are the darkest blue; most transition-metal pairs are red, positive." width="1200" height="1058" loading="lazy">
+      <figcaption><span class="tag-model">DFT</span><b>Aluminum bonds most strongly with nickel, then cobalt.</b> Each cell is the formation energy of a 1:1 B2 compound of two elements; blue is negative and favors unlike neighbors. Al–Ni (−0.662 eV per atom) and Al–Co (−0.605) are the most negative, so Al and Ni take opposite sublattices. Most transition-metal pairs are positive, a tendency to unmix rather than order. From the paper’s supplement (<a href="https://doi.org/10.1016/j.actamat.2026.122808" target="_blank" rel="noreferrer">Hunady 2026</a>, Fig. S1).</figcaption>
+    </figure>
 
     <h3>What formed in the samples</h3>
     <p>X-rays reflect off the planes of atoms in a crystal. B2 order adds a peak that a randomly mixed BCC crystal does not have, so I looked for it in every alloy. I then polished and imaged the alloys to find dendrites, tree-shaped crystals that grow first as the melt freezes and differ in composition from the metal around them. Both B2 order and this segregation lower the mixing entropy.</p>
@@ -301,6 +306,6 @@
 
 <script src="assets/js/site.js?v=20261202s"></script>
 <script src="assets/js/md.js?v=20261116081401"></script>
-<script src="assets/js/hea.js?v=20261130b"></script>
+<script src="assets/js/hea.js?v=20261202a"></script>
 </body>
 </html>
