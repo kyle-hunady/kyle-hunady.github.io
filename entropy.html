@@ -64,8 +64,8 @@
 <main id="main" class="page">
   <div class="container">
 
-    <div class="callout tldr"><div><b>Adding aluminum lowered the measured entropy, even though ideal mixing says it should rise.</b> In each family, the alloy with the most aluminum gains 0.16–0.22 k<sub>B</sub> per atom from ideal mixing but loses 0.34–0.44 k<sub>B</sub> per atom of the entropy measured by calorimetry, so the estimated total fell in all three families. The mixing term is estimated or bounded, not measured. Calorimetry sees vibrations, electrons and magnetism together, and at 385 K it gives CoCrFeMnNi 4.71 k<sub>B</sub> per atom, about three times its ideal mixing entropy of 1.61. Published calculations for CoCrFeMnNi (<a href="https://doi.org/10.1016/j.actamat.2015.08.050" target="_blank" rel="noreferrer">Ma 2015</a>) and my follow-on phonon calculations (not in the paper) both put most of that in vibrations. Aluminum’s light mass and stiff bonds are expected to raise the vibrational frequencies, which lowers that entropy.</div>
-      <div>High-entropy alloys mix five or more elements in near-equal amounts. The usual assumption, that mixing more elements at random gives more entropy, counts only the arrangements of atoms and leaves out vibrations, electrons, magnetism and site preference (<a href="#background">background below</a>). I tested it in eight alloys in three families: two Cantor-type families based on CoCrFeNi and CoCrFeMnNi (the Cantor alloy), and one based on the high-melting refractory alloy NbTa<sub>0.5</sub>TiZr, each with and without added aluminum. I measured heat capacity from 2 to 400 K, used X-ray diffraction and electron microscopy to look for chemical order, and compared with atomistic models. Published with Ihab Elmasri and Brent Fultz in <a href="https://doi.org/10.1016/j.actamat.2026.122808" target="_blank" rel="noreferrer"><i>Acta Materialia</i> (2026)</a>. The molecular-dynamics and phonon simulations in part III are follow-on work and are not in the paper.</div></div>
+    <div class="callout tldr"><div><b>Adding aluminum lowered the measured entropy, even though ideal mixing says it should rise.</b> In each family, the alloy with the most aluminum gains 0.16–0.22 k<sub>B</sub> per atom from ideal mixing but loses 0.34–0.44 k<sub>B</sub> per atom of the entropy measured by calorimetry. In the two aluminum-rich Cantor-type alloys, B2 order lowers the mixing entropy by another 0.30–0.36. The estimated total fell in all three families, by 0.46 and 0.62 k<sub>B</sub> per atom in the Cantor-type ones. The mixing term is estimated or bounded, not measured. Calorimetry sees vibrations, electrons and magnetism together. At 385 K it gives CoCrFeMnNi 4.71 k<sub>B</sub> per atom, about three times its ideal mixing entropy of 1.61. Vibrations are the largest part and change the most with aluminum, whose light mass and stiff bonds are expected to raise the vibrational frequencies. The refractory alloys have about 1.0 k<sub>B</sub> per atom more measured entropy than CoCrFeNi, a difference the number of elements does not explain.</div>
+      <div>High-entropy alloys mix five or more elements in near-equal amounts. The usual assumption, that mixing more elements at random gives more entropy, counts only the arrangements of atoms and leaves out vibrations, electrons, magnetism and site preference (<a href="#background">background below</a>). I tested it in eight alloys in three families: two Cantor-type families based on CoCrFeNi and CoCrFeMnNi (the Cantor alloy), and one based on the high-melting refractory alloy NbTa<sub>0.5</sub>TiZr, each with and without added aluminum. I measured heat capacity from 2 to 400 K, used X-ray diffraction and electron microscopy to look for chemical order, and compared with atomistic models. Published with Ihab Elmasri and Brent Fultz in <a href="https://doi.org/10.1016/j.actamat.2026.122808" target="_blank" rel="noreferrer"><i>Acta Materialia</i> (2026)</a>. The vibration simulations at the end of the page came after the paper and are not in it.</div></div>
 
     <h2 id="what-i-did">What I did</h2>
     <ul class="bullets">
@@ -80,7 +80,7 @@
       <li><a href="#what-i-did"><b>What I did</b><span>Making the alloys, diffraction, microscopy, DFT and phonons</span></a></li>
       <li><a href="#measure"><b>I. Aluminum lowered the measured entropy</b><span>Four kinds of entropy, heat capacity, and where the entropy goes with aluminum</span></a></li>
       <li><a href="#doubt"><b>II. Chemical order and segregation</b><span>B2 order and what formed in the samples</span></a></li>
-      <li><a href="#sim"><b>III. Simulations against calorimetry</b><span>Follow-on molecular dynamics and phonopy against the measurements</span></a></li>
+      <li><a href="#sim"><b>After the paper: simulations</b><span>Molecular dynamics and phonopy against the measurements (collapsed)</span></a></li>
       <li><a href="#open"><b>What remains open</b><span>What was measured, what was estimated, and what is still unexplained</span></a></li>
       <li><a href="#background"><b>Background</b><span>Entropy, free energy and the high-entropy-alloy idea</span></a></li>
     </ol></div>
@@ -145,7 +145,12 @@
       <p class="cap"><span class="tag-data">data</span><b>The two aluminum-rich Cantor-type alloys order as B2. The refractory alloys stay unordered BCC but split into two regions as they freeze.</b> The B2 {100} peak (dashed, left) appears only in AlCoCrFeNi and Al<sub>1.25</sub>CoCrFeMnNi. The segregation in the refractory alloys lowers the mixing entropy by only 0.03–0.05 k<sub>B</sub> per atom; B2 order lowers it by 0.30–0.36.</p>
     </div>
 
-    <h2 class="part" id="sim"><span>III</span>Simulations against calorimetry</h2>
+    <figure class="fig fig--light fig--narrow">
+      <img src="assets/img/hea-xrd-b2-peaks.png" alt="Close-up X-ray diffraction of AlCoCrFeNi and Al1.25CoCrFeMnNi: a small B2 {100} peak near 31 degrees and a large BCC plus B2 {200} peak near 64 to 65 degrees, each with its area shaded." width="1200" height="966" loading="lazy">
+      <figcaption><span class="tag-data">data</span><b>The B2 {100} and {200} peaks of the two ordered alloys.</b> A randomly mixed BCC crystal has no {100} peak. The ratio of the two shaded areas gives the degree of B2 order, and from it the mixing-entropy estimate above. From the paper (<a href="https://doi.org/10.1016/j.actamat.2026.122808" target="_blank" rel="noreferrer">Hunady 2026</a>, Fig. 1b).</figcaption>
+    </figure>
+
+    <details class="details" id="sim"><summary>After the paper: vibration simulations against calorimetry (2 + 3 figures, 1 table)</summary>
 
     <p>These simulations came after the paper and are not in it. I simulated the vibrations to see how much of the measured entropy they explain. Both methods below need the force on every atom as the atoms move. DFT takes minutes per arrangement; MACE, a machine-learned force field trained on DFT results, takes a fraction of a second for 160 atoms.</p>
 
@@ -202,12 +207,13 @@
       <div class="versus__row">Cost</div><div>960 force calculations</div><div>About 20,000 per temperature</div>
     </div>
     </details>
+    </details>
 
     <h2 id="open">What remains open</h2>
     <ul class="bullets">
       <li>Calorimetry measures vibrations, electrons and magnetism together. Splitting them relies on DFT for the electrons and on published measurements for the magnetism.</li>
       <li>The mixing entropy is not measured. For the ordered alloys it is an upper bound from the diffraction intensities, and for the others an estimate from the measured compositions.</li>
-      <li>For CoCrFeMnNi, the phonon calculation plus electrons and magnetism still leaves at least about 0.3 k<sub>B</sub> per atom of the measured entropy unexplained, because the 0.14 for magnetism is a conservative upper bound (<a href="https://doi.org/10.1103/PhysRevB.106.014418" target="_blank" rel="noreferrer">Elmslie 2022</a>).</li>
+      <li>For CoCrFeMnNi, the follow-on phonon calculation plus electrons and magnetism still leaves at least about 0.3 k<sub>B</sub> per atom of the measured entropy unexplained, because the 0.14 for magnetism is a conservative upper bound (<a href="https://doi.org/10.1103/PhysRevB.106.014418" target="_blank" rel="noreferrer">Elmslie 2022</a>).</li>
       <li>The measurements stop at 400 K. They do not establish which phases are stable at the temperatures where these alloys are made, and eight alloys do not show that aluminum lowers the entropy of high-entropy alloys in general.</li>
     </ul>
 
@@ -293,7 +299,7 @@
   <small>Kyle Hunady · Pasadena, CA · updated November 2026</small>
 </footer>
 
-<script src="assets/js/site.js?v=20261202r"></script>
+<script src="assets/js/site.js?v=20261202s"></script>
 <script src="assets/js/md.js?v=20261116081401"></script>
 <script src="assets/js/hea.js?v=20261130b"></script>
 </body>

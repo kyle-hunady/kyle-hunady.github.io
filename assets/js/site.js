@@ -277,7 +277,7 @@
     if (!hash || hash.length < 2) return;
     var el = document.getElementById(decodeURIComponent(hash.slice(1)));
     if (!el) return;
-    for (var p = el.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
+    for (var p = el; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
     if (el.closest('details')) setTimeout(function () { el.scrollIntoView(); }, 30);
   }
   window.addEventListener('hashchange', function () { openFor(location.hash); });
