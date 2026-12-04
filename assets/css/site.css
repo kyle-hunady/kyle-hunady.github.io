@@ -153,7 +153,9 @@ header { padding-top: 6rem; overflow: hidden; }
   margin: 1.1rem auto 0;
 }
 
-.cta { margin-top: 2rem; display: flex; gap: 0.8rem; justify-content: center; }
+.cta { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; }
+/* A long URL in a caption or reference list breaks instead of widening a phone page. */
+p, li, figcaption, dd { overflow-wrap: break-word; }
 
 .header__socials {
   display: flex;
@@ -815,10 +817,10 @@ body.cafe { --bg: #120E0B; --surface: #1C1612; --surface-2: #261E18; }
 .route.r-miss { color: var(--rust); border: 1px solid rgba(201,138,127,0.45); }
 
 /* B.C. card: a typographic thumbnail; the list itself lives on bc.html */
-.bcitem { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; padding: 1.2rem 0; border-top: 1px solid var(--rule); }
+.bcitem { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 1rem; padding: 1.2rem 0; border-top: 1px solid var(--rule); }
 .bcitem__year { color: var(--faint); font-size: 0.8rem; padding-top: 0.15rem; }
 .page h2.bcitem__name { margin-top: 0; font-size: 1rem; }
-.bcitem__name a { display: inline-flex; align-items: center; gap: 0.5rem; }
+.bcitem__name a { display: inline-flex; align-items: center; gap: 0.5rem; max-width: 100%; overflow-wrap: anywhere; }
 .bcitem__name svg { width: 0.85rem; height: 0.85rem; flex: none; color: var(--faint); transition: color .15s; }
 .bcitem__name a:hover svg { color: currentColor; }
 .bcitem__kind { font-size: 0.72rem; color: var(--accent); margin: 0.15rem 0 0.4rem; }
@@ -954,7 +956,7 @@ img.rounded { border-radius: 0.4rem; }
 .fig--light #f8-table th, .fig--light #f8-table td { color: var(--paper-ink); border-bottom: 1px solid #dedbd2; background: transparent; }
 
 /* Art gallery layout. */
-.gallery--wonky { display: block; columns: 3 13rem; column-gap: 1.1rem; }
+.gallery--wonky { display: block; columns: 3 13rem; column-gap: 1.1rem; padding-inline: 0.75rem; }
 .gallery--wonky figure { break-inside: avoid; margin: 0 0 1.4rem; transform: rotate(-1.4deg); transition: transform 0.35s ease; }
 .gallery--wonky figure:nth-child(2n) { transform: rotate(1.1deg) translateY(4px); }
 .gallery--wonky figure:nth-child(3n) { transform: rotate(-0.5deg) translateX(3px); }
@@ -1184,6 +1186,8 @@ details.melt-bg summary { font-family: var(--mono); }
   .cafe-months { gap: 0.2rem; }
   .cafe-month { min-width: 0; }
   .cafe-month:nth-child(even) b { visibility: hidden; }
+  .cafe-month:first-child b { align-self: flex-start; }
+  .cafe-month:last-child b { align-self: flex-end; }
 
   /* montecarlo.html: the two tables inside "Details" were 430-570 px wide */
   details.details table { display: block; overflow-x: auto; }
